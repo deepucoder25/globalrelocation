@@ -25,64 +25,15 @@ class Gallery extends MX_Controller
         {
             $data = array();
             $data['title'] = isset($_POST['title']) ? $_POST['title'] : '';
-            $data['album_id'] = 0;
-            $data['album_name'] = 'General';
             
             if (!empty($_FILES['image']['name'])) {
-                // upload coder starts here
-                $config['upload_path'] = './assets/temp';
-                $config['allowed_types'] = 'gif|jpg|png|jpeg|webp';
-                $config['new_image'] = './assets/uploads/gallery/';
-                $config['min_width']=200;
-             
-                $rand_number = mt_rand(0, 85);
-                $timestamp = time();
-                $config['file_name'] =  $rand_number . $timestamp;
-                
-                $config['overwrite'] = false;
-                $config['remove_spaces'] = true;
-                
-                $this->load->library('upload', $config);
-                if (! $this->upload->do_upload('image')) 
-                {
-                    echo $this->upload->display_errors();
-                    die();
-                } 
-                else 
-                {   
-                    $image = $this->upload->data();
-                    // image manipulation resizing 1
-                    $config['source_image'] = './assets/temp/' . $image['file_name'];
-                    $config['maintain_ratio'] = TRUE;
-                    $this->load->library('image_lib', $config);
-                    $this->image_lib->initialize($config);
-                    
-                    if (! $this->image_lib->resize()) 
-                    {
-                        echo $this->image_lib->display_errors();die();
-                    }
-                    
-                    $this->image_lib->clear();
-                    // image manipulation resizing 2
-                    $config['source_image'] = './assets/temp/' . $image['file_name'];
-                    $config['new_image'] = './assets/uploads/gallery/thumb/';
-                    $config['file_name'] =  $rand_number . $timestamp;
-                    $config['maintain_ratio'] = TRUE;
-                    $config['overwrite'] = FALSE;
-                    $this->load->library('image_lib', $config);
-                    $this->image_lib->initialize($config);
-                    if (! $this->image_lib->resize())
-                    {
-                        echo $this->image_lib->display_errors();die();
-                    }
-                    else 
-                    {             
-                        unlink($config['source_image']);
-                        $data['image'] = $image['file_name'];
-                    }
+                $data['image'] = save_webp($_FILES['image']['tmp_name'], 'gallery', $data['title'] ?: 'packing-and-moving');
+                if ($data['image'] === '') {
+                    echo "Please upload a JPG, PNG or WEBP image";
+                    return;
                 }
             }
-            
+
             if (!empty($_POST['auto_id'])) {
                 $where['auto_id'] = $_POST['auto_id'];
                 echo $this->gallery_mdl->update_data($where, $data);
@@ -113,15 +64,13 @@ class Gallery extends MX_Controller
         if (isset($_GET['id']) && $_GET['id'])
         {
             
-            $image_delete_path1 = $image_delete_path2 = '';
+            $image_delete_path1 = '';
             $this->db->where('auto_id', $_GET['id']);
             foreach ($this->db->get("gallery")->result() as $row)
             {
                 $image_delete_path1="./assets/uploads/gallery/$row->image";
-                $image_delete_path2="./assets/uploads/gallery/thumb/$row->image";
             }
             if(is_file($image_delete_path1)) unlink($image_delete_path1);
-            if(is_file($image_delete_path2)) unlink($image_delete_path2);
             $where['auto_id']=$_GET['id'];
             echo $this->gallery_mdl->delete_data($where);
         }else echo "Not Deleted";
@@ -134,10 +83,5 @@ class Gallery extends MX_Controller
             $data['status'] = $_GET['status'];
             echo $this->gallery_mdl->update_data($where,$data);
         }else echo "invalid Request";
-    }
-    function update_album_names($where,$name)
-    {
-        $data['album_name']=$name;
-        return $this->gallery_mdl->update_data($where,$data);
     }
 }

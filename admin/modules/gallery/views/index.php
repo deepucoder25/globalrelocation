@@ -101,7 +101,7 @@
             <div class="gallery-cards-grid">
                 <div class="photo-3d-card" dir-paginate="x in datadb | filter: search_text | itemsPerPage: 8" paginate-id="gallery">
                     <div class="photo-img-wrap">
-                        <img ng-src="<?=base_url("assets/uploads/gallery/thumb")?>/{{x.image}}" class="photo-card-img" alt="{{x.title}}">
+                        <img ng-src="<?=base_url("assets/uploads/gallery")?>/{{x.image}}" class="photo-card-img" alt="{{x.title}}">
                         
                         <!-- Floating Action Pill Overlay -->
                         <div class="photo-overlay-actions">

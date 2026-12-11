@@ -1,109 +1,34 @@
-  <div class="hero-quote-card-container" itemscope itemtype="https://schema.org/QuoteAction">
-    <!-- Card Header -->
-    <div class="hero-quote-header">
-      <h3 class="hero-quote-title" itemprop="name">Get Your Best Moving Quote</h3>
-      <p class="hero-quote-subtitle" itemprop="description">Quick, Fast & Free Estimates</p>
+<?php
+/**
+ * Website ka ek hi enquiry form (hero, popup, contact page). Data "bookings" table me save hota hai.
+ * $source: kis page se aaya. $full: date, email aur message bhi dikhane ke liye.
+ */
+$full ??= false;
+$id       = url_title($source, '-', true);
+$services = array_column(\Modules\Services\Models\Services_mdl::all(), 'service');
+?>
+<form action="<?= site_url('contacts/booking') ?>" method="post" class="quote-form" data-ajax>
+    <?= csrf_field() ?>
+    <input type="hidden" name="source" value="<?= esc($source) ?>">
+    <div class="visually-hidden" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+    <div class="form-top">
+        <p class="h4 mb-1">Get a moving quote</p>
+        <p class="small mb-0">Tell us the route. We call back, check the item list and send a written price.</p>
     </div>
-    
-    <div class="hero-quote-white-card">
-      <!-- Card Body / Form -->
-      <div class="card-body-form">
-        <form id="quoteform" class="ajax-form" data-url="<?php echo site_url('contacts/booking') ?>" data-result="quoteformresults" onsubmit="return false;">
-            <?= csrf_field() ?>
-          
-          <div class="form-row-custom">
-            <!-- Name Input -->
-            <div class="input-wrap-custom">
-              <i class="fa-solid fa-user input-icon-custom"></i>
-              <input type="text" name="name" class="form-control-custom" placeholder="Your Name" required>
-            </div>
-            
-            <!-- Phone Input -->
-            <div class="input-wrap-custom">
-              <i class="fa-solid fa-phone input-icon-custom"></i>
-              <input type="tel" name="phone" class="form-control-custom" placeholder="Phone Number (10 digits)" required>
-            </div>
-            
-            <!-- Email Input -->
-            <div class="input-wrap-custom">
-              <i class="fa-solid fa-envelope input-icon-custom"></i>
-              <input type="email" name="email" class="form-control-custom" placeholder="Email Address">
-            </div>
-            
-            <!-- Select Service -->
-            <div class="input-wrap-custom select-wrap-custom">
-              <span class="select-label-custom">Select Service</span>
-              <select name="mtype" class="form-select-custom">
-                <option value="" disabled selected>Select Service</option>
-                <option>Household Relocation</option>
-                <option>Office Relocation</option>
-                <option>Car/Bike Shifting</option>
-                <option>Warehousing</option>
-              </select>
-            </div>
-            
-            <!-- Moving From -->
-            <div class="input-wrap-custom half-width-mobile">
-              <i class="fa-solid fa-location-dot input-icon-custom"></i>
-              <input type="text" name="mfrom" class="form-control-custom" value="<?= esc($city ?? '') ?>" placeholder="Moving From">
-            </div>
-            
-            <!-- Moving To -->
-            <div class="input-wrap-custom half-width-mobile">
-              <i class="fa-solid fa-map-pin input-icon-custom"></i>
-              <input type="text" name="mto" class="form-control-custom" placeholder="Moving To">
-            </div>
-            
-            <!-- Submit Button -->
-            <button type="submit" class="btn-submit-custom">
-              <i class="fa-solid fa-paper-plane submit-btn-icon-desktop"></i>
-              <span>Get Quote</span>
-            </button>
-          </div>
-          
-          <div id="quoteformresults" style="margin-top: 15px;"></div>
-        </form>
-      </div>
-      
-      <!-- Card Footer / Trust Badge Bar -->
-      <div class="card-footer-trust d-none d-lg-flex justify-content-between align-items-center">
-        <div class="trust-item">
-          <i class="fa-solid fa-shield-halved trust-icon"></i>
-          <div class="trust-text">
-            <strong>100% Secure</strong>
-            <span>Your data is safe with us</span>
-          </div>
+    <div class="row g-3">
+        <div class="col-12 route">
+            <div><label class="form-label" for="<?= $id ?>-from">Moving from</label><input class="form-control" id="<?= $id ?>-from" name="mfrom" maxlength="250" placeholder="Area or city" required></div>
+            <div><label class="form-label" for="<?= $id ?>-to">Moving to</label><input class="form-control" id="<?= $id ?>-to" name="mto" maxlength="250" placeholder="Area or city" required></div>
         </div>
-        <div class="divider-vertical"></div>
-        <div class="trust-item">
-          <i class="fa-solid fa-clock trust-icon"></i>
-          <div class="trust-text">
-            <strong>Quick Response</strong>
-            <span>We respond within 15 mins</span>
-          </div>
-        </div>
-        <div class="divider-vertical"></div>
-        <div class="trust-item">
-          <i class="fa-solid fa-indian-rupee-sign trust-icon-circle"></i>
-          <div class="trust-text">
-            <strong>Best Price Guarantee</strong>
-            <span>Get the most competitive rates</span>
-          </div>
-        </div>
-        <div class="divider-vertical"></div>
-        <div class="trust-item">
-          <i class="fa-solid fa-headset trust-icon"></i>
-          <div class="trust-text">
-            <strong>24/7 Support</strong>
-            <span>We are here to help</span>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Mobile Security Tag -->
-      <div class="mobile-security-tag d-flex d-lg-none justify-content-center align-items-center gap-2 py-3">
-        <i class="fa-solid fa-shield-halved text-primary"></i>
-        <span>100% Secure. We never share your data.</span>
-      </div>
+        <div class="col-sm-6"><label class="form-label" for="<?= $id ?>-name">Your name</label><input class="form-control" id="<?= $id ?>-name" name="name" maxlength="150" placeholder="Full name" autocomplete="name" required></div>
+        <div class="col-sm-6"><label class="form-label" for="<?= $id ?>-phone">Mobile number</label><input class="form-control" id="<?= $id ?>-phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" title="10 digit mobile number" maxlength="10" placeholder="10 digit number" autocomplete="tel-national" required></div>
+        <div class="<?= $full ? 'col-sm-6' : 'col-12' ?>"><label class="form-label" for="<?= $id ?>-service">Service</label><select class="form-select" id="<?= $id ?>-service" name="mtype"><?php foreach ($services as $name): ?><option><?= esc($name) ?></option><?php endforeach ?></select></div>
+        <?php if ($full): ?>
+        <div class="col-sm-6"><label class="form-label" for="<?= $id ?>-date">Moving date</label><input class="form-control" id="<?= $id ?>-date" name="date" type="date" min="<?= date('Y-m-d') ?>"></div>
+        <div class="col-12"><label class="form-label" for="<?= $id ?>-email">Email (optional)</label><input class="form-control" id="<?= $id ?>-email" name="email" type="email" maxlength="150" placeholder="you@example.com" autocomplete="email"></div>
+        <div class="col-12"><label class="form-label" for="<?= $id ?>-msg">Items, floor, lift or anything else we should know</label><textarea class="form-control" id="<?= $id ?>-msg" name="message" rows="3" maxlength="300" placeholder="2 BHK, 3rd floor, no lift"></textarea></div>
+        <?php endif ?>
+        <div class="col-12"><button class="btn btn-primary w-100 px-2">Send my request</button></div>
     </div>
-  </div>
+    <p class="form-result mb-0" role="status"><?= $full ? esc(session()->getFlashdata('message') ?? '') : '' ?></p>
+</form>

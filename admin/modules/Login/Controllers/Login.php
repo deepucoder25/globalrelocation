@@ -114,5 +114,3 @@ class Login extends MX_Controller
 	}
 	//Copyright @ Groveus (www.groveus.com)
 }
-
-

@@ -388,135 +388,24 @@
             </div>
         </div>
 
-        <?php
-        $menu_labels = [];
-        if (file_exists('./assets/menu_labels.json')) {
-            $menu_labels = json_decode(file_get_contents('./assets/menu_labels.json'), true);
-        }
-
-        function get_label($labels, $key, $default)
-        {
-            return (isset($labels[$key]) && !empty($labels[$key])) ? htmlspecialchars($labels[$key]) : $default;
-        }
-
-        function is_visible($labels, $key)
-        {
-            $show_key = "show_" . $key;
-            return (!isset($labels[$show_key]) || $labels[$show_key] === "1");
-        }
-        ?>
-
         <!-- Navigation Menu -->
         <ul class="glass-nav-list">
-            <?php if (is_visible($menu_labels, 'label_dashboard')): ?>
+            <?php foreach ([
+                ['home', 'h', 'fa-home', 'Dashboard'],
+                ['booking', 'k', 'fa-calendar', 'Bookings'],
+                ['blog', 'b', 'fa-newspaper-o', 'Blog'],
+                ['gallery', 'g', 'fa-image', 'Photo Gallery'],
+                ['videogallery', 'v', 'fa-video-camera', 'Video Gallery'],
+                ['reviews', 'r', 'fa-star', 'Reviews'],
+            ] as [$state, $key, $icon, $label]): ?>
                 <li ui-sref-active="active">
-                    <a accesskey="h" ui-sref="home" href="#/home" title="Dashboard (Alt+H)">
-                        <i class="fa fa-home menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_dashboard', 'Dashboard') ?></span>
+                    <a accesskey="<?= $key ?>" ui-sref="<?= $state ?>" href="#/<?= $state ?>" title="<?= $label ?> (Alt+<?= strtoupper($key) ?>)">
+                        <i class="fa <?= $icon ?> menu-icon"></i>
+                        <span class="menu-text"><?= $label ?></span>
                         <i class="fa fa-angle-right menu-chevron"></i>
                     </a>
                 </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_blog')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="b" ui-sref="blog" href="#/blog" title="Blog Management (Alt+B)">
-                        <i class="fa fa-newspaper-o menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_blog', 'Blog') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_bookings')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="k" ui-sref="booking" href="#/booking" title="Booking Management (Alt+K)">
-                        <i class="fa fa-calendar menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_bookings', 'Booking') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_contacts')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="c" ui-sref="contact" href="#/contact" title="Contact Messages (Alt+C)">
-                        <i class="fa fa-envelope menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_contacts', 'Contacts') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_reviews')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="r" ui-sref="reviews" href="#/reviews" title="Reviews & Ratings (Alt+R)">
-                        <i class="fa fa-star menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_reviews', 'Reviews') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_gallery')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="g" ui-sref="gallery" href="#/gallery" title="Photo Gallery (Alt+G)">
-                        <i class="fa fa-image menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_gallery', 'Photo Gallery') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_videogallery')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="v" ui-sref="videogallery" href="#/videogallery" title="Video Gallery (Alt+V)">
-                        <i class="fa fa-video-camera menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_videogallery', 'Video Gallery') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_shipments')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="s" ui-sref="ship_main" href="#/ship_main" title="Shipment Management (Alt+S)">
-                        <i class="fa fa-truck menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_shipments', 'Shipments') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_tracking')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="t" ui-sref="ship_tracking" href="#/ship_tracking" title="Tracking Updates (Alt+T)">
-                        <i class="fa fa-location-arrow menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_tracking', 'Tracking') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_logs')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="x" ui-sref="logs" href="#/logs" title="System Logs (Alt+X)">
-                        <i class="fa fa-list-alt menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_logs', 'Logs') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
-
-            <?php if (is_visible($menu_labels, 'label_settings')): ?>
-                <li ui-sref-active="active">
-                    <a accesskey="c" ui-sref="settings" href="#/settings" title="Admin Settings (Alt+C)">
-                        <i class="fa fa-cog menu-icon"></i>
-                        <span class="menu-text"><?= get_label($menu_labels, 'label_settings', 'Settings') ?></span>
-                        <i class="fa fa-angle-right menu-chevron"></i>
-                    </a>
-                </li>
-            <?php endif; ?>
+            <?php endforeach ?>
         </ul>
     </aside>
 

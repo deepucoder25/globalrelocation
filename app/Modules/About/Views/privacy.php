@@ -1,183 +1,138 @@
-<div class="page-banner">
+<div class="pagehead text-white">
     <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a> / <span>Privacy Policy</span>
+        <div class="row gy-4 gx-lg-5 align-items-center">
+            <div class="col-lg-9">
+                <?= breadcrumb($crumbs) ?>
+                <h1>Privacy policy</h1>
+                <p class="lead mb-0">What we collect, why we need it, who sees it and how you can have it removed. Last updated on 11 December 2026.</p>
+            </div>
         </div>
-        <h1>Privacy Policy</h1>
-        <p>How <?= esc($comp['company3'] ?? 'QuickRelocation') ?> protects, manages, and safeguards your personal
-            information.</p>
     </div>
 </div>
 
-        <section class="section" style="background: #f8fafc; padding: 50px 0 80px 0;">
-            <div class="container" style="max-width: 960px;">
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">Who this policy covers</h2>
+        <div class="panel prose">
+            <p>This policy applies to the website of <?= esc(site('company3')) ?> and to the information you give us by phone, message or in person when you ask for a quote or book a move. In this text, "we" means the company and "you" means a visitor or customer.</p>
+            <?php if (site('address')): ?>
+            <p>Our office is at <?= esc(site('address')) ?>.</p>
+            <?php endif ?>
+            <p>We have tried to write it in plain language. If a sentence is unclear, please ask. Using the website without sending a form does not require you to give any personal details.</p>
+        </div>
+    </div>
+</section>
 
-                <!-- Policy Meta Card -->
-                <div
-                    style="background: #ffffff; border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 20px 28px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
-                    <div>
-                        <span
-                            style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; color: var(--primary);">Document
-                            Policy</span>
-                        <div style="font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-top: 2px;">Data
-                            Protection & User Privacy Commitment</div>
-                    </div>
-                    <div
-                        style="font-size: 0.85rem; color: var(--text-muted); background: #f1f5f9; padding: 6px 14px; border-radius: 20px; font-weight: 600;">
-                        <i class="fa-regular fa-calendar-check" style="color: var(--primary);"></i> Last Updated:
-                        October 2026
-                    </div>
-                </div>
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-head"><h2>What we collect and why</h2></div>
+        <div class="table-responsive rates">
+            <table class="table mb-0">
+                <thead><tr><th scope="col">Information</th><th scope="col">When</th><th scope="col">Why we need it</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Name and mobile number</th><td>Quote form or call</td><td class="wrap">To call you back and identify your booking</td></tr>
+                    <tr><th scope="row" class="wrap">Moving from, moving to, date, service</th><td>Quote form or call</td><td class="wrap">To prepare a price and plan a vehicle</td></tr>
+                    <tr><th scope="row">Email address</th><td>Optional in the form</td><td>To send the quote or invoice</td></tr>
+                    <tr><th scope="row">Message and item details</th><td>Form, video or photos</td><td class="wrap">To estimate volume, crew and material</td></tr>
+                    <tr><th scope="row" class="wrap">Full addresses and contact persons</th><td>At booking</td><td class="wrap">To carry out pickup and delivery</td></tr>
+                    <tr><th scope="row" class="wrap">Copy of photo ID, vehicle papers</th><td>Intercity and vehicle moves</td><td class="wrap">They travel with the goods as proof of ownership</td></tr>
+                    <tr><th scope="row">GSTIN and billing name</th><td>If you need a business invoice</td><td>To issue a correct tax invoice</td></tr>
+                    <tr><th scope="row" class="wrap">Name, email, rating, text and photos</th><td>Review form</td><td class="wrap">To check and publish your review</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="prose note mt-4">
+            <p>We do not ask for card numbers, UPI PINs, one-time passwords or Aadhaar numbers on this website. If somebody asks for these in our name, do not share them and tell us.</p>
+        </div>
+    </div>
+</section>
 
-                <!-- Main Policy Content Card -->
-                <div
-                    style="background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 45px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); font-size: 0.95rem; line-height: 1.8; color: #334155;">
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">How we use it</h2>
+        <div class="panel prose">
+            <p>We use your details to answer your enquiry, prepare a quote, carry out the move, send an invoice, deal with a claim and keep the accounts that the law requires.</p>
+            <p>We may contact you once or twice after an enquiry to ask whether you still need the service. If you tell us to stop, we stop.</p>
+            <p>We do not sell your number. This deserves a separate sentence, because in the moving trade many websites pass each enquiry to several companies and the customer receives ten calls within an hour. An enquiry sent through this website is stored in our own booking system and is read by our own staff.</p>
+        </div>
+    </div>
+</section>
 
-                    <div
-                        style="background: #eff6ff; border-left: 4px solid var(--primary); padding: 18px 22px; border-radius: 6px; margin-bottom: 35px;">
-                        <p style="margin: 0; color: #1e3a8a; font-size: 0.95rem;">
-                            <strong>Privacy Commitment:</strong> At
-                            <strong><?= esc($comp['company3'] ?? 'QuickRelocation') ?></strong>, we are committed to
-                            respecting and protecting the privacy of all our clients, website visitors, and corporate
-                            partners. This Privacy Policy details how we collect, handle, store, and protect your
-                            information when booking our relocation, storage, and transport services.
-                        </p>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-head">
+            <h2>Who else may see your information</h2>
+            <p>Only as much as they need, and only for your move.</p>
+        </div>
+        <ul class="ticks list-unstyled mb-0">
+            <li><?= icon('check2') ?><div><strong>The crew and the driver</strong> see the names, addresses, phone numbers and the item list.</div></li>
+            <li><?= icon('check2') ?><div><strong>Partner teams</strong> at the destination, or a vehicle carrier, receive the delivery details.</div></li>
+            <li><?= icon('check2') ?><div><strong>Insurers and surveyors</strong> receive the value list and claim papers if you take insurance or file a claim.</div></li>
+            <li><?= icon('check2') ?><div><strong>Customs brokers</strong> receive passport copies and packing lists for international moves.</div></li>
+            <li><?= icon('check2') ?><div><strong>Housing societies and IT parks</strong> may receive the vehicle number and crew names, and your flat number.</div></li>
+            <li><?= icon('check2') ?><div><strong>Authorities</strong> if the law requires it, for example at a check post or in an investigation.</div></li>
+        </ul>
+    </div>
+</section>
 
-                    <!-- Section 1 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">1</span>
-                            Information We Collect
-                        </h2>
-                        <p style="margin-bottom: 12px;">When you request a quotation, book a survey, or engage our
-                            relocation services, we may collect the following personal and logistics details:</p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Contact Identifiers:</strong> Full name, phone number, mobile number, and email
-                                address.</li>
-                            <li><strong>Relocation Coordinates:</strong> Origin pickup address, floor details,
-                                destination delivery address, and preferred moving dates.</li>
-                            <li><strong>Consignment Inventory:</strong> List of household goods, fragile items, vehicle
-                                registration numbers (for car/bike transport), and declared valuations.</li>
-                            <li><strong>Billing Information:</strong> GST numbers (for corporate clients), payment
-                                confirmations, and transit invoice details.</li>
-                            <li><strong>Technical Analytics:</strong> Browser type, IP address, and anonymized usage
-                                logs to ensure website performance and prevent malicious submissions.</li>
-                        </ul>
-                    </div>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">Cookies and technical data</h2>
+        <div class="panel prose">
+            <p>The website sets a small number of cookies that it needs to work. One protects the forms against misuse and another keeps a session for a short time. They do not follow you to other websites.</p>
+            <p>Like every web server, ours records the IP address, the browser type, the page requested and the time. We use these records to find errors and to block attacks.</p>
+            <p>The video gallery shows preview pictures from YouTube, and a video starts only after you press play. At that point YouTube receives your IP address and may set its own cookies under its own policy. If a map is shown on the contact page, the same applies to Google Maps.</p>
+            <p>You can delete or block cookies in your browser. If you block all of them, the quote form may not work, and you can call us instead.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 2 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">2</span>
-                            How We Use Your Data
-                        </h2>
-                        <p style="margin-bottom: 12px;">We utilize collected customer information solely for legitimate
-                            business operations, including:</p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li>Generating transparent moving estimates and scheduling pre-move physical or virtual
-                                surveys.</li>
-                            <li>Dispatching certified packing staff, specialized vehicles, and moving coordinators to
-                                your location.</li>
-                            <li>Facilitating transit insurance coverage with certified general insurance partners.</li>
-                            <li>Sending critical SMS/WhatsApp notifications regarding consignment dispatch, live
-                                tracking milestones, and delivery updates.</li>
-                            <li>Resolving client queries, feedback, and post-delivery assistance.</li>
-                        </ul>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">How long we keep it and how we protect it</h2>
+        <div class="panel prose">
+            <p>Enquiries that do not lead to a booking are removed when they are no longer useful for follow-up. Booking records, invoices and claim papers are kept for as long as tax and limitation laws require, which is usually several years. ID copies are used for the trip and are not kept longer than the related claim period.</p>
+            <p>Access to the booking system is protected by a password and limited to staff who need it. Printed item lists are handled by the crew leader and returned to the office after delivery.</p>
+            <p>No system is perfectly safe. If we learn of a breach that affects your data, we will inform you and the authorities as required by the law.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 3 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">3</span>
-                            Strict No-Spam & Zero Third-Party Sale Policy
-                        </h2>
-                        <p style="margin-bottom: 12px;">
-                            <strong>We do not sell, rent, trade, or monetize your personal information to third-party
-                                marketing agencies or external telemarketers.</strong> Your data is accessed solely by
-                            authorized operations personnel involved in fulfilling your relocation.
-                        </p>
-                        <p>Third-party service sharing is strictly limited to essential operational partners such as
-                            verified transit drivers, insurance adjusters, or compliance with judicial and law
-                            enforcement authorities when legally mandatory.</p>
-                    </div>
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>Your choices and rights</h2>
+            <p>India's Digital Personal Data Protection Act, 2023 gives you rights over your data. In practice, you can ask us for the following.</p>
+        </div>
+        <ul class="ticks list-unstyled mb-0">
+            <li><?= icon('check2') ?><div><strong>See it.</strong> Ask what information we hold about you.</div></li>
+            <li><?= icon('check2') ?><div><strong>Correct it.</strong> Tell us if a number, name or address is wrong.</div></li>
+            <li><?= icon('check2') ?><div><strong>Delete it.</strong> We remove data that we are not legally required to keep.</div></li>
+            <li><?= icon('check2') ?><div><strong>Withdraw consent.</strong> You can stop follow-up calls and messages at any time.</div></li>
+            <li><?= icon('check2') ?><div><strong>Take down a review.</strong> Reviews are published with your name and city. We can remove yours on request.</div></li>
+            <li><?= icon('check2') ?><div><strong>Complain.</strong> Write to us first. If you are not satisfied, you may approach the Data Protection Board of India.</div></li>
+        </ul>
+    </div>
+</section>
 
-                    <!-- Section 4 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">4</span>
-                            Data Security & Storage
-                        </h2>
-                        <p style="margin-bottom: 12px;">
-                            We employ robust digital and physical security protocols to prevent unauthorized access,
-                            accidental alteration, or disclosure of customer records:
-                        </p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li>High-grade SSL/TLS 256-bit cryptographic encryption on all web forms and data endpoints.
-                            </li>
-                            <li>Restricted administrative database access restricted by role-based authorization keys.
-                            </li>
-                            <li>Routine server maintenance and vulnerability assessments to safeguard client databases.
-                            </li>
-                        </ul>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">Reviews and photos</h2>
+        <div class="panel prose">
+            <p>When you send a review, your email address is stored but never shown. It helps us check that a review comes from a real customer and that each person writes only one. Your name, rating, text, route and any photos you add may be published after our team has read them. We do not change the meaning of a review. We may refuse text that contains abuse, private information about other people, or advertising.</p>
+            <p>Please do not upload photos that show house numbers, documents or faces of people who have not agreed to it. If we want to use a picture taken during your move in our <a href="<?= site_url('photo-gallery') ?>">photo gallery</a>, we will ask you first.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 5 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">5</span>
-                            Your Privacy Rights
-                        </h2>
-                        <p style="margin-bottom: 12px;">As a valued client, you retain full rights regarding your data:
-                        </p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Review & Rectify:</strong> You may request a summary of your stored personal
-                                details or ask us to correct inaccurate contact details.</li>
-                            <li><strong>Data Erasure:</strong> Upon settlement of your relocation and statutory audit
-                                retention periods, you may request the permanent removal of your contact information.
-                            </li>
-                            <li><strong>Opt-Out:</strong> You can unsubscribe from non-critical newsletters or
-                                promotional alerts at any time.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Section 6: Contact & Grievances -->
-                    <div
-                        style="background: #f8fafc; border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 25px; margin-top: 40px;">
-                        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--dark); margin-bottom: 10px;">Have
-                            Privacy Questions or Concerns?</h3>
-                        <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 0.9rem;">If you have any
-                            questions about this Privacy Policy or wish to exercise your data rights, please contact our
-                            privacy compliance desk:</p>
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.9rem;">
-                            <div><strong>Organization:</strong> <?= esc($comp['company3'] ?? 'QuickRelocation') ?></div>
-                            <div><strong>Support Email:</strong> <a
-                                    href="mailto:<?= esc($comp['mail'] ?? 'info@relocationservices.com') ?>"
-                                    style="color: var(--primary);"><?= esc($comp['mail'] ?? 'info@relocationservices.com') ?></a>
-                            </div>
-                            <div><strong>Helpline:</strong> <a
-                                    href="tel:<?= esc($comp['phone'] ?? '+91 98765 43210') ?>"
-                                    style="color: var(--primary);"><?= esc($comp['phone'] ?? '+91 98765 43210') ?></a>
-                            </div>
-                            <?php if (!empty($comp['address'])): ?>
-                                <div style="grid-column: 1 / -1;"><strong>Address:</strong> <?= esc($comp['address']) ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">Children, other websites and changes</h2>
+        <div class="panel prose">
+            <p>Our services are meant for adults. We do not knowingly collect information from anyone under 18. If a child has sent us a form, a parent can ask us to delete it.</p>
+            <p>This website links to other sites, for example news articles. Their privacy rules are their own.</p>
+            <p>We may update this policy when our services or the law change. The date at the top shows the latest version. If a change affects how we use details you have already given us, we will tell you directly where that is possible.</p>
+            <p>For any request about your data, use the <a href="<?= site_url('contact') ?>">contact page</a> and mention the phone number you used in your enquiry, so that we can find the record. The rules for the moving service itself are in our <a href="<?= site_url('terms') ?>">terms and conditions</a>.</p>
+        </div>
+    </div>
+</section>

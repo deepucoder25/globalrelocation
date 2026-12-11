@@ -4,155 +4,76 @@ namespace Modules\Reviews\Controllers;
 
 use App\Controllers\BaseController;
 use Modules\Template\Controllers\Template;
-use Modules\Reviews\Models\Reviews_mdl;
 
 class Reviews extends BaseController
 {
+    private const PER_PAGE = 9;
+
     public function index(): string
     {
-        $star = $this->request->getGet('star');
-        $starFilter = (is_string($star) && preg_match('/^[1-5]$/', $star)) ? (int) $star : null;
-        $offset = max(0, (int) $this->request->getGet('per_page'));
-        $perPage = 9;
+        $no      = max(1, (int) $this->request->getGet('page'));
+        $reviews = $this->db->table('reviews')->where('status', 1)->orderBy('r_id', 'DESC')
+            ->limit(self::PER_PAGE + 1, ($no - 1) * self::PER_PAGE)->get()->getResult();
+        $more    = count($reviews) > self::PER_PAGE ? '<p class="mt-4 mb-0"><a href="' . site_url('reviews?page=' . ($no + 1)) . '">Older reviews</a></p>' : '';
 
-        $reviewsMdl = new Reviews_mdl();
-        $totalRows = $reviewsMdl->count_reviews($starFilter);
-        $reviews = $reviewsMdl->get_reviews($perPage, $offset, $starFilter);
-
-        $company = $this->comp['company3'] ?? '';
-        $data['title']       = "Customer Reviews & Ratings | " . $company;
-        $data['description'] = "Detailed feedback and ratings from our satisfied clients. Read genuine reviews about our moving services at " . $company . ".";
-        $data['page']        = 'reviews';
-        $data['module']      = 'reviews';
-        $data['reviews']     = $reviews;
-        $data['total_rows']  = $totalRows;
-        $data['per_page']    = $perPage;
-        $data['offset']      = $offset;
-        $data['star_filter'] = $starFilter;
-        $data['view_file']   = 'Modules\Reviews\Views\reviews';
-
-        return Template::layout2($data);
+        return Template::page('Modules\Reviews\Views\reviews', [
+            'title'       => 'Customer Reviews of {company3}, Navi Mumbai',
+            'description' => 'Read customer reviews of {company3} in Navi Mumbai, share your own, and learn how we check reviews and how to judge any mover\'s ratings.',
+            'crumbs'      => ['Reviews'],
+        ], ['reviews' => array_slice($reviews, 0, self::PER_PAGE), 'more' => $more]);
     }
 
     public function submit()
     {
-        if (!$this->request->is('post')) {
-            return redirect()->to(site_url('reviews'));
-        }
-
-        $input = static fn (?string $value): string => trim((string) $value);
-        $post  = array_filter($this->request->getPost(), 'is_string');
-
-        $data = [
-            'name'   => $input($post['name'] ?? ''),
-            'email'  => $input($post['email'] ?? ''),
-            'city'   => $input($post['city'] ?? ($post['title'] ?? '')),
-            'review' => $input($post['review'] ?? ($post['desc'] ?? '')),
-        ];
-        $stars = (int) ($post['rating'] ?? ($post['stars'] ?? 5));
-        if ($stars < 1 || $stars > 5) {
-            $stars = 5;
-        }
-
-        $isValid = $this->validateData($data, [
-            'name'   => ['label' => 'Name', 'rules' => 'required|max_length[100]'],
-            'email'  => ['label' => 'Email', 'rules' => 'required|valid_email|max_length[100]'],
-            'city'   => ['label' => 'City', 'rules' => 'permit_empty|max_length[100]'],
-            'review' => ['label' => 'Review', 'rules' => 'required|max_length[2000]'],
+        $valid = $this->validate([
+            'name'          => ['label' => 'Name', 'rules' => 'required|max_length[100]'],
+            'email'         => ['label' => 'Email', 'rules' => 'required|valid_email|max_length[100]|is_unique[reviews.email]', 'errors' => ['is_unique' => 'A review from this email address is already with us.']],
+            'city'          => ['label' => 'Route or area', 'rules' => 'permit_empty|max_length[100]'],
+            'review'        => ['label' => 'Review', 'rules' => 'required|max_length[2000]'],
+            'rating'        => ['label' => 'Rating', 'rules' => 'required|in_list[1,2,3,4,5]'],
+            'review_images' => ['label' => 'Photos', 'rules' => 'is_image[review_images]|mime_in[review_images,image/jpeg,image/png,image/webp]|max_size[review_images,4096]'],
         ]);
-        if (!$isValid) {
-            return $this->reply('error', implode(' ', $this->validator->getErrors()));
+        $photos = array_filter($this->request->getFileMultiple('review_images') ?? [], static fn ($file) => $file->isValid());
+
+        if (! $valid) {
+            return $this->reply(false, implode(' ', $this->validator->getErrors()));
         }
-
-        $db = \Config\Database::connect();
-        if ($db->table('reviews')->where('email', $data['email'])->countAllResults() > 0) {
-            return $this->reply('error', 'You have already submitted a review with this email address.');
-        }
-
-        // Optional photos: sirf asli images (file ke content se check), naam hum khud dete hain
-        $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/gif' => 'gif'];
-        $photos     = array_filter(
-            $this->request->getFileMultiple('review_images') ?? [],
-            static fn ($file) => $file->getError() !== UPLOAD_ERR_NO_FILE
-        );
-
         if (count($photos) > 5) {
-            return $this->reply('error', 'You can upload a maximum of 5 photos.');
+            return $this->reply(false, 'You can add up to 5 photos.');
         }
+
+        $saved = [];
         foreach ($photos as $photo) {
-            if (!$photo->isValid() || !isset($extensions[$photo->getMimeType()])
-                || $photo->getSize() > 2 * 1024 * 1024 || @getimagesize($photo->getTempName()) === false) {
-                return $this->reply('error', 'Photos must be JPG, PNG, WEBP or GIF images of 2 MB or less.');
+            if ($name = save_webp($photo->getTempName(), 'reviewimg', 'customer-review')) {
+                $saved[] = "assets/uploads/reviewimg/{$name}";
             }
         }
 
-        $uploaded = [];
-        foreach ($photos as $photo) {
-            $newName = bin2hex(random_bytes(8)) . '.' . $extensions[$photo->getMimeType()];
-            $photo->move(FCPATH . 'assets/uploads/reviewimg', $newName);
-            $uploaded[] = 'assets/uploads/reviewimg/' . $newName;
-        }
-
-        (new Reviews_mdl())->insert_review([
+        $form = $this->validator->getValidated();
+        $this->db->table('reviews')->insert([
             'b_id'        => 0,
-            'name'        => $data['name'],
-            'email'       => $data['email'],
-            'r_title'     => $data['city'],
-            'city'        => $data['city'],
-            'r_desc'      => $data['review'],
-            'r_img'       => implode(',', $uploaded),
-            'stars'       => $stars,
+            'name'        => $form['name'],
+            'email'       => $form['email'],
+            'r_title'     => $form['city'],
+            'city'        => $form['city'],
+            'r_desc'      => $form['review'],
+            'r_img'       => implode(',', $saved),
+            'stars'       => $form['rating'],
             'views'       => 0,
-            'status'      => 1, // 1 = turant dikhega, 0 = admin approve karega
+            'status'      => 0, // admin approve karega tab dikhega
             'posted_date' => date('Y-m-d H:i:s'),
         ]);
 
-        return $this->reply('success', 'Thank you! Your review has been submitted successfully.', [
-            'name'   => $data['name'],
-            'email'  => $data['email'],
-            'city'   => $data['city'],
-            'r_desc' => $data['review'],
-            'stars'  => $stars,
-        ]);
+        return $this->reply(true, 'Thank you. Your review will appear here once our team has checked it.');
     }
 
-    /** AJAX request ko JSON, normal request ko redirect */
-    private function reply(string $status, string $message, ?array $review = null)
+    private function reply(bool $ok, string $message)
     {
-        if ($this->request->isAJAX() || $this->request->getPost('ajax') === '1') {
-            return $this->response->setJSON(array_filter([
-                'status'  => $status,
-                'message' => $message,
-                'review'  => $review,
-            ]));
+        if ($this->request->isAJAX()) {
+            return $this->response->setJSON(['ok' => $ok, 'message' => $message]);
         }
-
-        session()->setFlashdata($status, $message);
+        session()->setFlashdata('message', $message);
 
         return redirect()->to(site_url('reviews'));
-    }
-
-    public function single($id = 0): string
-    {
-        $db = \Config\Database::connect();
-        $review = $db->table('reviews')
-            ->where('r_id', (int) $id)
-            ->where('status', 1)
-            ->get()
-            ->getRow();
-
-        if (!$review) {
-            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-        }
-
-        $company = $this->comp['company3'] ?? '';
-        $data['title']       = "Customer Review - " . $review->name . " | " . $company;
-        $data['description'] = mb_substr(strip_tags($review->r_desc), 0, 160);
-        $data['page']        = 'single-review';
-        $data['module']      = 'reviews';
-        $data['review']      = $review;
-        $data['view_file']   = 'Modules\Reviews\Views\single_review';
-
-        return Template::layout2($data);
     }
 }

@@ -1,49 +1,72 @@
-<!-- Top Notification Bar -->
-<div class="site-topbar">
-    <div class="container topbar-flex">
-        <div>
-            <span><i class="fa-solid fa-phone"></i> <a <?= $phonehtml ?> style="color: #cbd5e1; font-weight: 600;"><?= esc($phone) ?></a></span> &nbsp;&bull;&nbsp; 
-            <span><i class="fa-solid fa-envelope"></i> <a href="<?= esc($mailhtml) ?>" style="color: #cbd5e1;"><?= esc($mail) ?></a></span> &nbsp;&bull;&nbsp; 
-            <span><i class="fa-solid fa-clock"></i> <?= esc($site->workingHours) ?></span>
+<?php
+$services = \Modules\Services\Models\Services_mdl::all();
+// Services menu ke do hisse
+$groups = ['Relocation' => [], 'Logistics' => []];
+foreach ($services as $slug => $item) $groups[$item['group']][$slug] = $item;
+$menu   = [
+    'Company'  => ['about' => 'About us', 'reviews' => 'Customer reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'contact' => 'Contact us'],
+    'Services' => $groups,
+    'Prices'   => ['packers-and-movers-charges' => 'Packers and movers charges', 'cost-calculator' => 'Moving cost calculator', 'transit-insurance' => 'Transit insurance'],
+    'Locations' => ['city/navi-mumbai' => 'Navi Mumbai', 'city/mumbai' => 'Mumbai', 'city/thane' => 'Thane', 'route/mumbai-to-pune' => 'Mumbai to Pune', 'route/mumbai-to-nashik' => 'Mumbai to Nashik', 'route/mumbai-to-ahmedabad' => 'Mumbai to Ahmedabad', 'route/mumbai-to-hyderabad' => 'Mumbai to Hyderabad', 'route/mumbai-to-delhi' => 'Mumbai to Delhi', 'city' => 'Where we work'],
+    'Guides'   => ['how-it-works' => 'How it works', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Packing and moving tips', 'blog' => 'Blog', 'faq' => 'FAQs'],
+];
+$path   = trim(uri_string(), '/');
+// Menu ka jo hissa khula page dikhata hai, uske neeche rang ki line aati hai
+$active = static fn (string $label, array $links) => $label === 'Services' ? str_starts_with($path, 'services') : (isset($links[$path]) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
+$social = array_filter(['facebook' => site('facebook'), 'instagram' => site('instagram'), 'youtube' => site('youtube'), 'linkedin' => site('linkedin'), 'twitter-x' => site('twitter')]);
+?>
+<div class="topbar">
+    <div class="container d-flex align-items-center justify-content-between">
+        <div class="topbar-info d-flex align-items-center">
+            <?php if (site('address')): ?><a href="<?= site_url('contact') ?>" class="ticker"><?= icon('geo-alt-fill') ?><span><span><?= esc(site('address')) ?></span></span></a><?php endif ?>
+            <?php if (site('workingHours')): ?><span class="d-none d-xl-flex"><?= icon('clock') ?><?= esc(site('workingHours')) ?></span><?php endif ?>
+            <?php if (site('mail')): ?><a href="mailto:<?= esc(site('mail')) ?>" class="d-none d-xl-flex"><?= icon('envelope-fill') ?><?= esc(site('mail')) ?></a><?php endif ?>
         </div>
-        <div>
-            <a href="<?= site_url('admin/login') ?>" style="color: #cbd5e1; font-size: 0.8rem; margin-right: 15px;"><i class="fa-solid fa-lock"></i> Admin</a>
-            <a href="<?= site_url('contact') ?>" style="color: #fff; font-weight: 700;">Get Free Estimate &rarr;</a>
+        <div class="topbar-side d-none d-md-flex align-items-center">
+            <?php if (site('googleRating')): ?><a href="<?= site_url('reviews') ?>"><?= icon('star-fill') ?><?= esc(site('googleRating')) ?> on Google</a><?php endif ?>
+            <?php foreach ($social as $name => $url): ?><a href="<?= esc($url) ?>" target="_blank" rel="noopener" aria-label="<?= ucfirst($name) ?>" class="d-none d-xl-flex"><?= icon($name) ?></a><?php endforeach ?>
+            <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?>Chat on WhatsApp</a><?php endif ?>
         </div>
     </div>
 </div>
-
-<!-- Main Sticky Navigation Bar -->
-<nav class="site-navbar">
-    <div class="container navbar-flex">
-        <a href="<?= site_url('/') ?>" class="brand-logo">
-            <div class="brand-icon"><i class="fa-solid fa-cube"></i></div>
-            <div><?= esc($company3) ?></div>
-        </a>
-
-        <button class="mobile-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <ul class="nav-links">
-            <li><a href="<?= site_url('/') ?>" class="<?= ($page === 'home') ? 'active' : '' ?>">Home</a></li>
-            <li><a href="<?= site_url('about') ?>" class="<?= ($page === 'about') ? 'active' : '' ?>">About Us</a></li>
-            <li><a href="<?= site_url('services') ?>" class="<?= ($page === 'services') ? 'active' : '' ?>">Services</a></li>
-            <li><a href="<?= site_url('city') ?>" class="<?= ($page === 'city') ? 'active' : '' ?>">Cities / States</a></li>
-            <li><a href="<?= site_url('tracking') ?>" class="<?= ($page === 'tracking') ? 'active' : '' ?>">Tracking</a></li>
-            <li><a href="<?= site_url('blog') ?>" class="<?= (strpos($page, 'blog') === 0) ? 'active' : '' ?>">Blog</a></li>
-            <li><a href="<?= site_url('reviews') ?>" class="<?= ($page === 'reviews') ? 'active' : '' ?>">Reviews</a></li>
-            <li><a href="<?= site_url('photo-gallery') ?>" class="<?= (strpos($page, 'gallery') !== false) ? 'active' : '' ?>">Gallery</a></li>
-            <li><a href="<?= site_url('contact') ?>" class="<?= ($page === 'contact') ? 'active' : '' ?>">Contact Us</a></li>
-        </ul>
-
-        <div class="nav-actions" style="display: flex; gap: 12px; align-items: center;">
-            <a href="tel:<?= preg_replace('/[^0-9+]/', '', $phone) ?>" class="btn" style="background: var(--primary-light); color: var(--primary); padding: 9px 18px; font-size: 0.88rem; font-weight: 700;">
-                <i class="fa-solid fa-phone"></i> Call Now
-            </a>
-            <a href="<?= site_url('contact') ?>" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.88rem;">
-                <i class="fa-solid fa-paper-plane"></i> Get Quote
-            </a>
+<header class="site-header sticky-top bg-white">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="<?= base_url() ?>" class="py-2"><img src="<?= base_url('assets/img/logo/logo.webp') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52"></a>
+        <nav class="menu" id="menu" aria-label="Main menu">
+            <a href="<?= base_url() ?>" class="menu-link<?= $path === '' ? ' active' : '' ?>"<?= $path === '' ? ' aria-current="page"' : '' ?>>Home</a>
+            <?php foreach ($menu as $label => $links): ?>
+            <div class="menu-item">
+                <button type="button" aria-expanded="false"<?= $active($label, $links) ? ' class="active"' : '' ?>><?= $label . icon('chevron-down') ?></button>
+                <?php if ($label === 'Services'): ?>
+                <div class="menu-panel menu-services">
+                    <?php foreach ($links as $group => $items): ?>
+                    <div>
+                        <p class="menu-title"><?= $group ?></p>
+                        <ul class="list-unstyled mb-0">
+                            <?php foreach ($items as $slug => $item): ?>
+                            <li><a href="<?= site_url("services/{$slug}") ?>"><?= icon($item['icon']) . esc($item['service']) ?></a></li>
+                            <?php endforeach ?>
+                        </ul>
+                    </div>
+                    <?php endforeach ?>
+                    <a href="<?= site_url('services') ?>" class="menu-all">View all services</a>
+                </div>
+                <?php else: ?>
+                <ul class="menu-panel list-unstyled mb-0">
+                    <?php foreach ($links as $path => $text): ?>
+                    <li><a href="<?= site_url($path) ?>"><?= esc($text) ?></a></li>
+                    <?php endforeach ?>
+                </ul>
+                <?php endif ?>
+            </div>
+            <?php endforeach ?>
+        </nav>
+        <div class="d-flex align-items-center gap-3">
+            <?php if (site('phone')): ?>
+            <a href="<?= tel_link() ?>" class="header-phone d-none d-xl-flex"><?= icon('telephone-fill') ?><span><small>Call us</small><?= esc(site('phone')) ?></span></a>
+            <?php endif ?>
+            <a href="<?= site_url('contact') ?>" class="btn btn-primary d-none d-sm-inline-block" data-quote>Get a quote</a>
+            <button type="button" class="menu-toggle d-lg-none" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><?= icon('list') . icon('x-lg') ?></button>
         </div>
     </div>
-</nav>
+</header>

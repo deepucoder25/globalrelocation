@@ -56,9 +56,7 @@ class Reviews extends MX_Controller
             {
                 foreach (array_filter(array_map('trim', explode(',', (string) $row->r_img))) as $img) {
                     $name = basename($img);
-                    foreach (["./assets/uploads/reviewimg/$name", "./assets/uploads/reviewimg/thumb/$name"] as $path) {
-                        if (is_file($path)) unlink($path);
-                    }
+                    if (is_file("./assets/uploads/reviewimg/$name")) unlink("./assets/uploads/reviewimg/$name");
                 }
             }
             $where['r_id']=$_GET['id'];

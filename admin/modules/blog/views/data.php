@@ -35,7 +35,7 @@
                     <!-- Cover -->
                     <td class="text-center">
                         <div class="table-cover-box">
-                            <img ng-if="y.image" ng-src="<?= base_url() ?>assets/uploads/blog/thumb/{{y.image}}"
+                            <img ng-if="y.image" ng-src="<?= base_url() ?>assets/uploads/blog/{{y.image}}"
                                 class="table-thumb-img" alt="Cover">
                             <div ng-if="!y.image" class="table-thumb-placeholder">
                                 <i class="fa fa-file-text-o"></i>

@@ -110,96 +110,31 @@ class Blog extends MX_Controller
             foreach ($this->db->get("blog")->result() as $row)
             {
                 $image_delete_path1="./assets/uploads/blog/$row->image";
-                 $image_delete_path2="./assets/uploads/blog/thumb/$row->image";
             }
             if (!empty($image_delete_path1) && file_exists($image_delete_path1)) {
                 unlink($image_delete_path1);
-            }
-            if (!empty($image_delete_path2) && file_exists($image_delete_path2)) {
-                unlink($image_delete_path2);
             }
            
             $where['b_id']=$_GET['id'];
             echo $this->mdl_blog->delete_data($where) ? "1" : "0";
         }else echo "Not Deleted";
     }
-        function image_upload($title)
-        {
-            $folder="blog";
-            // upload coder starts here
-            $config['upload_path'] = './assets/temp';
-            $config['allowed_types'] = 'gif|jpg|png|jpeg|webp|jfif';
-            $config['new_image'] = "./assets/uploads/$folder/";
-            $config['min_width']=100;
-        
-            $rand_number = mt_rand(0, 85);
-            $timestamp = time();
-//             $title = str_replace(" ", "_", $title);
-            $config['file_name'] =  $rand_number . $timestamp;
-        
-            $config['overwrite'] = false;
-            $config['remove_spaces'] = true;
-        
-            $this->load->library('upload', $config);
-            if (! $this->upload->do_upload('image'))
-            {
-                echo $this->upload->display_errors();
-                die();
-            }
-            else
-            {
-                $image = $this->upload->data();
-                if ($this->input->post('width'))
-                {
-                    $config['width'] = $this->input->post('width');
-                }else{
-                    if ($image['image_width']>720)
-                        $config['width'] =720;
-                }
-                // image manipulation resizing 1
-                $config['source_image'] = './assets/temp/' . $image['file_name'];
-                $config['maintain_ratio'] = TRUE;
-        
-                $this->load->library('image_lib', $config);
-                $this->image_lib->initialize($config);
-        
-                if (! $this->image_lib->resize())
-                {
-                    echo $this->image_lib->display_errors();die();
-                }
-        
-                $this->image_lib->clear();
-                // image manipulation resizing 2
-                $config['source_image'] = './assets/temp/' . $image['file_name'];
-                $config['new_image'] = "./assets/uploads/$folder/thumb/";
-                $config['file_name'] =  $rand_number . $timestamp;
-                $config['maintain_ratio'] = TRUE;
-                if ($image['image_width']>100){
-                    $config['width'] = 100;
-                }
-                $config['overwrite'] = FALSE;
-                $this->load->library('image_lib', $config);
-                $this->image_lib->initialize($config);
-                if (! $this->image_lib->resize())
-                {
-                    echo $this->image_lib->display_errors();die();
-                }
-                else
-                {
-                    unlink($config['source_image']);
-                    return $image['file_name'];
-                }
-            }
+    private function image_upload($title)
+    {
+        $image = save_webp($_FILES['image']['tmp_name'], 'blog', $title);
+        if ($image === '') {
+            echo "Please upload a JPG, PNG or WEBP image";
+            die();
         }
-        
+        return $image;
+    }
+
     function remove_image($title)
     {
         if (substr($title, 0,4)!="http")
         {
             $title = basename($title);
-            foreach (["./assets/uploads/blog/".$title, "./assets/uploads/blog/thumb/".$title] as $path) {
-                if (is_file($path)) unlink($path);
-            }
+            if (is_file("./assets/uploads/blog/".$title)) unlink("./assets/uploads/blog/".$title);
         }
     }
     private function slugify($text)
@@ -212,5 +147,3 @@ class Blog extends MX_Controller
         
         
 }
-?>
-

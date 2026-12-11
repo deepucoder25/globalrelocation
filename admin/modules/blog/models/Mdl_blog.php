@@ -36,4 +36,3 @@ class Mdl_blog extends CI_Model
     }
     
 }
-?>

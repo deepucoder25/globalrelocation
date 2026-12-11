@@ -1,14 +1,33 @@
-<section style="padding: 80px 0; text-align: center;">
-    <div class="container">
-        <p aria-hidden="true" style="margin: 0; color: var(--primary); font-size: clamp(5rem, 18vw, 8rem); font-weight: 800; line-height: 1;">404</p>
-        <h1 style="margin: 20px 0 12px;">Page not found</h1>
-        <p style="max-width: 520px; margin: 0 auto 28px; color: #5d6678; line-height: 1.7; overflow-wrap: anywhere;">
-            <?php if (ENVIRONMENT !== 'production') : ?>
-                <?= nl2br(esc($errorMessage ?? '')) ?>
-            <?php else : ?>
-                <?= esc(lang('Errors.sorryCannotFind')) ?>
-            <?php endif; ?>
-        </p>
-        <a href="<?= site_url('/') ?>" class="btn btn-secondary">Go to homepage</a>
+<?php
+$links = [
+    '/'                          => ['Relocation and logistics services', 'Our home page, with prices, areas and services.'],
+    'services'                   => ['All services', 'Home, office, car, bike, storage and more.'],
+    'packers-and-movers-charges' => ['Charges', 'Price ranges by home size and distance.'],
+    'cost-calculator'            => ['Cost calculator', 'Get a price range in under a minute.'],
+    'city'                       => ['Where we work', 'Our office, pickup areas and the cities we deliver to.'],
+    'contact'                    => ['Contact us', 'Ask for a quote or call the office.'],
+];
+?>
+<main id="main">
+    <div class="pagehead text-white">
+        <div class="container">
+            <h1>This page does not exist</h1>
+            <p class="lead mb-0">The address may have changed or been typed incorrectly. One of the pages below should help.</p>
+        </div>
     </div>
-</section>
+    <section class="section">
+        <div class="container">
+            <div class="section-head"><h2>Popular pages</h2></div>
+            <div class="row g-3">
+                <?php foreach ($links as $path => [$title, $text]): ?>
+                <div class="col-md-6 col-lg-4">
+                    <div class="box link h-100">
+                        <h3 class="mb-1"><a href="<?= site_url($path) ?>" class="stretched-link"><?= $title ?></a><?= icon('arrow-right') ?></h3>
+                        <p class="mb-0"><?= $text ?></p>
+                    </div>
+                </div>
+                <?php endforeach ?>
+            </div>
+        </div>
+    </section>
+</main>

@@ -14,7 +14,6 @@
     	<script src="<?=base_url()?>assets/js/ng/ui-bootstrap-tpls.js"></script>
     	<script src="<?=base_url()?>assets/admin/editor/summernote.min.js"></script>
     	<script src="<?=base_url()?>assets/js/ng/angular-summernote.min.js"></script>
-    	<script src="<?=base_url("assets/js/jquery.form.js")?>"></script>
     	<script src="<?=base_url("assets/js/ng/custom.js")?>"></script>
     	<script src="<?=base_url("assets/admin/datepicker/bootstrap-datetimepicker.min.js")?>"></script>
     	<script src="<?=site_url('admin/app/app_main')?>"></script>

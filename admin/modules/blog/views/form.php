@@ -156,7 +156,7 @@
                             <!-- Live Preview Card -->
                             <div class="current-image-preview" ng-show="picked.src || x.image" id="imagePreviewWrapper">
                                 <div class="preview-img-box">
-                                    <img ng-src="{{ picked.src || (x.image.indexOf('http') === 0 ? x.image : '<?= base_url("assets/uploads/blog/thumb") ?>/' + x.image) }}"
+                                    <img ng-src="{{ picked.src || (x.image.indexOf('http') === 0 ? x.image : '<?= base_url("assets/uploads/blog") ?>/' + x.image) }}"
                                         id="previewImgEl" class="preview-thumb-img" alt="Cover Preview">
                                 </div>
                                 <div class="preview-info">

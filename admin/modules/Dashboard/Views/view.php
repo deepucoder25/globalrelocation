@@ -1,12 +1,3 @@
-<?php
-$labels = [];
-if (file_exists('./assets/menu_labels.json')) {
-    $labels = json_decode(file_get_contents('./assets/menu_labels.json'), true);
-}
-function get_label($labels, $key, $default) {
-    return (isset($labels[$key]) && !empty($labels[$key])) ? htmlspecialchars($labels[$key]) : $default;
-}
-?>
 <div class="dash-wrapper">
     <!-- Floating Background 3D Glow Orbs -->
     <div class="glass-orb orb-1"></div>
@@ -35,265 +26,28 @@ function get_label($labels, $key, $default) {
         </div>
     </div>
 
-    <!-- 8 Modern Stat Cards (Desktop: Single Row of 8 Cards) -->
     <div class="stats-row">
-        
-        <!-- 1. Blog Posts -->
-        <div class="stat-glass-card card-purple" ui-sref="blog">
+        <?php foreach ([
+            ['booking', 'blue', 'fa-calendar-check-o', 'Bookings', 'bookings', 'Website enquiries'],
+            ['blog', 'purple', 'fa-newspaper-o', 'Blog posts', 'blog', 'Published articles'],
+            ['gallery', 'cyan', 'fa-image', 'Photo gallery', 'gallery', 'Uploaded photos'],
+            ['videogallery', 'red', 'fa-video-camera', 'Video gallery', 'videogallery', 'YouTube videos'],
+            ['reviews', 'pink', 'fa-star', 'Reviews', 'reviews', '{{pending || 0}} waiting for approval'],
+        ] as [$state, $colour, $icon, $label, $count, $caption]): ?>
+        <div class="stat-glass-card card-<?= $colour ?>" ui-sref="<?= $state ?>">
             <div class="card-top">
-                <div class="icon-3d icon-purple">
-                    <i class="fa fa-newspaper-o"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
+                <div class="icon-3d icon-<?= $colour ?>"><i class="fa <?= $icon ?>"></i></div>
             </div>
             <div class="card-middle">
-                <div class="stat-label">BLOG POSTS</div>
-                <div class="stat-num">{{blog !== undefined ? blog : 0}}</div>
-                <div class="stat-caption">Published articles</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,28 Q 20,8 45,24 T 90,14 T 140,8 L 140,40 L 0,40 Z" fill="url(#purpleGrad)"/>
-                    <path d="M 0,28 Q 20,8 45,24 T 90,14 T 140,8" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
+                <div class="stat-label"><?= $label ?></div>
+                <div class="stat-num">{{<?= $count ?> || 0}}</div>
+                <div class="stat-caption"><?= $caption ?></div>
             </div>
             <div class="card-bottom">
                 <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
             </div>
         </div>
-
-        <!-- 2. Bookings -->
-        <div class="stat-glass-card card-blue" ui-sref="booking">
-            <div class="card-top">
-                <div class="icon-3d icon-blue">
-                    <i class="fa fa-calendar-check-o"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">BOOKINGS</div>
-                <div class="stat-num">{{bookings !== undefined ? bookings : 0}}</div>
-                <div class="stat-caption">Active bookings</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,30 Q 30,12 60,26 T 105,10 T 140,16 L 140,40 L 0,40 Z" fill="url(#blueGrad)"/>
-                    <path d="M 0,30 Q 30,12 60,26 T 105,10 T 140,16" fill="none" stroke="#3b82f6" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 3. Contacts -->
-        <div class="stat-glass-card card-orange" ui-sref="contact">
-            <div class="card-top">
-                <div class="icon-3d icon-orange">
-                    <i class="fa fa-envelope"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">CONTACTS</div>
-                <div class="stat-num">{{contact !== undefined ? contact : 0}}</div>
-                <div class="stat-caption">Customer messages</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#f97316" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#f97316" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,26 Q 35,32 70,18 T 110,24 T 140,10 L 140,40 L 0,40 Z" fill="url(#orangeGrad)"/>
-                    <path d="M 0,26 Q 35,32 70,18 T 110,24 T 140,10" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 4. Reviews -->
-        <div class="stat-glass-card card-pink" ui-sref="reviews">
-            <div class="card-top">
-                <div class="icon-3d icon-pink">
-                    <i class="fa fa-star"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">REVIEWS</div>
-                <div class="stat-num">{{reviews !== undefined ? reviews : 0}}</div>
-                <div class="stat-caption">Customer feedback</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ec4899" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#ec4899" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,32 Q 25,24 55,28 T 100,12 T 140,14 L 140,40 L 0,40 Z" fill="url(#pinkGrad)"/>
-                    <path d="M 0,32 Q 25,24 55,28 T 100,12 T 140,14" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 5. Photo Gallery (Image) -->
-        <div class="stat-glass-card card-cyan" ui-sref="gallery">
-            <div class="card-top">
-                <div class="icon-3d icon-cyan">
-                    <i class="fa fa-image"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">PHOTO GALLERY</div>
-                <div class="stat-num">{{gallery !== undefined ? gallery : 0}}</div>
-                <div class="stat-caption">Gallery photos</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,28 Q 30,14 65,24 T 110,12 T 140,18 L 140,40 L 0,40 Z" fill="url(#cyanGrad)"/>
-                    <path d="M 0,28 Q 30,14 65,24 T 110,12 T 140,18" fill="none" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 6. Video Gallery (Video) -->
-        <div class="stat-glass-card card-red" ui-sref="videogallery">
-            <div class="card-top">
-                <div class="icon-3d icon-red">
-                    <i class="fa fa-video-camera"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">VIDEO GALLERY</div>
-                <div class="stat-num">{{videogallery !== undefined ? videogallery : 0}}</div>
-                <div class="stat-caption">Video showcase</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ef4444" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,30 Q 35,16 70,28 T 115,10 T 140,14 L 140,40 L 0,40 Z" fill="url(#redGrad)"/>
-                    <path d="M 0,30 Q 35,16 70,28 T 115,10 T 140,14" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 7. Shipments -->
-        <div class="stat-glass-card card-green" ui-sref="ship_main">
-            <div class="card-top">
-                <div class="icon-3d icon-green">
-                    <i class="fa fa-truck"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">SHIPMENTS</div>
-                <div class="stat-num">{{shipments !== undefined ? shipments : 0}}</div>
-                <div class="stat-caption">Consignments</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="greenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,22 Q 35,10 70,26 T 115,16 T 140,12 L 140,40 L 0,40 Z" fill="url(#greenGrad)"/>
-                    <path d="M 0,22 Q 35,10 70,26 T 115,16 T 140,12" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
-        <!-- 8. Tracking -->
-        <div class="stat-glass-card card-indigo" ui-sref="ship_tracking">
-            <div class="card-top">
-                <div class="icon-3d icon-indigo">
-                    <i class="fa fa-location-arrow"></i>
-                </div>
-                <span class="stat-live-badge">
-                    <span class="live-pulse-dot"></span> Live
-                </span>
-            </div>
-            <div class="card-middle">
-                <div class="stat-label">TRACKING</div>
-                <div class="stat-num">{{tracking !== undefined ? tracking : 0}}</div>
-                <div class="stat-caption">Status updates</div>
-            </div>
-            <div class="sparkline-wrap">
-                <svg viewBox="0 0 140 40" class="sparkline-svg" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
-                            <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M 0,26 Q 30,8 65,22 T 110,14 T 140,8 L 140,40 L 0,40 Z" fill="url(#indigoGrad)"/>
-                    <path d="M 0,26 Q 30,8 65,22 T 110,14 T 140,8" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round"/>
-                </svg>
-            </div>
-            <div class="card-bottom">
-                <span class="view-cta">View Details <i class="fa fa-arrow-right"></i></span>
-            </div>
-        </div>
-
+        <?php endforeach ?>
     </div>
 </div>
 
@@ -438,7 +192,7 @@ function get_label($labels, $key, $default) {
 /* 8 Modern Stat Cards Row (Desktop: Single Row of 8 Cards) */
 .stats-row {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 14px;
     position: relative;
@@ -645,7 +399,7 @@ function get_label($labels, $key, $default) {
     /* 4 COLUMNS IN 1 ROW ON MOBILE */
     .stats-row {
         display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-columns: repeat(2, 1fr) !important;
         gap: 5px !important;
         margin-bottom: 14px !important;
     }

@@ -1,195 +1,160 @@
-<div class="page-banner">
+<div class="pagehead text-white">
     <div class="container">
-        <div class="breadcrumbs">
-            <a href="<?= site_url('/') ?>"><i class="fa-solid fa-house"></i> Home</a> / <span>Terms & Conditions</span>
+        <div class="row gy-4 gx-lg-5 align-items-center">
+            <div class="col-lg-9">
+                <?= breadcrumb($crumbs) ?>
+                <h1>Terms and conditions</h1>
+                <p class="lead mb-0">The rules that apply when you book with us. Last updated on 11 December 2026. If your quote says something different, the quote applies.</p>
+            </div>
         </div>
-        <h1>Terms & Conditions</h1>
-        <p>Operational terms, moving guidelines, and service agreements governing
-            <?= esc($comp['company3'] ?? 'QuickRelocation') ?>.</p>
     </div>
 </div>
 
-        <section class="section" style="background: #f8fafc; padding: 50px 0 80px 0;">
-            <div class="container" style="max-width: 960px;">
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">1. About these terms</h2>
+        <div class="panel prose">
+            <p>These terms are between <?= esc(site('company3')) ?> ("we") and the person or company that books a service ("you"). They cover packing, loading, transport, vehicle transport, storage and related work.</p>
+            <p>By confirming a quote or paying a booking amount, you accept these terms. Nothing here takes away rights that Indian law gives you as a consumer.</p>
+            <p>The contract consists of three documents: your quote, the signed item list and these terms. If they disagree, the quote comes first, then the item list, then the terms.</p>
+        </div>
+    </div>
+</section>
 
-                <!-- Terms Meta Card -->
-                <div
-                    style="background: #ffffff; border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 20px 28px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
-                    <div>
-                        <span
-                            style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; color: var(--primary);">Service
-                            Agreement</span>
-                        <div style="font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-top: 2px;">
-                            Relocation & Transport Terms of Service</div>
-                    </div>
-                    <div
-                        style="font-size: 0.85rem; color: var(--text-muted); background: #f1f5f9; padding: 6px 14px; border-radius: 20px; font-weight: 600;">
-                        <i class="fa-regular fa-file-lines" style="color: var(--primary);"></i> Effective: October 2026
-                    </div>
-                </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">2. Quotes and prices</h2>
+        <div class="panel prose">
+            <p>Price ranges on this website and results from the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a> are estimates. They are not an offer. A binding price is given only in a written quote after a survey.</p>
+            <p>A quote is valid for the period printed on it. It is based on the items, floors, access and dates you told us about. If these change, the price may change. We tell you the new amount before we do the additional work, and you may refuse it.</p>
+            <p>Unless the quote says otherwise, GST, insurance, society fees, AC work, crating, storage and waiting time beyond the free period are not included.</p>
+        </div>
+    </div>
+</section>
 
-                <!-- Main Terms Content Card -->
-                <div
-                    style="background: #ffffff; border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 45px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); font-size: 0.95rem; line-height: 1.8; color: #334155;">
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>3. Payment, changes and cancellation</h2>
+            <p>The exact stages are in your quote. The table shows how changes are handled.</p>
+        </div>
+        <div class="table-responsive rates">
+            <table class="table mb-0">
+                <thead><tr><th scope="col">Situation</th><th scope="col">What applies</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Booking</th><td class="wrap">A booking amount reserves the crew and vehicle</td></tr>
+                    <tr><th scope="row">Balance</th><td class="wrap">Paid in the stages in your quote, the last one at delivery</td></tr>
+                    <tr><th scope="row" class="wrap">Date change, more than 48 hours before</th><td class="wrap">Free, if a crew is available on the new date</td></tr>
+                    <tr><th scope="row">Date change within 48 hours</th><td class="wrap">Costs already incurred may be charged</td></tr>
+                    <tr><th scope="row" class="wrap">You cancel more than 48 hours before</th><td class="wrap">Booking amount returned, less costs already incurred</td></tr>
+                    <tr><th scope="row" class="wrap">You cancel within 48 hours or on the day</th><td class="wrap">Booking amount may be kept to cover crew and vehicle</td></tr>
+                    <tr><th scope="row">We cancel</th><td class="wrap">Full refund of what you paid for the cancelled service</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="prose note mt-4">
+            <p>Refunds go to the account from which the payment came. Please pay only to the account named in the quote. We are not responsible for money sent to a person's private account.</p>
+        </div>
+    </div>
+</section>
 
-                    <div
-                        style="background: #f0fdf4; border-left: 4px solid #16a34a; padding: 18px 22px; border-radius: 6px; margin-bottom: 35px;">
-                        <p style="margin: 0; color: #14532d; font-size: 0.95rem;">
-                            <strong>Service Agreement:</strong> By booking a moving quotation, signing a consignment
-                            note (G.R. / Bilty), or engaging the packing and shifting services of
-                            <strong><?= esc($comp['company3'] ?? 'QuickRelocation') ?></strong>, you agree to comply
-                            with and be bound by the terms and conditions outlined below.
-                        </p>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-head"><h2>4. Your responsibilities</h2></div>
+        <ul class="ticks list-unstyled mb-0">
+            <li><?= icon('check2') ?><div><strong>Permission and access.</strong> Arrange society approval, lift booking and parking at both addresses.</div></li>
+            <li><?= icon('check2') ?><div><strong>Correct information.</strong> Tell us about heavy, fragile, valuable or unusual items before the quote.</div></li>
+            <li><?= icon('check2') ?><div><strong>Ownership.</strong> Confirm that the goods are yours or that you have the right to move them.</div></li>
+            <li><?= icon('check2') ?><div><strong>Presence.</strong> Be there, or name an adult who can check and sign at pickup and delivery.</div></li>
+            <li><?= icon('check2') ?><div><strong>Valuables.</strong> Carry cash, jewellery, documents and data devices yourself.</div></li>
+            <li><?= icon('check2') ?><div><strong>Preparation.</strong> Empty and defrost the fridge, drain machines and disconnect fixed appliances.</div></li>
+            <li><?= icon('check2') ?><div><strong>Final check.</strong> Make sure that nothing has been left behind and nothing was taken by mistake.</div></li>
+        </ul>
+    </div>
+</section>
 
-                    <!-- Section 1 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">1</span>
-                            Quotations, Surveys & Pricing Estimates
-                        </h2>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Inventory Basis:</strong> All moving quotes are prepared strictly based on the
-                                article list provided during the physical or virtual pre-move survey.</li>
-                            <li><strong>Supplemental Charges:</strong> Extra items added on moving day, unnotified long
-                                carry distances exceeding 50 feet from truck to premises, or absence of functional
-                                service elevators on upper floors may incur supplementary labor fees.</li>
-                            <li><strong>Specialized Technician Services:</strong> Dismantling and re-installation of
-                                split air conditioners, geysers, wall-mounted televisions, and modular chimneys are
-                                specialized carpenter/electrician services subject to standard additional service fees.
-                            </li>
-                        </ul>
-                    </div>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">5. Items we do not carry</h2>
+        <div class="panel prose">
+            <p>We do not accept gas cylinders, petrol, kerosene, paint, thinner, acids, fireworks, weapons, narcotics, alcohol or tobacco in commercial quantity, livestock, human remains, cash, bullion, jewellery, or anything that is illegal to own or transport.</p>
+            <p>If such items are packed without our knowledge, you are responsible for any damage, delay or penalty they cause. The crew may refuse to load them, or remove them if they are discovered on the way.</p>
+            <p>Plants, food and pets are not covered. Local transport of plants is possible at your own risk.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 2 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">2</span>
-                            Prohibited & Restricted Articles
-                        </h2>
-                        <p style="margin-bottom: 12px;">For safety and regulatory compliance across interstate
-                            checkpoints, our vehicles strictly <strong>prohibit</strong> the transportation of:</p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li>Combustible liquids, gas cylinders, fuel cans, kerosene, firecrackers, or hazardous
-                                chemicals.</li>
-                            <li>Cash currency, precious jewelry, bearer bonds, original share certificates, and
-                                irreplaceable sensitive personal documents (clients are advised to carry these
-                                personally).</li>
-                            <li>Perishable foodstuffs, livestock, pets, contraband substances, or unlicensed weapons.
-                            </li>
-                        </ul>
-                        <p style="font-size: 0.88rem; color: #dc2626; font-weight: 600;">The client assumes sole legal
-                            responsibility if any undisclosed prohibited articles are found during transit inspection.
-                        </p>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">6. Delivery dates and delays</h2>
+        <div class="panel prose">
+            <p>We give an expected date or a range. We work to keep it, but we do not guarantee an hour. Traffic restrictions, accidents, road closures, strikes, weather, breakdowns and checks by authorities can cause delays that are outside our control.</p>
+            <p>We will inform you when we learn of a significant delay. We are not liable for indirect costs such as hotel bills, rent or lost wages, unless the delay was caused by our gross negligence.</p>
+            <p>If nobody can receive the goods at the agreed time, we may wait, charge for waiting, or place the goods in storage at your cost after informing you.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 3 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">3</span>
-                            Packaging & Vehicle Transport Guidelines
-                        </h2>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Vehicle Relocation:</strong> Cars and two-wheelers must maintain an empty or
-                                near-empty fuel tank (less than 5 liters) as mandated by fire safety transit norms. All
-                                existing dents, scratches, and fuel readings will be documented in a mutual vehicle
-                                inspection report prior to loading.</li>
-                            <li><strong>Electronic Appliances:</strong> Refrigerators must be defrosted at least 24
-                                hours prior to packing. Washing machines should have water drained to avoid internal
-                                leakages during transit.</li>
-                        </ul>
-                    </div>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">7. Liability and insurance</h2>
+        <div class="panel prose">
+            <p>We are responsible for loss or damage caused by negligent handling while goods are in our care. Where goods are not insured, our liability is limited to the repair cost or the current value of the damaged item, whichever is lower, and in total to the amount stated in your quote or consignment note.</p>
+            <p>We are not responsible for: contents of cartons packed by you, defects that existed before loading, internal faults in appliances without external damage, normal wear, natural changes in wood or plants, and items that were not on the list.</p>
+            <p>Transit insurance is optional and is provided by an insurer under its own policy. Its terms decide what is paid. We help with papers but cannot influence the decision. More is explained on the <a href="<?= site_url('transit-insurance') ?>">transit insurance</a> page.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 4 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">4</span>
-                            Transit Insurance & Claims Procedure
-                        </h2>
-                        <p style="margin-bottom: 12px;">Transit risk insurance covers accidental damage, collision,
-                            overturn, or fire during vehicular movement:</p>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Claim Window:</strong> Any visible exterior transit damage must be endorsed on
-                                the delivery copy of the consignment bill and formally notified to
-                                <?= esc($comp['company3'] ?? 'QuickRelocation') ?> within <strong>48 hours of
-                                    delivery</strong>.</li>
-                            <li><strong>Documentation:</strong> Claim processing requires photographs of damaged
-                                articles, original invoice proof of purchase, and the signed inventory manifest.</li>
-                            <li><strong>Exclusions:</strong> Internal mechanical or electronic defects of equipment not
-                                caused by physical impact or improper self-packed client cartons are excluded from
-                                insurance coverage.</li>
-                        </ul>
-                    </div>
+<section class="section navy">
+    <div class="container">
+        <div class="section-head"><h2>8. How to report damage or loss</h2></div>
+        <ol class="steps list-unstyled mb-0">
+            <li><?= icon('clipboard-check') ?><h3>At delivery</h3><p class="mb-0">Write visible damage or missing numbers on the delivery copy before signing.</p></li>
+            <li><?= icon('telephone-fill') ?><h3>Within 24 hours</h3><p class="mb-0">Tell our office by phone or message.</p></li>
+            <li><?= icon('file-earmark-text') ?><h3>Within 7 days</h3><p class="mb-0">Send a written claim with photos, the item list and the value.</p></li>
+            <li><?= icon('search') ?><h3>After that</h3><p class="mb-0">Keep the item and its packing until it has been inspected. We reply in writing.</p></li>
+        </ol>
+    </div>
+</section>
 
-                    <!-- Section 5 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">5</span>
-                            Payment Terms & Rescheduling
-                        </h2>
-                        <ul style="padding-left: 20px; margin-bottom: 16px;">
-                            <li><strong>Payment Milestones:</strong> Standard bookings require an initial confirmation
-                                token, with the remaining transit balance payable upon vehicle loading or prior to
-                                unloading at destination as per the booking contract.</li>
-                            <li><strong>Rescheduling:</strong> Shifting dates can be rescheduled without penalty when
-                                communicated at least 48 hours prior to the scheduled packing time. Short-notice
-                                same-day cancellations may attract minimum logistics cancellation charges.</li>
-                        </ul>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">9. Vehicles</h2>
+        <div class="panel prose">
+            <p>Cars and bikes are accepted with a signed inspection sheet, copies of the registration certificate, insurance, pollution certificate and the owner's ID. The vehicle must be yours, or you must have written consent from its owner.</p>
+            <p>Fuel should be low, and personal items must be removed. We are not responsible for goods left inside a vehicle, for mechanical or electrical faults that are unrelated to handling, or for punctures and battery discharge during a long transit. The vehicle may be driven for short distances for loading and delivery, and the odometer reading is recorded at both ends.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Section 6 -->
-                    <div style="margin-bottom: 35px;">
-                        <h2
-                            style="font-size: 1.25rem; font-weight: 800; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 28px; height: 28px; background: var(--primary); color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;">6</span>
-                            Force Majeure & Transit Delays
-                        </h2>
-                        <p>
-                            <?= esc($comp['company3'] ?? 'QuickRelocation') ?> is not liable for delivery schedule
-                            disruptions or delays caused by circumstances beyond reasonable operational control,
-                            including natural catastrophes (floods, earthquakes, landslides), civil unrest, road
-                            blockades, unexpected highway bridge repairs, or sudden regional transport strikes.
-                        </p>
-                    </div>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">10. Storage</h2>
+        <div class="panel prose">
+            <p>Storage is charged by the month and payable in advance. You must give a current phone number, an email address and a second contact person. Goods are released when all dues are paid, with notice of a few working days.</p>
+            <p>If charges remain unpaid, we will send reminders to all contacts you have given. If there is no reply within the period stated in the storage agreement, we may recover our dues as permitted by the law. Insurance for stored goods has to be arranged separately.</p>
+        </div>
+    </div>
+</section>
 
-                    <!-- Contact Box -->
-                    <div
-                        style="background: #f8fafc; border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 25px; margin-top: 40px;">
-                        <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--dark); margin-bottom: 10px;">Have
-                            Questions About Our Terms?</h3>
-                        <p style="margin-bottom: 14px; color: var(--text-muted); font-size: 0.9rem;">Our customer
-                            service team is always available to clarify terms or assist with custom relocation
-                            contracts:</p>
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.9rem;">
-                            <div><strong>Company:</strong> <?= esc($comp['company3'] ?? 'QuickRelocation') ?></div>
-                            <div><strong>Email:</strong> <a
-                                    href="mailto:<?= esc($comp['mail'] ?? 'info@relocationservices.com') ?>"
-                                    style="color: var(--primary);"><?= esc($comp['mail'] ?? 'info@relocationservices.com') ?></a>
-                            </div>
-                            <div><strong>Customer Care:</strong> <a
-                                    href="tel:<?= esc($comp['phone'] ?? '+91 98765 43210') ?>"
-                                    style="color: var(--primary);"><?= esc($comp['phone'] ?? '+91 98765 43210') ?></a>
-                            </div>
-                            <?php if (!empty($comp['address'])): ?>
-                                <div style="grid-column: 1 / -1;"><strong>Head Office:</strong> <?= esc($comp['address']) ?>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-                    </div>
+<section class="section bg-light">
+    <div class="container">
+        <h2 class="mb-4">11. Website, reviews and content</h2>
+        <div class="panel prose">
+            <p>The text on this website is general information. Prices, traffic rules, taxes and registration rules change, and you should confirm them before relying on them. Some photographs are illustrative and do not show our own vehicles or staff.</p>
+            <p>Reviews express the opinion of the person who wrote them. By sending one, you confirm that it is based on your own experience and allow us to publish it. How we handle personal data is described in the <a href="<?= site_url('privacy') ?>">privacy policy</a>.</p>
+        </div>
+    </div>
+</section>
 
-                </div>
-
-            </div>
-        </section>
+<section class="section">
+    <div class="container">
+        <h2 class="mb-4">12. Disputes and law</h2>
+        <div class="panel prose">
+            <p>Please contact us first. Most problems can be solved with the item list and a few photos on the table. Write to the office with your booking details, and we will name a person who handles the matter.</p>
+            <p>These terms are governed by the laws of India. Courts in Mumbai have jurisdiction. This does not limit your right as a consumer to approach the Consumer Commission that the law allows you to choose.</p>
+            <p>If one clause is found to be invalid, the others remain in force. For questions about these terms, use the <a href="<?= site_url('contact') ?>">contact page</a>.</p>
+        </div>
+    </div>
+</section>

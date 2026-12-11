@@ -3,78 +3,29 @@
 namespace Modules\Services\Controllers;
 
 use App\Controllers\BaseController;
+use Modules\Services\Models\Services_mdl;
 use Modules\Template\Controllers\Template;
-use Modules\Services\Models\ServiceModel;
 
 class Services extends BaseController
 {
     public function index(): string
     {
-        $serviceModel = new ServiceModel();
-
-        $data['title']       = "Our Relocation Services | " . $this->comp['company3'];
-        $data['description'] = "Explore safe, reliable and affordable packing, moving, car transport, and warehouse services from " . $this->comp['company3'] . ".";
-        $data['page']        = 'services';
-        $data['module']      = 'services';
-        $data['view_file']   = 'Modules\Services\Views\services';
-        $data['services']    = $serviceModel->getAll();
-
-        return Template::layout2($data);
+        return Template::page('Modules\Services\Views\services', [
+            'title'       => 'Relocation and Logistics: All Our Services | {company3}',
+            'description' => 'All our relocation and logistics services: home and office shifting, car and bike transport, storage, full truck, part load, import-export and shifting abroad.',
+            'type'        => 'CollectionPage',
+            'crumbs'      => ['Services'],
+            'image'       => 'cartons-handled-in-warehouse',
+        ]);
     }
 
     public function detail(string $slug): string
     {
-        $serviceModel = new ServiceModel();
-        $service = $serviceModel->getBySlug($slug);
-
-        if (!$service) {
-            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        $page = Services_mdl::all()[$slug] ?? null;
+        if ($page) {
+            $page['crumbs'] = ['services' => 'Services', $page['service']];
         }
 
-        $data['title']       = $service['title'] . " | " . $this->comp['company3'];
-        $data['description'] = $service['desc'] . " Reliable service provided by " . $this->comp['company3'] . ".";
-        $data['page']        = 'services';
-        $data['module']      = 'services';
-        $data['view_file']   = 'Modules\Services\Views\service_detail';
-        $data['service']     = $service;
-        $data['allServices'] = $serviceModel->getAll();
-
-        return Template::layout2($data);
-    }
-
-    // CI3 method shortcuts
-    public function homeShifting(): string
-    {
-        return $this->detail('household-moving');
-    }
-
-    public function office(): string
-    {
-        return $this->detail('office-relocation');
-    }
-
-    public function bike(): string
-    {
-        return $this->detail('vehicle-transportation');
-    }
-
-    public function car(): string
-    {
-        return $this->detail('vehicle-transportation');
-    }
-
-    public function packingMoving(): string
-    {
-        return $this->detail('packing-moving');
-    }
-
-    public function loadingUnloading(): string
-    {
-        return $this->detail('loading-unloading');
-    }
-
-    public function storage(): string
-    {
-        return $this->detail('warehouse-storage');
+        return Template::page("Modules\\Services\\Views\\{$slug}", $page);
     }
 }

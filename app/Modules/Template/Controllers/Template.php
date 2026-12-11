@@ -2,55 +2,35 @@
 
 namespace Modules\Template\Controllers;
 
-use App\Controllers\BaseController;
-use Config\Site;
+use CodeIgniter\Exceptions\PageNotFoundException;
+use Modules\Template\Libraries\Schema;
 
-class Template extends BaseController
+class Template
 {
     /**
-     * Merges CI3 compatibility variables ($comp, $company3, $phone, etc.)
+     * Header + menu + page ka view + footer.
+     * $page: title, description, crumbs, image... null ho to 404. $data: view ke liye baaki data.
      */
-    private static function prepareData(array $data): array
+    public static function page(string $view, ?array $page, array $data = []): string
     {
-        $site = config('Site');
-        $comp = $site->getComp();
-
-        // Merge $comp variables directly into data array (CI3 pattern)
-        $data['site'] = $site;
-        $data['comp'] = $comp;
-        foreach ($comp as $k => $v) {
-            if (!isset($data[$k])) {
-                $data[$k] = $v;
-            }
+        if ($page === null) {
+            throw PageNotFoundException::forPageNotFound();
         }
-        $data['data'] = $data;
-        return $data;
-    }
+        $page += ['crumbs' => [], 'robots' => 'index, follow, max-image-preview:large'];
+        $page['title'] = fill($page['title']);
+        if (mb_strlen($page['title']) > 65) { // Google me title kate nahi, isliye company name hata dete hain
+            $page['title'] = explode(' | ', $page['title'])[0];
+        }
+        $page['description'] = fill($page['description']);
 
-    /**
-     * Layout 1: Header + Navigation + Slider + Body + Footer (Used for Homepage)
-     */
-    public static function layout1(array $data = []): string
-    {
-        $data = self::prepareData($data);
+        $content        = view($view, $data + ['crumbs' => $page['crumbs']]);
+        $page['schema'] = Schema::graph($page, $content);
 
-        return view('Modules\Template\Views\header', $data)
-            . view('Modules\Template\Views\navigation', $data)
-            . view('Modules\Template\Views\slider', $data)
-            . view('Modules\Template\Views\body', $data)
-            . view('Modules\Template\Views\footer', $data);
-    }
+        $html = '';
+        foreach (['header', 'navigation', 'body', 'footer'] as $part) {
+            $html .= view("Modules\\Template\\Views\\{$part}", ['page' => $page, 'content' => $content]);
+        }
 
-    /**
-     * Layout 2: Header + Navigation + Body + Footer (Used for Inner Pages)
-     */
-    public static function layout2(array $data = []): string
-    {
-        $data = self::prepareData($data);
-
-        return view('Modules\Template\Views\header', $data)
-            . view('Modules\Template\Views\navigation', $data)
-            . view('Modules\Template\Views\body', $data)
-            . view('Modules\Template\Views\footer', $data);
+        return $html;
     }
 }

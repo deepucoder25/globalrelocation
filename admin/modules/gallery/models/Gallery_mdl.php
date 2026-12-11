@@ -8,23 +8,6 @@ class Gallery_mdl extends CI_Model
 		parent::__construct();
 		$this->table = "gallery";
 	}
-     function uploadData($url)
-	{
-	    echo "jscbkjcs"; die();
-	    
-	    $title = $this->input->post('title');
-	    $details = $this->input->post('details');
-	    $type = $this->input->post('gallery');
-	    
-	    $data = array(
-	        'url'       => $url,
-	        'title'     => $title,
-	        'details'   => $details,
-	        'category'  => $type
-	    );
-	    
-	    $this->db->insert('gallery', $data);
-	}
 	function add_data($data)
 	{
 	   $a=$this->db->insert($this->table,$data);
@@ -50,5 +33,4 @@ class Gallery_mdl extends CI_Model
 	    $a=$this->db->delete($this->table);
 	    return $this->db->affected_rows($a);
 	}
-}	
-	
+}

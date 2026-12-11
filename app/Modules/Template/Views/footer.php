@@ -1,96 +1,75 @@
+<?php
+// Dono service list Services_mdl se banti hain, menu jaisi
+$services = ['Relocation' => [], 'Logistics' => []];
+foreach (\Modules\Services\Models\Services_mdl::all() as $slug => $item) $services[$item['group']]["services/{$slug}"] = esc($item['service']);
+$columns = $services + [
+    'Plan your move' => ['packers-and-movers-charges' => 'Charges', 'cost-calculator' => 'Cost calculator', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Moving tips', 'transit-insurance' => 'Transit insurance', 'how-it-works' => 'How it works', 'blog' => 'Blog'],
+    'Where we work' => ['city/navi-mumbai' => 'Navi Mumbai', 'city/mumbai' => 'Mumbai', 'city/thane' => 'Thane', 'route/mumbai-to-pune' => 'Mumbai to Pune', 'route/mumbai-to-nashik' => 'Mumbai to Nashik', 'route/mumbai-to-delhi' => 'Mumbai to Delhi', 'city' => 'All locations'],
+    'Company' => ['about' => 'About us', 'reviews' => 'Reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'faq' => 'FAQs', 'contact' => 'Contact'],
+];
+$social = [];
+foreach (['facebook' => 'facebook', 'instagram' => 'instagram', 'youtube' => 'youtube', 'linkedin' => 'linkedin', 'twitter' => 'twitter-x'] as $key => $icon) {
+    if (site($key)) $social[$icon] = site($key);
+}
+$contact = array_filter([
+    'geo-alt-fill'   => [null, site('address')],
+    'telephone-fill' => [tel_link(), site('phone')],
+    'envelope-fill'  => ['mailto:' . site('mail'), site('mail')],
+    'clock'          => [null, site('workingHours')],
+], static fn ($row) => $row[1] !== '');
+?>
 <footer class="site-footer">
     <div class="container">
-        <div class="footer-grid">
-            <!-- Brand -->
-            <div>
-                <div class="brand-logo" style="color: #fff; margin-bottom: 14px;">
-                    <div class="brand-icon"><i class="bi bi-box-seam"></i></div>
-                    <div><?= esc($company3 ?? '') ?></div>
+        <div class="footer-top">
+                <a href="<?= base_url() ?>" class="footer-logo"><img src="<?= base_url('assets/img/logo/logo.webp') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52" loading="lazy"></a>
+                <address>
+                    <ul class="footer-contact list-unstyled mb-0">
+                        <?php foreach ($contact as $name => [$href, $value]): ?>
+                        <li><?= icon($name) ?><?= $href ? '<a href="' . esc($href) . '">' . esc($value) . '</a>' : '<span>' . esc($value) . '</span>' ?></li>
+                        <?php endforeach ?>
+                    </ul>
+                    <?php if (site('gstNumber')): ?><p class="mb-0">GSTIN: <?= esc(site('gstNumber')) ?></p><?php endif ?>
+                </address>
+                <?php if ($social): ?>
+                <div class="footer-social">
+                    <?php foreach ($social as $icon => $url): ?>
+                    <a href="<?= esc($url) ?>" target="_blank" rel="noopener" aria-label="<?= ucfirst($icon) ?>"><?= icon($icon) ?></a>
+                    <?php endforeach ?>
                 </div>
-                <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; color: #94a3b8;"><?= esc($tagline ?? ($site->comp['tagline'] ?? '')) ?></p>
-                <div style="display: flex; gap: 10px;">
-                    <?php if (!empty($facebookhtml) && $facebookhtml !== '#'): ?>
-                        <a href="<?= esc($facebookhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-facebook"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($twitterhtml) && $twitterhtml !== '#'): ?>
-                        <a href="<?= esc($twitterhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-twitter-x"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($instagramhtml) && $instagramhtml !== '#'): ?>
-                        <a href="<?= esc($instagramhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-instagram"></i></a>
-                    <?php endif; ?>
-                    <?php if (!empty($linkedinhtml) && $linkedinhtml !== '#'): ?>
-                        <a href="<?= esc($linkedinhtml) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: #fff;"><i class="bi bi-linkedin"></i></a>
-                    <?php endif; ?>
-                </div>
-            </div>
-
-            <!-- Quick Links -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Navigation</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('/') ?>" style="color: #cbd5e1;">Home</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('about') ?>" style="color: #cbd5e1;">About Us</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('why-choose-us') ?>" style="color: #cbd5e1;">Why Choose Us</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services') ?>" style="color: #cbd5e1;">All Services</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city') ?>" style="color: #cbd5e1;">All States & Cities</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('privacy-policy') ?>" style="color: #cbd5e1;">Privacy Policy</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('terms-and-conditions') ?>" style="color: #cbd5e1;">Terms & Conditions</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('contact') ?>" style="color: #cbd5e1;">Contact Us</a></p>
-            </div>
-
-            <!-- Services -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Services</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/household-moving') ?>" style="color: #cbd5e1;">Household Moving</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/office-relocation') ?>" style="color: #cbd5e1;">Office Shifting</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/vehicle-transportation') ?>" style="color: #cbd5e1;">Car & Bike Moving</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/warehouse-storage') ?>" style="color: #cbd5e1;">Warehouse Storage</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('services/packing-moving') ?>" style="color: #cbd5e1;">Packaging & Crating</a></p>
-            </div>
-
-            <!-- Top City Hubs -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Top Locations</h4>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/delhi') ?>" style="color: #cbd5e1;">Delhi NCR</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/maharashtra') ?>" style="color: #cbd5e1;">Maharashtra</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/uttar-pradesh') ?>" style="color: #cbd5e1;">Uttar Pradesh</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/bihar') ?>" style="color: #cbd5e1;">Bihar Hub</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/karnataka') ?>" style="color: #cbd5e1;">Karnataka</a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= site_url('city/west-bengal') ?>" style="color: #cbd5e1;">West Bengal</a></p>
-            </div>
-
-            <!-- Head Office -->
-            <div>
-                <h4 style="color: #fff; margin-bottom: 16px; font-weight: 700;">Head Office</h4>
-                <p style="margin-bottom: 10px; font-size: 0.9rem; color: #cbd5e1;"><?= esc($address ?? '') ?></p>
-                <p style="margin-bottom: 10px;"><a <?= $phonehtml ?? '' ?> style="color: #38bdf8; font-weight: 700;"><?= esc($phone ?? '') ?></a></p>
-                <p style="margin-bottom: 10px;"><a href="<?= esc($mailhtml ?? '') ?>" style="color: #cbd5e1;"><?= esc($mail ?? '') ?></a></p>
-                <?php if (!empty($whatsapphtml)): ?>
-                <p style="margin-top: 15px;">
-                    <a href="<?= esc($whatsapphtml) ?>" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #25d366; color: #fff; padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-decoration: none;">
-                        <i class="bi bi-whatsapp"></i> WhatsApp Chat
-                    </a>
-                </p>
-                <?php endif; ?>
-            </div>
+                <?php endif ?>
         </div>
-
-        <div class="footer-bottom">
-            <div>&copy; <?= date('Y') ?> <?= esc($company3 ?? '') ?>. All rights reserved.</div>
-            <div class="footer-legal-links" style="display: flex; gap: 15px; align-items: center;">
-                <a href="<?= site_url('privacy-policy') ?>" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Privacy Policy</a>
-                <span style="color: rgba(255,255,255,0.25);">|</span>
-                <a href="<?= site_url('terms-and-conditions') ?>" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#94a3b8'">Terms & Conditions</a>
+        <div class="row gy-5 pb-5">
+            <?php foreach ($columns as $title => $links): ?>
+            <div class="col-6 col-md-4 col-lg">
+                <p class="footer-title"><?= $title ?></p>
+                <ul class="list-unstyled mb-0">
+                    <?php foreach ($links as $path => $text): ?>
+                    <li><a href="<?= site_url($path) ?>"><?= $text ?></a></li>
+                    <?php endforeach ?>
+                </ul>
             </div>
+            <?php endforeach ?>
+        </div>
+    </div>
+    <div class="copyright">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; <?= date('Y') . ' ' . esc(site('company3')) ?></span>
+            <span class="d-flex flex-wrap gap-2 column-gap-4"><a href="<?= site_url('privacy') ?>">Privacy policy</a><a href="<?= site_url('terms') ?>">Terms and conditions</a></span>
         </div>
     </div>
 </footer>
-
-<!-- Quote Modal Component (Callable site-wide) -->
+<?php // Mobile: teeno button neeche ki patti me. Desktop: floating buttons ?>
+<div class="mobile-bar d-lg-none">
+    <?php if (site('phone')): ?><a href="<?= tel_link() ?>"><?= icon('telephone-fill') ?> Call</a><?php endif ?>
+    <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" class="float-whatsapp" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a><?php endif ?>
+    <a href="<?= site_url('contact') ?>" class="accent" data-quote><?= icon('file-earmark-text') ?> Get a quote</a>
+</div>
+<a href="<?= site_url('contact') ?>" class="side-quote d-none d-lg-flex" data-quote><?= icon('file-earmark-text') ?> Get a quote</a>
+<div class="float-buttons d-none d-lg-grid">
+    <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span>WhatsApp</span><?= icon('whatsapp') ?></a><?php endif ?>
+    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" aria-label="Call <?= esc(site('phone')) ?>"><span><?= esc(site('phone')) ?></span><?= icon('telephone-fill') ?></a><?php endif ?>
+</div>
 <?= view('Modules\Contacts\Views\quotemodal') ?>
-
-<!-- Bootstrap 5 JS Bundle CDN -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= base_url('assets/js/form.js') ?>"></script>
-
+<script src="<?= base_url('assets/js/app.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/app.js') ?>" defer></script>
 </body>
 </html>

@@ -913,13 +913,6 @@
             </div>
 
             <!-- Search Capsule -->
-            <div class="header-search-wrapper">
-                <div class="header-search-box">
-                    <i class="fa fa-search search-icon"></i>
-                    <input type="text" placeholder="Search anything..." ng-model="globalAdminSearch">
-                    <span class="search-kbd">Ctrl + K</span>
-                </div>
-            </div>
 
             <!-- Header Right Icons & Profile -->
             <div class="header-right-cluster">
@@ -960,12 +953,6 @@
                         <div class="notif-box-footer">
                             <a href="#/booking" class="notif-quick-link" onclick="closeNotifBox()"><i
                                     class="fa fa-calendar"></i> Bookings</a>
-                            <span class="notif-link-dot">•</span>
-                            <a href="#/contact" class="notif-quick-link" onclick="closeNotifBox()"><i
-                                    class="fa fa-envelope"></i> Contacts</a>
-                            <span class="notif-link-dot">•</span>
-                            <a href="#/logs" class="notif-quick-link" onclick="closeNotifBox()"><i
-                                    class="fa fa-list"></i> Logs</a>
                         </div>
                     </div>
                 </div>
@@ -981,7 +968,6 @@
                             <i class="fa fa-angle-down user-chip-caret"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-right glass-dropdown-menu">
-                            <li><a href="#/logs"><i class="fa fa-list"></i> View Logs</a></li>
                             <li><a href="#/change_password"><i class="fa fa-user-circle"></i> Account Settings</a></li>
                             <li class="divider"></li>
                             <li><a href="<?= site_url('admin/login/logout') ?>" class="text-danger"><i
@@ -1057,11 +1043,11 @@
                             cachedNotifications = data.notifications;
                             renderNotificationsList(cachedNotifications);
                         } else {
-                            renderNotificationsFallback();
+                            renderNotificationsList([]);
                         }
                     })
                     .catch(function (err) {
-                        renderNotificationsFallback();
+                        renderNotificationsList([]);
                     });
             }
 
@@ -1125,16 +1111,6 @@
                         unreadPill.classList.add('all-read');
                     }
                 }
-            }
-
-            function renderNotificationsFallback() {
-                var fallback = [
-                    { id: 'b_sample_1', title: 'New Booking from Rahul Sharma', desc: 'House Shifting: Mumbai → Delhi', time: '10 mins ago', link: '#/booking', icon: 'fa-calendar-check-o', bg_color: 'notif-icon-blue' },
-                    { id: 'c_sample_2', title: 'Inquiry from Priya Verma', desc: 'Office relocation quote requested', time: '2 hours ago', link: '#/contact', icon: 'fa-envelope-o', bg_color: 'notif-icon-purple' },
-                    { id: 'b_sample_3', title: 'New Booking from Amit Kumar', desc: 'Vehicle transport inquiry', time: '5 hours ago', link: '#/booking', icon: 'fa-calendar-check-o', bg_color: 'notif-icon-blue' }
-                ];
-                cachedNotifications = fallback;
-                renderNotificationsList(fallback);
             }
 
             function onNotificationClick(e, id, link) {

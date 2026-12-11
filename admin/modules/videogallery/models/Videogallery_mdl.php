@@ -33,5 +33,4 @@ class Videogallery_mdl extends CI_Model
 	    $a=$this->db->delete($this->table);
 	    return $this->db->affected_rows($a);
 	}
-}	
-	
+}

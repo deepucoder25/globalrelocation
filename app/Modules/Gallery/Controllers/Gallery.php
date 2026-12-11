@@ -7,43 +7,27 @@ use Modules\Template\Controllers\Template;
 
 class Gallery extends BaseController
 {
-    public function photo_gallery(): string
+    public function photos(): string
     {
-        $db = \Config\Database::connect();
-        $photos = $db->table('gallery')
-            ->where('status', 1)
-            ->orderBy('auto_id', 'DESC')
-            ->get()
-            ->getResult();
+        $photos = $this->db->table('gallery')->where('status', 1)->orderBy('auto_id', 'DESC')->get()->getResult();
+        $photos = array_filter($photos, static fn ($photo) => upload_url('gallery', $photo->image) !== '');
 
-        $company = $this->comp['company3'] ?? '';
-        $data['title']       = "Photo Gallery | " . $company;
-        $data['description'] = "Explore visual highlights of our cargo handling, warehouse storage, specialized container fleets, and relocation operations at " . $company . ".";
-        $data['page']        = 'photo-gallery';
-        $data['module']      = 'gallery';
-        $data['photos']      = $photos;
-        $data['view_file']   = 'Modules\Gallery\Views\photo_gallery';
-
-        return Template::layout2($data);
+        return Template::page('Modules\Gallery\Views\photo-gallery', [
+            'title'       => 'Packing and Moving Photo Gallery | {company3}',
+            'description' => 'Photos of packing, loading, storage and vehicle transport, with notes on what good packing looks like and how to photograph your own goods before a move.',
+            'type'        => 'ImageGallery',
+            'crumbs'      => ['Photo gallery'],
+        ], ['photos' => $photos]);
     }
 
-    public function video_gallery(): string
+    public function videos(): string
     {
-        $db = \Config\Database::connect();
-        $videos = $db->table('video_gallery')
-            ->where('status', 1)
-            ->orderBy('auto_id', 'DESC')
-            ->get()
-            ->getResult();
+        $videos = $this->db->table('video_gallery')->where('status', 1)->orderBy('auto_id', 'DESC')->get()->getResult();
 
-        $company = $this->comp['company3'] ?? '';
-        $data['title']       = "Video Gallery | " . $company;
-        $data['description'] = "Watch our step-by-step cargo handling processes, transport safety standards, and relocation operations in action at " . $company . ".";
-        $data['page']        = 'video-gallery';
-        $data['module']      = 'gallery';
-        $data['videos']      = $videos;
-        $data['view_file']   = 'Modules\Gallery\Views\video_gallery';
-
-        return Template::layout2($data);
+        return Template::page('Modules\Gallery\Views\video-gallery', [
+            'title'       => 'Video Gallery and Video Survey Guide | {company3}',
+            'description' => 'Watch packing and moving videos, learn how a video survey works, how to record your home for a quote and what to check in any mover\'s videos before booking.',
+            'crumbs'      => ['Video gallery'],
+        ], ['videos' => $videos]);
     }
 }

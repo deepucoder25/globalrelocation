@@ -1,0 +1,165 @@
+<?php
+
+namespace Modules\Services\Models;
+
+/**
+ * Saari services. Menu, footer, service cards, form aur sitemap yahin se chalte hain.
+ * Nayi service: yahan jodiye aur Views/<slug>.php banaiye.
+ */
+class Services_mdl
+{
+    private const SERVICES = [
+        'home-shifting' => [
+            'service'     => 'Home shifting',
+            'group'       => 'Relocation',
+            'icon'        => 'house-door',
+            'short'       => 'Packing, loading, transport and furniture refitting for flats, houses and villas.',
+            'title'       => 'Home Shifting Services in Mumbai | {company3}',
+            'description' => 'Home shifting services in Mumbai, Navi Mumbai and Thane for 1RK to 4BHK homes. What is included, room by room packing, prices, time needed and how to prepare.',
+            'image'       => 'home-shifting-services',
+            'alt'         => 'Bright living room with a sofa, plants and wooden floor',
+        ],
+        'intercity-shifting' => [
+            'service'     => 'Intercity shifting',
+            'group'       => 'Relocation',
+            'icon'        => 'signpost-split',
+            'short'       => 'House moves from Mumbai to other cities, by dedicated truck or shared part load.',
+            'title'       => 'Intercity Packers and Movers from Mumbai | {company3}',
+            'description' => 'Intercity house shifting from Mumbai to Pune, Ahmedabad, Hyderabad, Delhi and more. Compare part load and full truck, prices, transit days and papers.',
+            'image'       => 'intercity-shifting-services',
+            'alt'         => 'Night view of a multi-lane highway used by long-distance trucks',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Pune', 'Ahmedabad', 'Hyderabad', 'Delhi'],
+        ],
+        'office-relocation' => [
+            'service'     => 'Office relocation',
+            'group'       => 'Relocation',
+            'icon'        => 'building',
+            'short'       => 'Desk, server and file moves planned around your working hours, often over a weekend.',
+            'title'       => 'Office Relocation Services in Mumbai | {company3}',
+            'description' => 'Office relocation in Mumbai and Navi Mumbai for startups, clinics, shops and larger offices. Weekend moves, desk labels, IT equipment, timeline and cost factors.',
+            'image'       => 'office-relocation-services',
+            'alt'         => 'Bright open-plan office with desks, chairs and large windows',
+        ],
+        'car-transport' => [
+            'service'     => 'Car transport',
+            'group'       => 'Relocation',
+            'icon'        => 'car-front',
+            'short'       => 'Door pickup and carrier transport for cars, with a photo inspection before loading.',
+            'title'       => 'Car Transport Services in Mumbai: Rates and Papers | {company3}',
+            'description' => 'Car transport from Mumbai and Navi Mumbai to any major city. Rates by distance, open and closed carriers, inspection, papers, NOC and what to do before handover.',
+            'image'       => 'car-transport-services',
+            'alt'         => 'Hand holding out a car key',
+        ],
+        'bike-transport' => [
+            'service'     => 'Bike transport',
+            'group'       => 'Relocation',
+            'icon'        => 'bicycle',
+            'short'       => 'Motorcycles and scooters wrapped, strapped upright and delivered to your new address.',
+            'title'       => 'Bike Transport Services in Mumbai: Charges | {company3}',
+            'description' => 'Bike transport from Mumbai and Navi Mumbai for scooters and motorcycles. Charges by city, how we wrap and load, train parcel or truck, papers and delivery time.',
+            'image'       => 'bike-transport-services',
+            'alt'         => 'Black Royal Enfield motorcycle parked beside an Indian road',
+        ],
+        'packing-unpacking' => [
+            'service'     => 'Packing and unpacking',
+            'group'       => 'Relocation',
+            'icon'        => 'box-seam',
+            'short'       => 'Materials and trained packers for the whole house or only the fragile parts.',
+            'title'       => 'Packing and Unpacking Services in Mumbai | {company3}',
+            'description' => 'Packing and unpacking in Mumbai and Navi Mumbai. Materials we use, how fragile items are packed, what unpacking includes, part-packing options and cost factors.',
+            'image'       => 'packing-and-unpacking-services',
+            'alt'         => 'Person preparing a brown carton on a table with packing paper',
+        ],
+        'loading-unloading' => [
+            'service'     => 'Loading and unloading',
+            'group'       => 'Relocation',
+            'icon'        => 'people',
+            'short'       => 'A lifting crew for your own truck, container or a heavy item that has to move floors.',
+            'title'       => 'Loading and Unloading Services in Mumbai | {company3}',
+            'description' => 'Hire a loading and unloading crew in Mumbai or Navi Mumbai for house goods, office furniture and stock. Crew sizes, stairs, safety and how the price is fixed.',
+            'image'       => 'loading-and-unloading-services',
+            'alt'         => 'Worker on a forklift moving pallets of cartons in a warehouse',
+        ],
+        'goods-transport' => [
+            'service'     => 'Goods transport',
+            'group'       => 'Logistics',
+            'icon'        => 'truck',
+            'short'       => 'Mini trucks, part loads and full trucks for business goods and single items.',
+            'title'       => 'Goods Transport in Mumbai: Mini Truck to Container | {company3}',
+            'description' => 'Goods transport from Mumbai and Navi Mumbai by mini truck, part load or full truck. Vehicle sizes, how freight is charged, e-way bill, packing and entry timings.',
+            'image'       => 'goods-transport-services',
+            'alt'         => 'Line of white trucks parked in a yard on a sunny day',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+        'full-truck-load' => [
+            'service'     => 'Full truck load',
+            'group'       => 'Logistics',
+            'icon'        => 'truck',
+            'short'       => 'A whole truck for your goods, door to door, with no other loads on board.',
+            'title'       => 'Full Truck Load (FTL) Transport from Mumbai | {company3}',
+            'description' => 'Book a full truck from Mumbai or Navi Mumbai for factory goods, stock or machines. Truck sizes, how freight is worked out, driver papers and waiting charges.',
+            'image'       => 'transit-insurance-goods-truck',
+            'alt'         => 'Loaded goods truck with a tarpaulin cover on a hill road',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+        'part-load' => [
+            'service'     => 'Part load transport',
+            'group'       => 'Logistics',
+            'icon'        => 'box-seam',
+            'short'       => 'Share a truck and pay only for the space or weight your goods take.',
+            'title'       => 'Part Load Transport from Mumbai (PTL) | {company3}',
+            'description' => 'Part load transport from Mumbai and Navi Mumbai for cartons, machines and single items. How weight and volume are charged, time by city, packing and labels.',
+            'image'       => 'cartons-handled-in-warehouse',
+            'alt'         => 'Forklift carrying a pallet of sealed cartons in a warehouse',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+        'business-logistics' => [
+            'service'     => 'Business logistics',
+            'group'       => 'Logistics',
+            'icon'        => 'building',
+            'short'       => 'Regular pickups, storage and deliveries for shops, factories and online sellers.',
+            'title'       => 'Business Logistics Services in Navi Mumbai | {company3}',
+            'description' => 'Logistics for shops, factories and online sellers in Navi Mumbai and Mumbai. Regular trips, stock storage, branch transfers and deliveries at agreed rates.',
+            'image'       => 'loading-and-unloading-services',
+            'alt'         => 'Forklift driver moving strapped pallets of cartons in a warehouse',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+        'storage' => [
+            'service'     => 'Storage and warehousing',
+            'group'       => 'Logistics',
+            'icon'        => 'boxes',
+            'short'       => 'Monthly storage for furniture and cartons between two homes, or for longer.',
+            'title'       => 'Household Storage in Navi Mumbai: Monthly Rates | {company3}',
+            'description' => 'Store furniture, cartons or business stock in Navi Mumbai by the month. Rates by home size, how goods are packed and listed, and how to get them back.',
+            'image'       => 'storage-and-warehouse-services',
+            'alt'         => 'Rows of brown cartons stacked on both sides of a warehouse aisle',
+        ],
+        'import-export' => [
+            'service'     => 'Import and export',
+            'group'       => 'Logistics',
+            'icon'        => 'signpost-split',
+            'short'       => 'Pickup, export packing, sea or air freight and customs papers for business cargo.',
+            'title'       => 'Import and Export Logistics in Mumbai | {company3}',
+            'description' => 'Import and export cargo from Mumbai by sea or air. FCL, LCL and air freight compared, Nhava Sheva port, customs papers, Incoterms and what makes up the cost.',
+            'image'       => 'import-export-cargo-containers',
+            'alt'         => 'Coloured shipping containers stacked in rows, ready for loading',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+        'international' => [
+            'service'     => 'International shifting',
+            'group'       => 'Logistics',
+            'icon'        => 'globe-asia-australia',
+            'short'       => 'Export packing, sea or air freight and customs paperwork for moves abroad.',
+            'title'       => 'International Packers and Movers in Mumbai | {company3}',
+            'description' => 'Moving abroad from Mumbai? Compare sea and air freight, shared and full containers, timelines, customs papers, what not to ship and how the cost is worked out.',
+            'image'       => 'international-relocation-services',
+            'alt'         => 'Container ship loaded with coloured containers at sea',
+            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
+        ],
+    ];
+
+    public static function all(): array
+    {
+        return self::SERVICES;
+    }
+}
