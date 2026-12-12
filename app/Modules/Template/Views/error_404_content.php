@@ -9,12 +9,10 @@ $links = [
 ];
 ?>
 <main id="main">
-    <div class="pagehead text-white">
-        <div class="container">
-            <h1>This page does not exist</h1>
-            <p class="lead mb-0">The address may have changed or been typed incorrectly. One of the pages below should help.</p>
-        </div>
-    </div>
+    <?= view('Modules\Template\Views\breadcrumbs', [
+        'h1'   => 'This page does not exist',
+        'lead' => 'The address may have changed or been typed incorrectly. One of the pages below should help.',
+    ]) ?>
     <section class="section">
         <div class="container">
             <div class="section-head"><h2>Popular pages</h2></div>

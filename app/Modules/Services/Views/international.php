@@ -1,25 +1,13 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>International relocation from Mumbai</h1>
-                <p class="lead mb-0">A move abroad has more paperwork than packing. Start two months early and most of it becomes routine.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('international-relocation-services', 'Container ship loaded with coloured containers at sea', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'International relocation from Mumbai',
+    'lead' => 'A move abroad has more paperwork than packing. Start two months early and most of it becomes routine.',
+]) ?>
 
 <section class="section">
     <div class="container">
         <h2 class="mb-4">First decide what is worth shipping</h2>
         <div class="panel prose">
-            <p>This page is for household goods. For business cargo, see <a href="<?= site_url('services/import-export') ?>">import and export</a>.</p>
+            <p>This page is for household goods. For business cargo, see <a href="<?= site_url('import-export') ?>">import and export</a>.</p>
             <p>International freight is charged by volume or weight, whichever is higher. That makes it a poor choice for furniture you could replace cheaply, and a good one for things you cannot replace at all.</p>
             <p>Ask three questions about each item. Will it work there? Indian appliances run on 230 volts, which suits the UK, the Gulf, Singapore, Australia and most of Europe, but not the United States or Canada. Will it fit? Apartments in London and Singapore are small. Would you pay for it twice? Shipping a plain study table can cost more than buying a new one.</p>
             <p>What people rarely regret sending: books, good kitchenware, children's things, clothes, musical instruments, art, and one or two pieces of furniture that mean something to them.</p>
@@ -144,7 +132,7 @@
         <h2 class="mb-4">Closing the house in Mumbai</h2>
         <div class="panel prose">
             <p>The shipment is one part of leaving. Close or convert your bank accounts to non-resident status, transfer the electricity connection, return the broadband router and settle the society's dues. Sell the car or decide who will use it. Give a relative a written authority for post and tax matters.</p>
-            <p>If you are not sure how long you will stay, ship less and keep the rest. Furniture can wait in our <a href="<?= site_url('services/storage') ?>">storage</a> for the first few months. Once you know the new home, decide whether to send it, sell it or bring it back into a flat here.</p>
+            <p>If you are not sure how long you will stay, ship less and keep the rest. Furniture can wait in our <a href="<?= site_url('storage') ?>">storage</a> for the first few months. Once you know the new home, decide whether to send it, sell it or bring it back into a flat here.</p>
             <p>And keep one suitcase for the first two weeks that does not depend on any container. It should have bedding, adapters, school papers, medicines with prescriptions and a saucepan.</p>
         </div>
     </div>

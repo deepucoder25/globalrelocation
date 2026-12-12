@@ -10,13 +10,16 @@ class Contacts extends BaseController
 {
     public function index(): string
     {
-        return Template::page('Modules\Contacts\Views\contact', [
-            'title'       => 'Contact Us in Koparkhairane, Navi Mumbai | {company3}',
-            'description' => 'Contact {company3} in Koparkhairane, Navi Mumbai for a shifting or transport quote. Call or use the form, and see what happens next.',
-            'type'        => 'ContactPage',
-            'crumbs'      => ['Contact us'],
-            'image'       => 'keys-to-new-home',
-        ]);
+        $data['title']       = "Contact Us in Koparkhairane, Navi Mumbai | " . $this->comp['company3'];
+        $data['description'] = "Contact " . $this->comp['company3'] . " in Koparkhairane, Navi Mumbai for a shifting or transport quote. Call or use the form, and see what happens next.";
+        $data['type']        = 'ContactPage';
+        $data['crumbs']      = ['Contact us'];
+        $data['image']       = 'keys-to-new-home';
+        $data['page']        = 'contact';
+        $data['module']      = 'contacts';
+        $data['view_file']   = 'Modules\Contacts\Views\contact';
+
+        return Template::layout2($data);
     }
 
     /** Website ke saare enquiry forms yahin aate hain aur "bookings" table me save hote hain */

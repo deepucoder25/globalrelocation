@@ -1,16 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Where we work</h1>
-                <p class="lead mb-0">One office in Koparkhairane, pickups across Navi Mumbai, Mumbai and Thane, and deliveries to cities all over India.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('state/csmt-building-mumbai', 'Chhatrapati Shivaji Maharaj Terminus building in Mumbai', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Where we work',
+    'lead' => 'One office in Koparkhairane, pickups across Navi Mumbai, Mumbai and Thane, and deliveries to cities all over India.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -147,7 +139,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>Going somewhere else? Enter the kilometres in the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a>. Business cargo is priced by truck or by weight: see <a href="<?= site_url('services/full-truck-load') ?>">full truck load</a> and <a href="<?= site_url('services/part-load') ?>">part load</a>.</p>
+            <p>Going somewhere else? Enter the kilometres in the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a>. Business cargo is priced by truck or by weight: see <a href="<?= site_url('full-truck-load') ?>">full truck load</a> and <a href="<?= site_url('part-load') ?>">part load</a>.</p>
         </div>
     </div>
 </section>
@@ -215,7 +207,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you deliver outside India?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. See <a href="<?= site_url('services/international') ?>">international shifting</a> for household goods and <a href="<?= site_url('services/import-export') ?>">import and export</a> for business cargo.</p></div>
+                    <div class="prose"><p>Yes. See <a href="<?= site_url('international') ?>">international shifting</a> for household goods and <a href="<?= site_url('import-export') ?>">import and export</a> for business cargo.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you pick up from MIDC areas?<?= icon('chevron-down') ?></summary>

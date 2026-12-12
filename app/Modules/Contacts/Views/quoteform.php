@@ -5,7 +5,7 @@
  */
 $full ??= false;
 $id       = url_title($source, '-', true);
-$services = array_column(\Modules\Services\Models\Services_mdl::all(), 'service');
+$services = ['Home shifting', 'Intercity shifting', 'Office relocation', 'Car transport', 'Bike transport', 'Packing and unpacking', 'Loading and unloading', 'Goods transport', 'Full truck load', 'Part load transport', 'Business logistics', 'Storage and warehousing', 'Import and export', 'International shifting'];
 ?>
 <form action="<?= site_url('contacts/booking') ?>" method="post" class="quote-form" data-ajax>
     <?= csrf_field() ?>

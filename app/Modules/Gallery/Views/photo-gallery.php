@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Photo gallery</h1>
-                <p class="lead mb-0">Pictures of the work, and what to look for in them when you compare movers.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Photo gallery',
+    'lead' => 'Pictures of the work, and what to look for in them when you compare movers.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -30,11 +23,21 @@
             <p>These are reference images for each service. Photos from our own jobs are added here when customers allow us to publish them.</p>
         </div>
         <div class="row g-4">
-            <?php foreach (array_slice(\Modules\Services\Models\Services_mdl::all(), 0, 9) as $service): ?>
+            <?php foreach ([
+                ['home-shifting-services', 'Bright living room with a sofa, plants and wooden floor', 'Home shifting: packing, loading, transport and furniture refitting for flats, houses and villas.'],
+                ['intercity-shifting-services', 'Night view of a multi-lane highway used by long-distance trucks', 'Intercity shifting: house moves from Mumbai to other cities, by dedicated truck or shared part load.'],
+                ['office-relocation-services', 'Bright open-plan office with desks, chairs and large windows', 'Office relocation: desk, server and file moves planned around your working hours, often over a weekend.'],
+                ['car-transport-services', 'Hand holding out a car key', 'Car transport: door pickup and carrier transport for cars, with a photo inspection before loading.'],
+                ['bike-transport-services', 'Black Royal Enfield motorcycle parked beside an Indian road', 'Bike transport: motorcycles and scooters wrapped, strapped upright and delivered to your new address.'],
+                ['packing-and-unpacking-services', 'Person preparing a brown carton on a table with packing paper', 'Packing and unpacking: materials and trained packers for the whole house or only the fragile parts.'],
+                ['loading-and-unloading-services', 'Worker on a forklift moving pallets of cartons in a warehouse', 'Loading and unloading: a lifting crew for your own truck, container or a heavy item that has to move floors.'],
+                ['goods-transport-services', 'Line of white trucks parked in a yard on a sunny day', 'Goods transport: mini trucks, part loads and full trucks for business goods and single items.'],
+                ['transit-insurance-goods-truck', 'Loaded goods truck with a tarpaulin cover on a hill road', 'Full truck load: a whole truck for your goods, door to door, with no other loads on board.'],
+            ] as [$image, $alt, $caption]): ?>
             <div class="col-sm-6 col-lg-4">
                 <figure class="tile h-100 mb-0">
-                    <div class="zoom"><?= img($service['image'], $service['alt'], 'photo') ?></div>
-                    <figcaption class="p-3"><?= esc($service['service'] . ': ' . lcfirst($service['short'])) ?></figcaption>
+                    <div class="zoom"><?= img($image, $alt, 'photo') ?></div>
+                    <figcaption class="p-3"><?= esc($caption) ?></figcaption>
                 </figure>
             </div>
             <?php endforeach ?>
@@ -172,7 +175,7 @@
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="box link h-100">
-                    <h3 class="mb-1"><a href="<?= site_url('services/packing-unpacking') ?>" class="stretched-link">Packing service</a><?= icon('arrow-right') ?></h3>
+                    <h3 class="mb-1"><a href="<?= site_url('packing-unpacking') ?>" class="stretched-link">Packing service</a><?= icon('arrow-right') ?></h3>
                     <p class="mb-0">The materials in these pictures and what each is for.</p>
                 </div>
             </div>

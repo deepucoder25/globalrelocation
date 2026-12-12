@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Intercity shifting from Mumbai</h1>
-                <p class="lead mb-0">Moving to another state is mostly a question of three choices: which truck, which packing and which date. This page helps you make them.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('intercity-shifting-services', 'Night view of a multi-lane highway used by long-distance trucks', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Intercity shifting from Mumbai',
+    'lead' => 'Moving to another state is mostly a question of three choices: which truck, which packing and which date. This page helps you make them.',
+]) ?>
 
 <section class="section">
     <div class="container">

@@ -1,19 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Import and export logistics in Mumbai</h1>
-                <p class="lead mb-0">For companies sending goods abroad or bringing them in. We arrange the transport and the papers around it, from your gate to the port and beyond.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('import-export-cargo-containers', 'Coloured shipping containers stacked in rows, ready for loading', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Import and export logistics in Mumbai',
+    'lead' => 'For companies sending goods abroad or bringing them in. We arrange the transport and the papers around it, from your gate to the port and beyond.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -21,7 +9,7 @@
         <div class="panel prose">
             <p>An export order passes through many hands. A truck takes the goods to the port, a customs broker files the papers, a shipping line or airline carries the cargo, and somebody else clears and delivers it abroad. Most problems begin where one of them hands over to the next.</p>
             <p>Our part is to plan and arrange this chain: pickup from your factory or godown, packing that suits a ship or a plane, transport to the port or airport, and space with a carrier. Customs filing is done by a licensed customs broker, in your company's name. You stay the exporter or importer on paper, so the codes, the invoice and the description of the goods must come from you.</p>
-            <p>This page is about business cargo. If you are moving your own household abroad, the rules and papers are different. Please read <a href="<?= site_url('services/international') ?>">international shifting</a> instead.</p>
+            <p>This page is about business cargo. If you are moving your own household abroad, the rules and papers are different. Please read <a href="<?= site_url('international') ?>">international shifting</a> instead.</p>
         </div>
     </div>
 </section>
@@ -126,7 +114,7 @@
         <div class="panel prose">
             <p>An import is won or lost before the goods leave the supplier. Find out the HS code and the duty first. The total usually has basic customs duty, a surcharge on it and IGST, and it is worked out on the value including freight and insurance. A cheap product with a high duty is not cheap.</p>
             <p>Then check if the product is allowed in. Toys, many electrical items and some steel goods need a BIS mark. Food needs FSSAI clearance. Goods that arrive without the approval stay at the port, and rent is charged for each day.</p>
-            <p>The bill of entry should be filed before the ship or plane arrives. Ask the supplier for the invoice, packing list and transport document early, and compare them line by line. After clearance we can bring the cargo to your door as a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a>, or keep it in <a href="<?= site_url('services/storage') ?>">storage</a> until you need it.</p>
+            <p>The bill of entry should be filed before the ship or plane arrives. Ask the supplier for the invoice, packing list and transport document early, and compare them line by line. After clearance we can bring the cargo to your door as a <a href="<?= site_url('full-truck-load') ?>">full truck</a>, or keep it in <a href="<?= site_url('storage') ?>">storage</a> until you need it.</p>
         </div>
     </div>
 </section>

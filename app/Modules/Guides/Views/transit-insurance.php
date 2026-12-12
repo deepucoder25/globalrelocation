@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Transit insurance and damage claims</h1>
-                <p class="lead mb-0">Most people ask about insurance after something breaks. Ten minutes now will tell you whether you need it and how to make a claim that is not rejected.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('transit-insurance-goods-truck', 'Loaded Indian goods truck with a tarpaulin cover on a mountain road', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Transit insurance and damage claims',
+    'lead' => 'Most people ask about insurance after something breaks. Ten minutes now will tell you whether you need it and how to make a claim that is not rejected.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -107,8 +99,8 @@
     <div class="container">
         <h2 class="mb-4">Cars, bikes and stored goods</h2>
         <div class="panel prose">
-            <p>A vehicle on a carrier is a special case. Your motor policy may cover it while it is being transported by road, but conditions differ, so call your insurer with the policy number and ask for a reply by email. If it is not covered, take transit cover for the vehicle's current insured value. The inspection sheet signed at pickup is the main evidence for any claim. See <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a>.</p>
-            <p>Goods in storage need a different policy. Transit cover ends when the goods are unloaded at the warehouse. For a stay of several months ask for storage cover against fire, flood and theft. The <a href="<?= site_url('services/storage') ?>">storage</a> page lists other questions to ask.</p>
+            <p>A vehicle on a carrier is a special case. Your motor policy may cover it while it is being transported by road, but conditions differ, so call your insurer with the policy number and ask for a reply by email. If it is not covered, take transit cover for the vehicle's current insured value. The inspection sheet signed at pickup is the main evidence for any claim. See <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a>.</p>
+            <p>Goods in storage need a different policy. Transit cover ends when the goods are unloaded at the warehouse. For a stay of several months ask for storage cover against fire, flood and theft. The <a href="<?= site_url('storage') ?>">storage</a> page lists other questions to ask.</p>
         </div>
     </div>
 </section>

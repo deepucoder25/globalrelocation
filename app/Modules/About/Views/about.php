@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>About <?= esc(site('company3')) ?></h1>
-                <p class="lead mb-0">A relocation and logistics company in Koparkhairane, Navi Mumbai. We shift homes, offices and vehicles, and we move goods for businesses.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('cartons-handled-in-warehouse', 'Forklift moving a pallet of sealed cartons in a warehouse', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'About ' . site('company3'),
+    'lead' => 'A relocation and logistics company in Koparkhairane, Navi Mumbai. We shift homes, offices and vehicles, and we move goods for businesses.',
+]) ?>
 
 <section class="section">
     <div class="container">

@@ -2,22 +2,10 @@
 $rates = config('Rates');
 [$km] = $rates->cities['Ahmedabad'];
 ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Mumbai to Ahmedabad packers and movers</h1>
-                <p class="lead mb-0">About 530 km on NH 48, with Vapi, Surat and Vadodara on the way. A full truck normally takes two to three days, door to door.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('state/sabarmati-river-ahmedabad', 'Sabarmati riverfront in Ahmedabad seen from above', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Mumbai to Ahmedabad packers and movers',
+    'lead' => 'About 530 km on NH 48, with Vapi, Surat and Vadodara on the way. A full truck normally takes two to three days, door to door.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -143,7 +131,7 @@ $rates = config('Rates');
     <div class="container">
         <h2 class="mb-4">Cargo from Navi Mumbai to Gujarat</h2>
         <div class="panel prose">
-            <p>This road also carries a lot of business goods: textiles, chemicals, medicines, machine parts and paper. From Turbhe, Taloja or Bhiwandi, a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> can be loaded in the evening and reach Surat the next morning. Smaller lots go by <a href="<?= site_url('services/part-load') ?>">part load</a> and take longer.</p>
+            <p>This road also carries a lot of business goods: textiles, chemicals, medicines, machine parts and paper. From Turbhe, Taloja or Bhiwandi, a <a href="<?= site_url('full-truck-load') ?>">full truck</a> can be loaded in the evening and reach Surat the next morning. Smaller lots go by <a href="<?= site_url('part-load') ?>">part load</a> and take longer.</p>
             <p>We don't carry fuel, acids or gas. Some other chemicals need a special vehicle and a trained driver. Send us the product name and the safety sheet first, and we will tell you if we can take it.</p>
         </div>
     </div>
@@ -173,7 +161,7 @@ $rates = config('Rates');
                 </details>
                 <details class="faq" name="faq">
                     <summary>Should I send my car by carrier?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>You can drive it in a day. A carrier is useful if nobody is free to drive, or if you are travelling by train with the family. See <a href="<?= site_url('services/car-transport') ?>">car transport</a>.</p></div>
+                    <div class="prose"><p>You can drive it in a day. A carrier is useful if nobody is free to drive, or if you are travelling by train with the family. See <a href="<?= site_url('car-transport') ?>">car transport</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Will the same crew come to Ahmedabad?<?= icon('chevron-down') ?></summary>

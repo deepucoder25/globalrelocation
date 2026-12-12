@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Full truck load transport from Mumbai</h1>
-                <p class="lead mb-0">One sender, one truck, one destination. Your goods are loaded once at your gate and unloaded once at the other end.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('transit-insurance-goods-truck', 'Loaded goods truck with a tarpaulin cover on a hill road', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Full truck load transport from Mumbai',
+    'lead' => 'One sender, one truck, one destination. Your goods are loaded once at your gate and unloaded once at the other end.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -22,7 +10,7 @@
         <div class="panel prose">
             <p>A full truck load, or FTL, means the vehicle is yours for the trip. Nobody else's goods are on it, and it does not stop at a godown to collect more. You pay for the truck, not for each carton.</p>
             <p>People often think they need enough goods to fill the truck. They do not. A full truck is the better choice when the load is above half the truck, when the date is fixed, or when the goods should not be lifted more than twice. Glass panels, finished furniture, printed material for a launch and machines on a pallet all belong here, even if there is space left over.</p>
-            <p>If your load is a few cartons or under about half a truck and the date is flexible, <a href="<?= site_url('services/part-load') ?>">part load transport</a> will cost less. If you are not sure, send us the weight and the three measurements of the stack. The answer is usually clear within a minute.</p>
+            <p>If your load is a few cartons or under about half a truck and the date is flexible, <a href="<?= site_url('part-load') ?>">part load transport</a> will cost less. If you are not sure, send us the weight and the three measurements of the stack. The answer is usually clear within a minute.</p>
         </div>
     </div>
 </section>
@@ -175,7 +163,7 @@
             <p>A full truck quote includes some free time for loading and unloading. After that, a detention charge applies for the extra hours or days. The truck and driver could have been on the next trip, and that is what you pay for.</p>
             <p>Two things cause most of it. The first is a warehouse that takes delivery only by appointment, and nobody booked one. The second is reaching Mumbai or another big city in the morning, when heavy vehicles have to wait outside. Both can be planned for if you tell us early.</p>
             <p>If you load in Turbhe, Pawane, Mahape, Rabale or Taloja, check the queue at your own gate too. A 32 foot container that can't turn inside the plot will block the service road, and the traffic police won't wait for your loading to finish.</p>
-            <p>If the goods are valuable, think about cover before loading and not after. A transporter's own liability is limited by law, and it can be far below the price of a machine or a truckload of electronics. Our page on <a href="<?= site_url('transit-insurance') ?>">transit insurance</a> explains what to ask for. If the goods have to wait for the receiver, they can go into <a href="<?= site_url('services/storage') ?>">storage</a> first.</p>
+            <p>If the goods are valuable, think about cover before loading and not after. A transporter's own liability is limited by law, and it can be far below the price of a machine or a truckload of electronics. Our page on <a href="<?= site_url('transit-insurance') ?>">transit insurance</a> explains what to ask for. If the goods have to wait for the receiver, they can go into <a href="<?= site_url('storage') ?>">storage</a> first.</p>
         </div>
     </div>
 </section>
@@ -194,7 +182,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I share the truck to reduce the cost?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Then it becomes part load. See <a href="<?= site_url('services/part-load') ?>">part load transport</a>, where you pay only for the space or weight you use.</p></div>
+                    <div class="prose"><p>Then it becomes part load. See <a href="<?= site_url('part-load') ?>">part load transport</a>, where you pay only for the space or weight you use.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>How early should I book?<?= icon('chevron-down') ?></summary>
@@ -212,7 +200,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I use this for a house move?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>You can, but a house needs packing and furniture work too. <a href="<?= site_url('services/intercity-shifting') ?>">Intercity shifting</a> includes those.</p></div>
+                    <div class="prose"><p>You can, but a house needs packing and furniture work too. <a href="<?= site_url('intercity-shifting') ?>">Intercity shifting</a> includes those.</p></div>
                 </details>
             </div>
         </div>

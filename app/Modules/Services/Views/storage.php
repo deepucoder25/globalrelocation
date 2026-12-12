@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Household storage in Navi Mumbai</h1>
-                <p class="lead mb-0">For the six weeks between two leases, the year abroad, or the renovation that was supposed to take a month.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('storage-and-warehouse-services', 'Rows of brown cartons stacked on both sides of a warehouse aisle', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Household storage in Navi Mumbai',
+    'lead' => 'For the six weeks between two leases, the year abroad, or the renovation that was supposed to take a month.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -143,7 +131,7 @@
         <div class="panel prose">
             <p>Bikes and cars can be stored for shorter periods, depending on space. The vehicle should be clean, with little fuel, and the battery terminal disconnected. Tyres are inflated a little above normal because they lose air while standing.</p>
             <p>A car that stands still for more than two months needs attention: a start every few weeks, fresh fuel at the end and a battery check. If nobody can do that for you, selling the car before a long posting is often wiser.</p>
-            <p>If you need the vehicle in another city rather than in a shed, compare with <a href="<?= site_url('services/car-transport') ?>">car transport</a> or <a href="<?= site_url('services/bike-transport') ?>">bike transport</a>. Sending it directly costs less than storing it and sending it later.</p>
+            <p>If you need the vehicle in another city rather than in a shed, compare with <a href="<?= site_url('car-transport') ?>">car transport</a> or <a href="<?= site_url('bike-transport') ?>">bike transport</a>. Sending it directly costs less than storing it and sending it later.</p>
         </div>
     </div>
 </section>
@@ -168,7 +156,7 @@
             <div class="col-lg-6">
                 <details class="faq" name="faq">
                     <summary>Will you deliver to another city afterwards?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. Goods leave storage and go straight onto an intercity truck. See <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a>.</p></div>
+                    <div class="prose"><p>Yes. Goods leave storage and go straight onto an intercity truck. See <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>How do I pay while I am abroad?<?= icon('chevron-down') ?></summary>

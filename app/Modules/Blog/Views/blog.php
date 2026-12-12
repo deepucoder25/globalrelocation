@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Relocation and logistics guides</h1>
-                <p class="lead mb-0">Longer articles on questions that come up during surveys and on moving day.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Relocation and logistics guides',
+    'lead' => 'Longer articles on questions that come up during surveys and on moving day.',
+]) ?>
 
 <?= view('Modules\Blog\Views\latest_posts', ['heading' => 'Latest guides', 'class' => 'section', 'posts' => $posts]) ?>
 
@@ -42,7 +35,7 @@
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
-                    <div class="card-head"><?= icon('car-front', 'icon-lg') ?><h3><a href="<?= site_url('services/car-transport') ?>" class="stretched-link">Vehicles</a></h3></div>
+                    <div class="card-head"><?= icon('car-front', 'icon-lg') ?><h3><a href="<?= site_url('car-transport') ?>" class="stretched-link">Vehicles</a></h3></div>
                     <p class="mb-0">Transport by carrier, papers for another state and preparation.</p>
                 </div>
             </div>
@@ -89,10 +82,10 @@
             <li><?= icon('check2') ?><div><strong>Cheapest days to move?</strong> Tuesday to Thursday, between the 5th and the 25th.</div></li>
             <li><?= icon('check2') ?><div><strong>When do I empty the fridge?</strong> The evening before, with the door left open overnight.</div></li>
             <li><?= icon('check2') ?><div><strong>What goes into the truck last?</strong> The first-night box, the toolkit and cleaning things.</div></li>
-            <li><?= icon('check2') ?><div><strong>Can my bike go with the furniture?</strong> Yes, on a dedicated truck. See <a href="<?= site_url('services/bike-transport') ?>">bike transport</a>.</div></li>
+            <li><?= icon('check2') ?><div><strong>Can my bike go with the furniture?</strong> Yes, on a dedicated truck. See <a href="<?= site_url('bike-transport') ?>">bike transport</a>.</div></li>
             <li><?= icon('check2') ?><div><strong>What do I sign?</strong> The item list at loading and the delivery copy after checking. Never sign a blank page.</div></li>
             <li><?= icon('check2') ?><div><strong>Who books the lift?</strong> You do, at both buildings. Ask for the padding to be put up.</div></li>
-            <li><?= icon('check2') ?><div><strong>What if the new flat is late?</strong> Ask about a day on the truck, or <a href="<?= site_url('services/storage') ?>">storage</a> by the month.</div></li>
+            <li><?= icon('check2') ?><div><strong>What if the new flat is late?</strong> Ask about a day on the truck, or <a href="<?= site_url('storage') ?>">storage</a> by the month.</div></li>
         </ul>
     </div>
 </section>

@@ -2,22 +2,10 @@
 $rates = config('Rates');
 [$km] = $rates->cities['Nashik'];
 ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Mumbai to Nashik packers and movers</h1>
-                <p class="lead mb-0">About 160 km from Navi Mumbai by NH 160. For a 1BHK, you can have morning tea in Mumbai and sleep in your own bed in Nashik.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('trucks-on-highway', 'Trucks moving on a highway in daylight', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Mumbai to Nashik packers and movers',
+    'lead' => 'About 160 km from Navi Mumbai by NH 160. For a 1BHK, you can have morning tea in Mumbai and sleep in your own bed in Nashik.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -122,7 +110,7 @@ $rates = config('Rates');
             <li><?= icon('check2') ?><div><strong>Pack clothes, books and toys yourself.</strong> We drop empty cartons a few days before if you ask at booking.</div></li>
             <li><?= icon('check2') ?><div><strong>Keep both lifts or stairs clear.</strong> Waiting is the most expensive thing on this trip.</div></li>
             <li><?= icon('check2') ?><div><strong>Choose a weekday.</strong> The highway is full of weekend cars on Friday evening and Saturday morning.</div></li>
-            <li><?= icon('check2') ?><div><strong>Share a truck.</strong> If you have half a truck and three free days, ask about <a href="<?= site_url('services/part-load') ?>">part load</a>.</div></li>
+            <li><?= icon('check2') ?><div><strong>Share a truck.</strong> If you have half a truck and three free days, ask about <a href="<?= site_url('part-load') ?>">part load</a>.</div></li>
             <li><?= icon('check2') ?><div><strong>Send the bike with the furniture.</strong> You pay for wrapping and space, not for a separate trip.</div></li>
         </ul>
     </div>
@@ -159,7 +147,7 @@ $rates = config('Rates');
     <div class="container">
         <h2 class="mb-4">Goods for Ambad, Satpur and Sinnar</h2>
         <div class="panel prose">
-            <p>Factories in Nashik send and receive parts from Mumbai, Thane and the port every day. We handle single trips with a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> and smaller lots by part load. If you have a fixed weekly run, a monthly rate under <a href="<?= site_url('services/business-logistics') ?>">business logistics</a> is easier than asking for a price each time.</p>
+            <p>Factories in Nashik send and receive parts from Mumbai, Thane and the port every day. We handle single trips with a <a href="<?= site_url('full-truck-load') ?>">full truck</a> and smaller lots by part load. If you have a fixed weekly run, a monthly rate under <a href="<?= site_url('business-logistics') ?>">business logistics</a> is easier than asking for a price each time.</p>
             <p>Grapes, onions and other fresh produce need a ventilated or cooled vehicle and people who do this every season. We don't take those loads.</p>
         </div>
     </div>

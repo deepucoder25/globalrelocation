@@ -1,15 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Moving cost calculator</h1>
-                <p class="lead mb-0">Pick your home size and destination. The range updates as you choose, and you do not have to leave a phone number to see it.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Moving cost calculator',
+    'lead' => 'Pick your home size and destination. The range updates as you choose, and you do not have to leave a phone number to see it.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -163,7 +156,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Does the estimate include unpacking?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>It includes unloading and refitting beds and tables. Opening cartons and arranging their contents is a separate service. See <a href="<?= site_url('services/packing-unpacking') ?>">packing and unpacking</a>.</p></div>
+                    <div class="prose"><p>It includes unloading and refitting beds and tables. Opening cartons and arranging their contents is a separate service. See <a href="<?= site_url('packing-unpacking') ?>">packing and unpacking</a>.</p></div>
                 </details>
             </div>
         </div>

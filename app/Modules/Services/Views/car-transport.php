@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Car transport services in Mumbai</h1>
-                <p class="lead mb-0">Send your car by carrier and save two or three days of driving. Here are the rates, the papers and the checks that protect you.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('car-transport-services', 'Hand holding out a car key', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Car transport services in Mumbai',
+    'lead' => 'Send your car by carrier and save two or three days of driving. Here are the rates, the papers and the checks that protect you.',
+]) ?>
 
 <section class="section">
     <div class="container">

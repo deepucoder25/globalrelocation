@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Bike transport services in Mumbai</h1>
-                <p class="lead mb-0">Scooter, commuter or Royal Enfield: how it is wrapped, what it costs to send and when the railway parcel office is the better choice.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('bike-transport-services', 'Black Royal Enfield motorcycle parked beside an Indian road', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Bike transport services in Mumbai',
+    'lead' => 'Scooter, commuter or Royal Enfield: how it is wrapped, what it costs to send and when the railway parcel office is the better choice.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -125,7 +113,7 @@
         <div class="panel prose">
             <p>Cut the wrap yourself or watch while it is cut. Blades slip. Walk around the bike with the photos open on your phone and look first at the levers, the mirrors, the tank edges and the silencer, because that is where marks appear. Write anything new on the delivery copy before signing it.</p>
             <p>The bike will have almost no petrol, so find the nearest pump before you ride far. Check brake feel and tyre pressure on the first kilometre. Chains often look dry after days in a truck and need a little lubricant.</p>
-            <p>If you are staying in the new state for long, the registration rules are the same as for cars. The <a href="<?= site_url('services/car-transport') ?>">car transport</a> page explains the no objection certificate, and the new RTO will tell you its own tax rate.</p>
+            <p>If you are staying in the new state for long, the registration rules are the same as for cars. The <a href="<?= site_url('car-transport') ?>">car transport</a> page explains the no objection certificate, and the new RTO will tell you its own tax rate.</p>
         </div>
     </div>
 </section>

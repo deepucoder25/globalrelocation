@@ -16,11 +16,16 @@ class Reviews extends BaseController
             ->limit(self::PER_PAGE + 1, ($no - 1) * self::PER_PAGE)->get()->getResult();
         $more    = count($reviews) > self::PER_PAGE ? '<p class="mt-4 mb-0"><a href="' . site_url('reviews?page=' . ($no + 1)) . '">Older reviews</a></p>' : '';
 
-        return Template::page('Modules\Reviews\Views\reviews', [
-            'title'       => 'Customer Reviews of {company3}, Navi Mumbai',
-            'description' => 'Read customer reviews of {company3} in Navi Mumbai, share your own, and learn how we check reviews and how to judge any mover\'s ratings.',
-            'crumbs'      => ['Reviews'],
-        ], ['reviews' => array_slice($reviews, 0, self::PER_PAGE), 'more' => $more]);
+        $data['title']       = "Customer Reviews of " . $this->comp['company3'] . ", Navi Mumbai";
+        $data['description'] = "Read customer reviews of " . $this->comp['company3'] . " in Navi Mumbai, share your own, and learn how we check reviews and how to judge any mover's ratings.";
+        $data['crumbs']      = ['Reviews'];
+        $data['reviews']     = array_slice($reviews, 0, self::PER_PAGE);
+        $data['more']        = $more;
+        $data['page']        = 'reviews';
+        $data['module']      = 'reviews';
+        $data['view_file']   = 'Modules\Reviews\Views\reviews';
+
+        return Template::layout2($data);
     }
 
     public function submit()

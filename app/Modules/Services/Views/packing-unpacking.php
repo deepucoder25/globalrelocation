@@ -1,19 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packing and unpacking services in Mumbai</h1>
-                <p class="lead mb-0">Good packing is boring to watch and easy to judge: the carton is full, it does not rattle, and you can read what is inside from the outside.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('packing-and-unpacking-services', 'Person preparing a brown carton on a table with packing paper', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packing and unpacking services in Mumbai',
+    'lead' => 'Good packing is boring to watch and easy to judge: the carton is full, it does not rattle, and you can read what is inside from the outside.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -162,7 +150,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you pack for international moves?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes, with export-grade material and a detailed list. See <a href="<?= site_url('services/international') ?>">international relocation</a>.</p></div>
+                    <div class="prose"><p>Yes, with export-grade material and a detailed list. See <a href="<?= site_url('international') ?>">international relocation</a>.</p></div>
                 </details>
             </div>
         </div>

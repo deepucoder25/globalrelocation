@@ -1,8 +1,25 @@
 <?php
-$services = \Modules\Services\Models\Services_mdl::all();
-// Services menu ke do hisse
-$groups = ['Relocation' => [], 'Logistics' => []];
-foreach ($services as $slug => $item) $groups[$item['group']][$slug] = $item;
+// Services menu ke do hisse: slug => [icon, naam]
+$groups = [
+    'Relocation' => [
+        'home-shifting' => ['house-door', 'Home shifting'],
+        'intercity-shifting' => ['signpost-split', 'Intercity shifting'],
+        'office-relocation' => ['building', 'Office relocation'],
+        'car-transport' => ['car-front', 'Car transport'],
+        'bike-transport' => ['bicycle', 'Bike transport'],
+        'packing-unpacking' => ['box-seam', 'Packing and unpacking'],
+        'loading-unloading' => ['people', 'Loading and unloading'],
+    ],
+    'Logistics' => [
+        'goods-transport' => ['truck', 'Goods transport'],
+        'full-truck-load' => ['truck', 'Full truck load'],
+        'part-load' => ['box-seam', 'Part load transport'],
+        'business-logistics' => ['building', 'Business logistics'],
+        'storage' => ['boxes', 'Storage and warehousing'],
+        'import-export' => ['signpost-split', 'Import and export'],
+        'international' => ['globe-asia-australia', 'International shifting'],
+    ],
+];
 $menu   = [
     'Company'  => ['about' => 'About us', 'reviews' => 'Customer reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'contact' => 'Contact us'],
     'Services' => $groups,
@@ -12,7 +29,7 @@ $menu   = [
 ];
 $path   = trim(uri_string(), '/');
 // Menu ka jo hissa khula page dikhata hai, uske neeche rang ki line aati hai
-$active = static fn (string $label, array $links) => $label === 'Services' ? str_starts_with($path, 'services') : (isset($links[$path]) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
+$active = static fn (string $label, array $links) => $label === 'Services' ? ($path === 'services' || isset($groups['Relocation'][$path]) || isset($groups['Logistics'][$path])) : (isset($links[$path]) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
 $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('instagram'), 'youtube' => site('youtube'), 'linkedin' => site('linkedin'), 'twitter-x' => site('twitter')]);
 ?>
 <div class="topbar">
@@ -31,7 +48,7 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
 </div>
 <header class="site-header sticky-top bg-white">
     <div class="container d-flex align-items-center justify-content-between">
-        <a href="<?= base_url() ?>" class="py-2"><img src="<?= base_url('assets/img/logo/logo.webp') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52"></a>
+        <a href="<?= base_url() ?>" class="py-2"><img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52"></a>
         <nav class="menu" id="menu" aria-label="Main menu">
             <a href="<?= base_url() ?>" class="menu-link<?= $path === '' ? ' active' : '' ?>"<?= $path === '' ? ' aria-current="page"' : '' ?>>Home</a>
             <?php foreach ($menu as $label => $links): ?>
@@ -44,7 +61,7 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
                         <p class="menu-title"><?= $group ?></p>
                         <ul class="list-unstyled mb-0">
                             <?php foreach ($items as $slug => $item): ?>
-                            <li><a href="<?= site_url("services/{$slug}") ?>"><?= icon($item['icon']) . esc($item['service']) ?></a></li>
+                            <li><a href="<?= site_url($slug) ?>"><?= icon($item[0]) . esc($item[1]) ?></a></li>
                             <?php endforeach ?>
                         </ul>
                     </div>

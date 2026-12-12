@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Part load transport from Mumbai</h1>
-                <p class="lead mb-0">Twelve cartons do not need a truck of their own. They travel with other goods going the same way, and you pay for your share.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('cartons-handled-in-warehouse', 'Forklift carrying a pallet of sealed cartons in a warehouse', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Part load transport from Mumbai',
+    'lead' => 'Twelve cartons do not need a truck of their own. They travel with other goods going the same way, and you pay for your share.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -22,7 +10,7 @@
         <div class="panel prose">
             <p>Your goods are picked up by a small vehicle and taken to a godown. There they are sorted by destination and loaded on a larger truck with goods from other senders. At the other end the process runs in reverse: the large truck is unloaded, and a small vehicle brings your cartons to the door.</p>
             <p>This explains both the low price and the longer time. You share the cost of the long trip with others. In return, your goods wait until the truck for that city is ready, and they are lifted several times instead of twice.</p>
-            <p>Part load is right for anything from about three cartons to half a truck, when a day or two of difference does not matter. If the goods are fragile and large, or the date cannot move, compare it with a <a href="<?= site_url('services/full-truck-load') ?>">full truck load</a>. Above half a truck the two prices come close, and the direct truck is the safer choice.</p>
+            <p>Part load is right for anything from about three cartons to half a truck, when a day or two of difference does not matter. If the goods are fragile and large, or the date cannot move, compare it with a <a href="<?= site_url('full-truck-load') ?>">full truck load</a>. Above half a truck the two prices come close, and the direct truck is the safer choice.</p>
         </div>
     </div>
 </section>
@@ -79,7 +67,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>For household items up to the size of a 1 RK, price ranges by city are on the <a href="<?= site_url('services/goods-transport') ?>">goods transport</a> page.</p>
+            <p>For household items up to the size of a 1 RK, price ranges by city are on the <a href="<?= site_url('goods-transport') ?>">goods transport</a> page.</p>
         </div>
     </div>
 </section>
@@ -143,7 +131,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I get an exact delivery date?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>No, only a range. If the date is fixed, book a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> or send the goods early and keep them in <a href="<?= site_url('services/storage') ?>">storage</a>.</p></div>
+                    <div class="prose"><p>No, only a range. If the date is fixed, book a <a href="<?= site_url('full-truck-load') ?>">full truck</a> or send the goods early and keep them in <a href="<?= site_url('storage') ?>">storage</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Will my goods be mixed up with others?<?= icon('chevron-down') ?></summary>
@@ -153,7 +141,7 @@
             <div class="col-lg-6">
                 <details class="faq" name="faq">
                     <summary>Can I send a fridge or a sofa?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. They need a proper cover and a frame or extra cartons. We can do the packing: see <a href="<?= site_url('services/packing-unpacking') ?>">packing and unpacking</a>.</p></div>
+                    <div class="prose"><p>Yes. They need a proper cover and a frame or extra cartons. We can do the packing: see <a href="<?= site_url('packing-unpacking') ?>">packing and unpacking</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>What can I not send?<?= icon('chevron-down') ?></summary>

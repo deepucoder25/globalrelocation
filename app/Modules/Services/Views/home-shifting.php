@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Home shifting services in Mumbai</h1>
-                <p class="lead mb-0">For families, flatmates and anyone with more than a few cartons. We pack the house, move it and fit the beds and tables back.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('home-shifting-services', 'Bright living room with a sofa, plants and wooden floor', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Home shifting services in Mumbai',
+    'lead' => 'For families, flatmates and anyone with more than a few cartons. We pack the house, move it and fit the beds and tables back.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -47,7 +35,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>Use the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a> to add floors and vehicles. For another city, see <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a>.</p>
+            <p>Use the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a> to add floors and vehicles. For another city, see <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a>.</p>
         </div>
     </div>
 </section>
@@ -151,7 +139,7 @@
         <div class="panel prose">
             <p>You can hire a mini truck on an app and pack the house yourself. For a studio flat with little furniture that is often the sensible choice, and we would tell you so.</p>
             <p>It stops making sense when there is glass, a large fridge, or furniture that has to be opened. App drivers are not obliged to load, and the helpers you find at the gate have no packing material and no responsibility for damage.</p>
-            <p>A middle path works for many people. You pack clothes, books and toiletries over a week. We handle the kitchen, the furniture and the truck. Tell us at the survey and the price drops accordingly. If you only want the packing or only the lifting, look at <a href="<?= site_url('services/packing-unpacking') ?>">packing and unpacking</a> and <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>.</p>
+            <p>A middle path works for many people. You pack clothes, books and toiletries over a week. We handle the kitchen, the furniture and the truck. Tell us at the survey and the price drops accordingly. If you only want the packing or only the lifting, look at <a href="<?= site_url('packing-unpacking') ?>">packing and unpacking</a> and <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>.</p>
         </div>
     </div>
 </section>
@@ -180,7 +168,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>What if the new house is not ready on the day?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Call us as early as you can. Goods can be held on the truck for a short time at a daily charge, or moved to <a href="<?= site_url('services/storage') ?>">storage</a>.</p></div>
+                    <div class="prose"><p>Call us as early as you can. Goods can be held on the truck for a short time at a daily charge, or moved to <a href="<?= site_url('storage') ?>">storage</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you move plants?<?= icon('chevron-down') ?></summary>

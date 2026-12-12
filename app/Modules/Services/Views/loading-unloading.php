@@ -1,19 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Loading and unloading services in Mumbai</h1>
-                <p class="lead mb-0">You have the truck and the cartons. You need people who know how to lift a fridge on a staircase and how to fill a truck so nothing falls.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('loading-and-unloading-services', 'Worker on a forklift moving pallets of cartons in a warehouse', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Loading and unloading services in Mumbai',
+    'lead' => 'You have the truck and the cartons. You need people who know how to lift a fridge on a staircase and how to fill a truck so nothing falls.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -185,7 +173,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you also provide the truck?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. If you want one, look at <a href="<?= site_url('services/goods-transport') ?>">goods transport</a> or ask for a full <a href="<?= site_url('services/home-shifting') ?>">home shifting</a> quote and compare.</p></div>
+                    <div class="prose"><p>Yes. If you want one, look at <a href="<?= site_url('goods-transport') ?>">goods transport</a> or ask for a full <a href="<?= site_url('home-shifting') ?>">home shifting</a> quote and compare.</p></div>
                 </details>
             </div>
         </div>

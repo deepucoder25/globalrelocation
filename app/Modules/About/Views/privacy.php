@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Privacy policy</h1>
-                <p class="lead mb-0">What we collect, why we need it, who sees it and how you can have it removed. Last updated on 11 December 2026.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Privacy policy',
+    'lead' => 'What we collect, why we need it, who sees it and how you can have it removed. Last updated on 11 December 2026.',
+]) ?>
 
 <section class="section">
     <div class="container">

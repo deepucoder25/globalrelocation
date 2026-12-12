@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Video gallery</h1>
-                <p class="lead mb-0">Moving is easier to understand when you see it. This page also shows how to film your own home for a quick quote.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Video gallery',
+    'lead' => 'Moving is easier to understand when you see it. This page also shows how to film your own home for a quick quote.',
+]) ?>
 
 <?php if ($videos): // Admin > Video Gallery. Click karne par hi player load hota hai ?>
 <section class="section">

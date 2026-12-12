@@ -86,7 +86,7 @@ class Schema
             '@id'          => "{$home}#company",
             'name'         => site('company3'),
             'url'          => $home,
-            'logo'         => base_url('assets/img/logo/logo.webp'),
+            'logo'         => base_url('assets/img/logo/logo.png'),
             'image'        => base_url('assets/img/relocation-and-logistics-truck.webp'),
             'telephone'    => site('phone'),
             'email'        => site('mail'),

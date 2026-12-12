@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Customer reviews</h1>
-                <p class="lead mb-0">Written by people who moved with us. If you are one of them, add yours below.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Customer reviews',
+    'lead' => 'Written by people who moved with us. If you are one of them, add yours below.',
+]) ?>
 
 <?= view('Modules\Reviews\Views\latest_reviews', ['heading' => 'What customers wrote', 'class' => 'section', 'reviews' => $reviews, 'more' => $more]) ?>
 

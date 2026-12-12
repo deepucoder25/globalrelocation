@@ -1,14 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Terms and conditions</h1>
-                <p class="lead mb-0">The rules that apply when you book with us. Last updated on 11 December 2026. If your quote says something different, the quote applies.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Terms and conditions',
+    'lead' => 'The rules that apply when you book with us. Last updated on 11 December 2026. If your quote says something different, the quote applies.',
+]) ?>
 
 <section class="section">
     <div class="container">

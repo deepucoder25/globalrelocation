@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packers and movers in Navi Mumbai</h1>
-                <p class="lead mb-0">Our office is in Sector 2A, Koparkhairane. We shift homes between the nodes, across the creek to Mumbai and Thane, and out to other cities.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('home-shifting-services', 'Living room with a sofa, plants and wooden floor', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packers and movers in Navi Mumbai',
+    'lead' => 'Our office is in Sector 2A, Koparkhairane. We shift homes between the nodes, across the creek to Mumbai and Thane, and out to other cities.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -286,7 +274,7 @@
         <h2 class="mb-4">Cars and bikes</h2>
         <div class="panel prose">
             <p>Inside the city, drive your car and ride your bike. It costs nothing extra and you need them the next morning anyway.</p>
-            <p>For another city, a bike can go in the same truck as the furniture. It is wrapped and tied standing up. A car goes on a carrier, which loads at a yard because a long trailer can't enter the sectors. Keep copies of the RC, insurance and PUC ready. Prices are on the <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a> pages.</p>
+            <p>For another city, a bike can go in the same truck as the furniture. It is wrapped and tied standing up. A car goes on a carrier, which loads at a yard because a long trailer can't enter the sectors. Keep copies of the RC, insurance and PUC ready. Prices are on the <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a> pages.</p>
         </div>
     </div>
 </section>
@@ -323,8 +311,8 @@
     <div class="container">
         <h2 class="mb-4">Business goods from the MIDC belt</h2>
         <div class="panel prose">
-            <p>We also move cargo from Mahape, Pawane, Rabale, Turbhe and Taloja. Small lots go by <a href="<?= site_url('services/part-load') ?>">part load</a>. Bigger dispatches take a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a>. If you have regular supplies to dealers in Mumbai or Pune, look at <a href="<?= site_url('services/business-logistics') ?>">business logistics</a>, where the rate is agreed for the month.</p>
-            <p>For an office in Vashi, Mahape or Belapur, shifting is normally done on a weekend so that people can work on Monday. <a href="<?= site_url('services/office-relocation') ?>">Office relocation</a> explains how computers and files are handled.</p>
+            <p>We also move cargo from Mahape, Pawane, Rabale, Turbhe and Taloja. Small lots go by <a href="<?= site_url('part-load') ?>">part load</a>. Bigger dispatches take a <a href="<?= site_url('full-truck-load') ?>">full truck</a>. If you have regular supplies to dealers in Mumbai or Pune, look at <a href="<?= site_url('business-logistics') ?>">business logistics</a>, where the rate is agreed for the month.</p>
+            <p>For an office in Vashi, Mahape or Belapur, shifting is normally done on a weekend so that people can work on Monday. <a href="<?= site_url('office-relocation') ?>">Office relocation</a> explains how computers and files are handled.</p>
         </div>
     </div>
 </section>
@@ -378,7 +366,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>What if the new flat isn't ready?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>The goods can wait in <a href="<?= site_url('services/storage') ?>">storage</a> by the month. You pay for pickup, the monthly space and delivery.</p></div>
+                    <div class="prose"><p>The goods can wait in <a href="<?= site_url('storage') ?>">storage</a> by the month. You pay for pickup, the monthly space and delivery.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Will the truck enter my society?<?= icon('chevron-down') ?></summary>

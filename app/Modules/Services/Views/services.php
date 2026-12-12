@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Our relocation and logistics services</h1>
-                <p class="lead mb-0">House moves on one side, business goods on the other, and one team for both. Some people need all the steps of a house move, others need four men and a truck for two hours.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('cartons-handled-in-warehouse', 'Cartons being moved on a forklift through a warehouse', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Our relocation and logistics services',
+    'lead' => 'House moves on one side, business goods on the other, and one team for both. Some people need all the steps of a house move, others need four men and a truck for two hours.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -35,10 +27,10 @@
     <div class="container">
         <h2 class="mb-4">Not sure which one applies to you?</h2>
         <div class="panel prose">
-            <p>Start from the distance. If both addresses are in Mumbai, Navi Mumbai or Thane, you want <a href="<?= site_url('services/home-shifting') ?>">home shifting</a>. If one of them is in another city, read <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a>, because packing, papers and dates work differently there.</p>
-            <p>Then think about what you can do yourself. Many people are happy to fill cartons with clothes and books, and only want help with glass and furniture. That is covered by <a href="<?= site_url('services/packing-unpacking') ?>">packing</a>. Others have a truck from their company and need hands to load it, which is <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>.</p>
+            <p>Start from the distance. If both addresses are in Mumbai, Navi Mumbai or Thane, you want <a href="<?= site_url('home-shifting') ?>">home shifting</a>. If one of them is in another city, read <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a>, because packing, papers and dates work differently there.</p>
+            <p>Then think about what you can do yourself. Many people are happy to fill cartons with clothes and books, and only want help with glass and furniture. That is covered by <a href="<?= site_url('packing-unpacking') ?>">packing</a>. Others have a truck from their company and need hands to load it, which is <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>.</p>
             <p>Vehicles are always separate, even when they travel at the same time. A bike can ride with your furniture. A car goes on its own carrier.</p>
-            <p>If the two dates do not meet, add <a href="<?= site_url('services/storage') ?>">storage</a>. It is cheaper than paying rent on two homes, up to a point, and the storage page shows where that point is.</p>
+            <p>If the two dates do not meet, add <a href="<?= site_url('storage') ?>">storage</a>. It is cheaper than paying rent on two homes, up to a point, and the storage page shows where that point is.</p>
         </div>
     </div>
 </section>
@@ -53,18 +45,18 @@
             <table class="table mb-0">
                 <thead><tr><th scope="col">Service</th><th scope="col">Best for</th><th scope="col">Book ahead</th><th scope="col">Price depends on</th></tr></thead>
                 <tbody>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/home-shifting') ?>">Home shifting</a></th><td>Flats, houses, villas</td><td>5 to 7 days</td><td class="wrap">Volume, floors, carrying distance</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/intercity-shifting') ?>">Intercity shifting</a></th><td>Moves to another state</td><td>10 to 14 days</td><td class="wrap">Volume, distance, part or full truck</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/office-relocation') ?>">Office relocation</a></th><td>Offices, clinics, shops</td><td>3 to 4 weeks</td><td class="wrap">Desks, IT equipment, night work</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/car-transport') ?>">Car transport</a></th><td>Moves above 600 km</td><td>7 to 10 days</td><td class="wrap">Distance, car size, carrier type</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/bike-transport') ?>">Bike transport</a></th><td>Bikes and scooters</td><td>5 to 7 days</td><td class="wrap">Distance, engine size, shared or not</td></tr>
-                    <tr><th scope="row"><a href="<?= site_url('services/storage') ?>">Storage</a></th><td>Gaps between homes</td><td>3 to 5 days</td><td>Space and number of months</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/international') ?>">International shifting</a></th><td>Moves abroad</td><td>8 to 10 weeks</td><td class="wrap">Cubic metres, sea or air, country</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/goods-transport') ?>">Goods transport</a></th><td>Stock, machines, single items</td><td>1 to 3 days</td><td>Vehicle size, weight, distance</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/full-truck-load') ?>">Full truck load</a></th><td>Large loads, fixed dates</td><td>1 to 3 days</td><td>Truck size, route, date</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/part-load') ?>">Part load</a></th><td>A few cartons to half a truck</td><td>1 to 3 days</td><td>Weight or volume, distance</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/business-logistics') ?>">Business logistics</a></th><td>Regular trips, stock</td><td>Before the first trip</td><td class="wrap">Trips per month, vehicle, storage</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/import-export') ?>">Import and export</a></th><td>Business cargo</td><td>1 to 3 weeks</td><td class="wrap">Volume, sea or air, terms of sale</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('home-shifting') ?>">Home shifting</a></th><td>Flats, houses, villas</td><td>5 to 7 days</td><td class="wrap">Volume, floors, carrying distance</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('intercity-shifting') ?>">Intercity shifting</a></th><td>Moves to another state</td><td>10 to 14 days</td><td class="wrap">Volume, distance, part or full truck</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('office-relocation') ?>">Office relocation</a></th><td>Offices, clinics, shops</td><td>3 to 4 weeks</td><td class="wrap">Desks, IT equipment, night work</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('car-transport') ?>">Car transport</a></th><td>Moves above 600 km</td><td>7 to 10 days</td><td class="wrap">Distance, car size, carrier type</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('bike-transport') ?>">Bike transport</a></th><td>Bikes and scooters</td><td>5 to 7 days</td><td class="wrap">Distance, engine size, shared or not</td></tr>
+                    <tr><th scope="row"><a href="<?= site_url('storage') ?>">Storage</a></th><td>Gaps between homes</td><td>3 to 5 days</td><td>Space and number of months</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('international') ?>">International shifting</a></th><td>Moves abroad</td><td>8 to 10 weeks</td><td class="wrap">Cubic metres, sea or air, country</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('goods-transport') ?>">Goods transport</a></th><td>Stock, machines, single items</td><td>1 to 3 days</td><td>Vehicle size, weight, distance</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('full-truck-load') ?>">Full truck load</a></th><td>Large loads, fixed dates</td><td>1 to 3 days</td><td>Truck size, route, date</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('part-load') ?>">Part load</a></th><td>A few cartons to half a truck</td><td>1 to 3 days</td><td>Weight or volume, distance</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('business-logistics') ?>">Business logistics</a></th><td>Regular trips, stock</td><td>Before the first trip</td><td class="wrap">Trips per month, vehicle, storage</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('import-export') ?>">Import and export</a></th><td>Business cargo</td><td>1 to 3 weeks</td><td class="wrap">Volume, sea or air, terms of sale</td></tr>
                 </tbody>
             </table>
         </div>

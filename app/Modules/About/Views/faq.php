@@ -1,15 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-9">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Frequently asked questions</h1>
-                <p class="lead mb-0">Short answers first, with links to the page that explains more.</p>
-            </div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Frequently asked questions',
+    'lead' => 'Short answers first, with links to the page that explains more.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -57,7 +50,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you bring packing material?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. Cartons, bubble wrap, foam, corrugated sheet, stretch film and tape are part of home and office moves. What each one is for is listed under <a href="<?= site_url('services/packing-unpacking') ?>">packing and unpacking</a>.</p></div>
+                    <div class="prose"><p>Yes. Cartons, bubble wrap, foam, corrugated sheet, stretch film and tape are part of home and office moves. What each one is for is listed under <a href="<?= site_url('packing-unpacking') ?>">packing and unpacking</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I pack some things myself?<?= icon('chevron-down') ?></summary>
@@ -99,19 +92,19 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can you store my goods?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes, by the month. Rates and conditions are on the <a href="<?= site_url('services/storage') ?>">storage</a> page.</p></div>
+                    <div class="prose"><p>Yes, by the month. Rates and conditions are on the <a href="<?= site_url('storage') ?>">storage</a> page.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you move cars and bikes?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. Cars travel on a carrier, bikes in a closed truck or with your household goods. See <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a>.</p></div>
+                    <div class="prose"><p>Yes. Cars travel on a carrier, bikes in a closed truck or with your household goods. See <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you transport business goods?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. Take a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> for a large load or <a href="<?= site_url('services/part-load') ?>">part load</a> for a few cartons. For regular trips, see <a href="<?= site_url('services/business-logistics') ?>">business logistics</a>.</p></div>
+                    <div class="prose"><p>Yes. Take a <a href="<?= site_url('full-truck-load') ?>">full truck</a> for a large load or <a href="<?= site_url('part-load') ?>">part load</a> for a few cartons. For regular trips, see <a href="<?= site_url('business-logistics') ?>">business logistics</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can you send goods abroad?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. For business cargo, see <a href="<?= site_url('services/import-export') ?>">import and export</a>. For household goods, see <a href="<?= site_url('services/international') ?>">international shifting</a>.</p></div>
+                    <div class="prose"><p>Yes. For business cargo, see <a href="<?= site_url('import-export') ?>">import and export</a>. For household goods, see <a href="<?= site_url('international') ?>">international shifting</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do I need an e-way bill?<?= icon('chevron-down') ?></summary>

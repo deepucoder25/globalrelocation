@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packers and movers in Thane</h1>
-                <p class="lead mb-0">From a tower on Ghodbunder Road to a third-floor flat in Naupada. We come from Koparkhairane, just down the Thane-Belapur Road.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('living-room-after-shifting', 'Grey sofa with cushions in a sunlit living room', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packers and movers in Thane',
+    'lead' => 'From a tower on Ghodbunder Road to a third-floor flat in Naupada. We come from Koparkhairane, just down the Thane-Belapur Road.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -200,13 +188,13 @@
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
                     <div class="card-head"><?= icon('boxes', 'icon-lg') ?><h3>Flat under redevelopment</h3></div>
-                    <p class="mb-0">You move twice: out now and back in some years. Ask about long-term <a href="<?= site_url('services/storage') ?>">storage</a>.</p>
+                    <p class="mb-0">You move twice: out now and back in some years. Ask about long-term <a href="<?= site_url('storage') ?>">storage</a>.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
                     <div class="card-head"><?= icon('truck', 'icon-lg') ?><h3>Leaving for another city</h3></div>
-                    <p class="mb-0">Nashik and Pune are day trips. For others, see <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a>.</p>
+                    <p class="mb-0">Nashik and Pune are day trips. For others, see <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a>.</p>
                 </div>
             </div>
         </div>
@@ -228,8 +216,8 @@
     <div class="container">
         <h2 class="mb-4">Wagle Estate, Bhiwandi and business goods</h2>
         <div class="panel prose">
-            <p>Small factories and offices in Wagle Estate send machines, files and finished goods every week. We handle single trips, <a href="<?= site_url('services/part-load') ?>">part loads</a> and <a href="<?= site_url('services/full-truck-load') ?>">full trucks</a>. For an office shifting to Airoli or BKC, see <a href="<?= site_url('services/office-relocation') ?>">office relocation</a>.</p>
-            <p>Bhiwandi is the main godown area for this region. If your stock is kept there and your shops are in Thane or Mumbai, a fixed plan saves money: two bigger trips a week in place of one small trip a day. The <a href="<?= site_url('services/business-logistics') ?>">business logistics</a> page shows how such an arrangement is priced.</p>
+            <p>Small factories and offices in Wagle Estate send machines, files and finished goods every week. We handle single trips, <a href="<?= site_url('part-load') ?>">part loads</a> and <a href="<?= site_url('full-truck-load') ?>">full trucks</a>. For an office shifting to Airoli or BKC, see <a href="<?= site_url('office-relocation') ?>">office relocation</a>.</p>
+            <p>Bhiwandi is the main godown area for this region. If your stock is kept there and your shops are in Thane or Mumbai, a fixed plan saves money: two bigger trips a week in place of one small trip a day. The <a href="<?= site_url('business-logistics') ?>">business logistics</a> page shows how such an arrangement is priced.</p>
         </div>
     </div>
 </section>

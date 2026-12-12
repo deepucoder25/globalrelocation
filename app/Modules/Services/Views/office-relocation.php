@@ -1,19 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Office relocation services in Mumbai</h1>
-                <p class="lead mb-0">Your team should leave on Friday from one address and sit down on Monday at another. Everything on this page is about making that possible.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('office-relocation-services', 'Bright open-plan office with desks, chairs and large windows', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Office relocation services in Mumbai',
+    'lead' => 'Your team should leave on Friday from one address and sit down on Monday at another. Everything on this page is about making that possible.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -131,7 +119,7 @@
         <div class="panel prose">
             <p>Not every office has rows of desks. A dental clinic has a chair that is bolted to the floor and connected to water and air lines. A boutique has mannequins, mirrors and stock that must be counted. A photo studio has lights that cost more than the furniture.</p>
             <p>For these, we ask the equipment vendor to disconnect and reconnect anything fixed or calibrated, and we handle the packing and transport in between. Stock is moved in sealed, counted cartons. Schools and coaching centres usually move in the holidays, and benches are stacked and strapped in fixed numbers so they can be counted at the gate.</p>
-            <p>If you need to empty the old premises before the new one is ready, goods can wait in <a href="<?= site_url('services/storage') ?>">storage</a>.</p>
+            <p>If you need to empty the old premises before the new one is ready, goods can wait in <a href="<?= site_url('storage') ?>">storage</a>.</p>
         </div>
     </div>
 </section>
@@ -160,7 +148,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can you move us to another city?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. The process is the same with stronger packing and a transit day or two in between. See <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a>.</p></div>
+                    <div class="prose"><p>Yes. The process is the same with stronger packing and a transit day or two in between. See <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>How early should we contact you?<?= icon('chevron-down') ?></summary>

@@ -32,7 +32,7 @@ function breadcrumb(array $crumbs): string
         $html .= '<li class="breadcrumb-item">' . (is_string($path) ? '<a href="' . site_url($path) . '">' . esc($name) . '</a>' : '<span aria-current="page">' . esc($name) . '</span>') . '</li>';
     }
 
-    return $html ? '<nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="' . base_url() . '">Home</a></li>' . $html . '</ol></nav>' : '';
+    return $html ? '<nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="' . base_url() . '">' . icon('house-door') . 'Home</a></li>' . $html . '</ol></nav>' : '';
 }
 
 function tel_link(): string

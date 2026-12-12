@@ -3,33 +3,29 @@
 namespace Modules\Home\Controllers;
 
 use App\Controllers\BaseController;
-use Modules\City\Controllers\City;
-use Modules\Services\Models\Services_mdl;
 use Modules\Template\Controllers\Template;
 
 class Home extends BaseController
 {
     public function index(): string
     {
-        return Template::page('Modules\Home\Views\home', [
-            'title'       => 'Relocation and Logistics Services in Mumbai | {company3}',
-            'description' => 'Home and office shifting, car and bike transport, full truck, part load and import-export from Navi Mumbai. See how each works, the cost and get a written quote.',
-            'image'       => 'relocation-and-logistics-truck',
-            'service'     => 'Relocation and logistics services',
-            'area'        => ['Navi Mumbai', 'Mumbai', 'Thane'],
-        ]);
+        $data['title']       = "Relocation and Logistics Services in Mumbai | " . $this->comp['company3'];
+        $data['description'] = "Home and office shifting, car and bike transport, full truck, part load and import-export from Navi Mumbai. See how each works, the cost and get a written quote.";
+        $data['image']       = 'relocation-and-logistics-truck';
+        $data['service']     = 'Relocation and logistics services';
+        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Thane'];
+        $data['page']        = 'home';
+        $data['module']      = 'home';
+        $data['view_file']   = 'Modules\Home\Views\home';
+
+        return Template::layout2($data);
     }
 
     public function sitemap()
     {
         $urls = ['' => null];
-        foreach (['about', 'services', 'city', 'packers-and-movers-charges', 'cost-calculator', 'moving-checklist', 'moving-tips', 'how-it-works', 'transit-insurance', 'faq', 'reviews', 'blog', 'photo-gallery', 'video-gallery', 'contact', 'privacy', 'terms'] as $path) {
+        foreach (['about', 'services', 'home-shifting', 'intercity-shifting', 'office-relocation', 'car-transport', 'bike-transport', 'packing-unpacking', 'loading-unloading', 'goods-transport', 'full-truck-load', 'part-load', 'business-logistics', 'storage', 'import-export', 'international', 'city', 'city/navi-mumbai', 'city/mumbai', 'city/thane', 'route/mumbai-to-nashik', 'route/mumbai-to-delhi', 'route/mumbai-to-ahmedabad', 'route/mumbai-to-hyderabad', 'route/mumbai-to-pune', 'packers-and-movers-charges', 'cost-calculator', 'moving-checklist', 'moving-tips', 'how-it-works', 'transit-insurance', 'faq', 'reviews', 'blog', 'photo-gallery', 'video-gallery', 'contact', 'privacy', 'terms'] as $path) {
             $urls[$path] = null;
-        }
-        foreach (['services' => Services_mdl::all(), 'city' => City::CITIES, 'route' => City::ROUTES] as $path => $pages) {
-            foreach (array_keys($pages) as $slug) {
-                $urls["{$path}/{$slug}"] = null;
-            }
         }
         foreach ($this->db->table('blog')->select('slug, timestamp')->get()->getResult() as $post) {
             $urls["blog/{$post->slug}"] = date('Y-m-d', strtotime($post->timestamp));

@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packers and movers in Mumbai</h1>
-                <p class="lead mb-0">Small flats, old staircases, no parking and fixed truck hours. A Mumbai move is mostly planning, and this page shows how we do it.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('state/mumbai-city-skyline', 'Mumbai skyline with towers above trees and low buildings', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packers and movers in Mumbai',
+    'lead' => 'Small flats, old staircases, no parking and fixed truck hours. A Mumbai move is mostly planning, and this page shows how we do it.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -226,7 +214,7 @@
             <li><?= icon('check2') ?><div><strong>AC work.</strong> Removing, fitting, gas and extra pipe. A split AC often costs more to shift than the sofa.</div></li>
             <li><?= icon('check2') ?><div><strong>Carpenter.</strong> For wardrobes fixed to the wall. Our crew opens beds and tables, not built-in units.</div></li>
             <li><?= icon('check2') ?><div><strong>Toll.</strong> Light vehicles and trucks are treated differently at the entry points. The quote says who pays.</div></li>
-            <li><?= icon('check2') ?><div><strong>Two rents.</strong> One week of overlap between flats is costly here, but it can save you from a bad night. Compare it with <a href="<?= site_url('services/storage') ?>">storage</a>.</div></li>
+            <li><?= icon('check2') ?><div><strong>Two rents.</strong> One week of overlap between flats is costly here, but it can save you from a bad night. Compare it with <a href="<?= site_url('storage') ?>">storage</a>.</div></li>
         </ul>
     </div>
 </section>
@@ -246,8 +234,8 @@
     <div class="container">
         <h2 class="mb-4">Offices, shops and stock</h2>
         <div class="panel prose">
-            <p>For an office in Andheri, BKC or Lower Parel, the building decides the hours, and they are mostly at night or on weekends. We number the desks and computers so that Monday is a normal day. The plan is on the <a href="<?= site_url('services/office-relocation') ?>">office relocation</a> page.</p>
-            <p>Shops in Crawford Market, Masjid Bunder or Dadar usually need a small vehicle and a very early start. For dealer supply and godown transfers, see <a href="<?= site_url('services/goods-transport') ?>">goods transport</a>. If the goods are for another city, choose between <a href="<?= site_url('services/part-load') ?>">part load</a> and a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a>.</p>
+            <p>For an office in Andheri, BKC or Lower Parel, the building decides the hours, and they are mostly at night or on weekends. We number the desks and computers so that Monday is a normal day. The plan is on the <a href="<?= site_url('office-relocation') ?>">office relocation</a> page.</p>
+            <p>Shops in Crawford Market, Masjid Bunder or Dadar usually need a small vehicle and a very early start. For dealer supply and godown transfers, see <a href="<?= site_url('goods-transport') ?>">goods transport</a>. If the goods are for another city, choose between <a href="<?= site_url('part-load') ?>">part load</a> and a <a href="<?= site_url('full-truck-load') ?>">full truck</a>.</p>
         </div>
     </div>
 </section>
@@ -296,7 +284,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I book only a tempo and two helpers?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. See <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>. You pack everything yourself, and we carry and drive.</p></div>
+                    <div class="prose"><p>Yes. See <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>. You pack everything yourself, and we carry and drive.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you move pianos, safes or large idols?<?= icon('chevron-down') ?></summary>

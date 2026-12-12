@@ -1,20 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Goods transport services in Mumbai</h1>
-                <p class="lead mb-0">For shop stock, machines, exhibition material or one sofa that has to reach Nashik. Choose the right vehicle and you stop paying for air.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('goods-transport-services', 'Line of white trucks parked in a yard on a sunny day', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Goods transport services in Mumbai',
+    'lead' => 'For shop stock, machines, exhibition material or one sofa that has to reach Nashik. Choose the right vehicle and you stop paying for air.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -45,8 +33,8 @@
     <div class="container">
         <h2 class="mb-4">Part load, full load and how each is charged</h2>
         <div class="panel prose">
-            <p>With a full truck you pay for the vehicle and the trip, whether you fill it or not. It goes directly from your door to the destination. This is right for large loads, fixed dates and goods that should not be handled twice. More on this: <a href="<?= site_url('services/full-truck-load') ?>">full truck load</a>.</p>
-            <p>With part load you pay for the space or the weight you use. The truck collects from several senders, so it takes longer and goods may pass through a godown. It suits anything from three cartons up to about half a truck. More on this: <a href="<?= site_url('services/part-load') ?>">part load transport</a>.</p>
+            <p>With a full truck you pay for the vehicle and the trip, whether you fill it or not. It goes directly from your door to the destination. This is right for large loads, fixed dates and goods that should not be handled twice. More on this: <a href="<?= site_url('full-truck-load') ?>">full truck load</a>.</p>
+            <p>With part load you pay for the space or the weight you use. The truck collects from several senders, so it takes longer and goods may pass through a godown. It suits anything from three cartons up to about half a truck. More on this: <a href="<?= site_url('part-load') ?>">part load transport</a>.</p>
             <p>Transporters compare actual weight with volumetric weight and charge the higher one. A large but light item, such as a foam mattress, is billed by its size. Measure length, breadth and height before you ask for a price, because "one sofa" can mean anything between 25 and 90 cubic feet.</p>
         </div>
     </div>
@@ -170,7 +158,7 @@
         <h2 class="mb-4">What we do not transport</h2>
         <div class="panel prose">
             <p>Explosives, fuel, gas, acids, alcohol, tobacco without permits, livestock, currency, and anything that is illegal to possess or sell. Perishable food needs a temperature-controlled vehicle, which is a different trade, and we will tell you so.</p>
-            <p>For high-value goods, declare the true value and take cover for it. A carrier's own liability under the law is limited and depends on what was declared. The <a href="<?= site_url('transit-insurance') ?>">transit insurance</a> page goes into this. If you are moving a full house instead of goods, the <a href="<?= site_url('services/home-shifting') ?>">home shifting</a> service includes packing and furniture work and is usually better value than hiring a truck alone.</p>
+            <p>For high-value goods, declare the true value and take cover for it. A carrier's own liability under the law is limited and depends on what was declared. The <a href="<?= site_url('transit-insurance') ?>">transit insurance</a> page goes into this. If you are moving a full house instead of goods, the <a href="<?= site_url('home-shifting') ?>">home shifting</a> service includes packing and furniture work and is usually better value than hiring a truck alone.</p>
         </div>
     </div>
 </section>
@@ -189,7 +177,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you provide labour for loading?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. You can book the truck alone or with a crew. See <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>.</p></div>
+                    <div class="prose"><p>Yes. You can book the truck alone or with a crew. See <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>.</p></div>
                 </details>
             </div>
             <div class="col-lg-6">
@@ -199,7 +187,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you offer monthly contracts?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>For regular routes within Maharashtra, yes. Share the expected trips per month and the vehicle size. See <a href="<?= site_url('services/business-logistics') ?>">business logistics</a>.</p></div>
+                    <div class="prose"><p>For regular routes within Maharashtra, yes. Share the expected trips per month and the vehicle size. See <a href="<?= site_url('business-logistics') ?>">business logistics</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Who pays for waiting and detention?<?= icon('chevron-down') ?></summary>

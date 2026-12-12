@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>House moving checklist</h1>
-                <p class="lead mb-0">Ordered by date, so you can stop reading where your calendar is. Save it or print it and tick things off.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('moving-checklist-notebook', 'Open notebook with a pen and a calculator on a white table', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'House moving checklist',
+    'lead' => 'Ordered by date, so you can stop reading where your calendar is. Save it or print it and tick things off.',
+]) ?>
 
 <section class="section">
     <div class="container">

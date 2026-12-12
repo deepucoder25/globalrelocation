@@ -1,16 +1,8 @@
 <?php $rates = config('Rates') ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packers and movers charges in Mumbai</h1>
-                <p class="lead mb-0">What a move costs, what each line in a quote pays for, and which extras are fair. Use it to check our quote or anyone else's.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('packers-and-movers-charges', 'Calculator, spectacles, coins and a notepad on a white table', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packers and movers charges in Mumbai',
+    'lead' => 'What a move costs, what each line in a quote pays for, and which extras are fair. Use it to check our quote or anyone else\'s.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -53,7 +45,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>Part load usually sits at the lower end, a dedicated truck in the upper half. See <a href="<?= site_url('services/intercity-shifting') ?>">intercity shifting</a> for the difference.</p>
+            <p>Part load usually sits at the lower end, a dedicated truck in the upper half. See <a href="<?= site_url('intercity-shifting') ?>">intercity shifting</a> for the difference.</p>
         </div>
     </div>
 </section>
@@ -75,7 +67,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>Vehicles on shared carriers take longer than the household truck. Transit days for vehicles are on the <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a> pages.</p>
+            <p>Vehicles on shared carriers take longer than the household truck. Transit days for vehicles are on the <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a> pages.</p>
         </div>
     </div>
 </section>
@@ -215,7 +207,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you charge by the hour?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Not for a full move. Labour-only jobs can be booked by the hour. See <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>.</p></div>
+                    <div class="prose"><p>Not for a full move. Labour-only jobs can be booked by the hour. See <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can the price change on moving day?<?= icon('chevron-down') ?></summary>

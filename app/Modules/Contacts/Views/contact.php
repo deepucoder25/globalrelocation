@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Contact us</h1>
-                <p class="lead mb-0">Ask for a quote, change a booking or report a problem. The form reaches the same people who plan the trucks.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('keys-to-new-home', 'Keys hanging in the lock of a new front door', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Contact us',
+    'lead' => 'Ask for a quote, change a booking or report a problem. The form reaches the same people who plan the trucks.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -138,7 +130,7 @@
     <div class="container">
         <h2 class="mb-4">Companies, societies and other movers</h2>
         <div class="panel prose">
-            <p>For offices, please send the number of desks, both addresses and the preferred weekend. We arrange a site visit before quoting. More is on the <a href="<?= site_url('services/office-relocation') ?>">office relocation</a> page.</p>
+            <p>For offices, please send the number of desks, both addresses and the preferred weekend. We arrange a site visit before quoting. More is on the <a href="<?= site_url('office-relocation') ?>">office relocation</a> page.</p>
             <p>Facility managers and associations can ask us for crew names, vehicle details and documents that are needed for a gate pass. Send your move-in rules along and we will follow them.</p>
             <p>If you run a moving company in another city and need a delivery team in Mumbai or Navi Mumbai, write to us with the volume, the date and the destination.</p>
         </div>

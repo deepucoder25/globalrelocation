@@ -1,7 +1,24 @@
 <?php
-// Dono service list Services_mdl se banti hain, menu jaisi
-$services = ['Relocation' => [], 'Logistics' => []];
-foreach (\Modules\Services\Models\Services_mdl::all() as $slug => $item) $services[$item['group']]["services/{$slug}"] = esc($item['service']);
+$services = [
+    'Relocation' => [
+        'home-shifting' => 'Home shifting',
+        'intercity-shifting' => 'Intercity shifting',
+        'office-relocation' => 'Office relocation',
+        'car-transport' => 'Car transport',
+        'bike-transport' => 'Bike transport',
+        'packing-unpacking' => 'Packing and unpacking',
+        'loading-unloading' => 'Loading and unloading',
+    ],
+    'Logistics' => [
+        'goods-transport' => 'Goods transport',
+        'full-truck-load' => 'Full truck load',
+        'part-load' => 'Part load transport',
+        'business-logistics' => 'Business logistics',
+        'storage' => 'Storage and warehousing',
+        'import-export' => 'Import and export',
+        'international' => 'International shifting',
+    ],
+];
 $columns = $services + [
     'Plan your move' => ['packers-and-movers-charges' => 'Charges', 'cost-calculator' => 'Cost calculator', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Moving tips', 'transit-insurance' => 'Transit insurance', 'how-it-works' => 'How it works', 'blog' => 'Blog'],
     'Where we work' => ['city/navi-mumbai' => 'Navi Mumbai', 'city/mumbai' => 'Mumbai', 'city/thane' => 'Thane', 'route/mumbai-to-pune' => 'Mumbai to Pune', 'route/mumbai-to-nashik' => 'Mumbai to Nashik', 'route/mumbai-to-delhi' => 'Mumbai to Delhi', 'city' => 'All locations'],
@@ -21,7 +38,7 @@ $contact = array_filter([
 <footer class="site-footer">
     <div class="container">
         <div class="footer-top">
-                <a href="<?= base_url() ?>" class="footer-logo"><img src="<?= base_url('assets/img/logo/logo.webp') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52" loading="lazy"></a>
+                <a href="<?= base_url() ?>" class="footer-logo"><img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52" loading="lazy"></a>
                 <address>
                     <ul class="footer-contact list-unstyled mb-0">
                         <?php foreach ($contact as $name => [$href, $value]): ?>

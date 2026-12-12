@@ -31,7 +31,7 @@ $facts = array_filter([
             <ellipse cx="500" cy="209" rx="122" ry="5" fill="#000" opacity=".35"/>
             <path fill="#0F2B46" stroke="#38BDF8" d="M392 186h216v9H392Z"/>
             <rect x="388" y="96" width="152" height="92" rx="6" fill="#fff"/><path fill="#F97316" d="M388 170h152v9H388Z"/>
-            <image href="<?= base_url('assets/img/logo/logo.webp') ?>" x="402" y="104" width="124" height="60"/>
+            <image href="<?= base_url('assets/img/logo/logo.png') ?>" x="402" y="104" width="124" height="60"/>
             <path fill="#38BDF8" d="M546 192v-66h34a12 12 0 0 1 11 7l13 27 10 5a8 8 0 0 1 4 7v20Z"/><path fill="#0F2B46" d="M558 136h20a5 5 0 0 1 5 3l9 21h-34Z"/><path fill="#FFC24B" d="M610 172h8v9h-8Z"/>
             <g class="hero-wheel"><circle cx="424" cy="194" r="14" fill="#06141F"/><circle cx="424" cy="194" r="6" fill="#DCE4EC"/><path stroke="#06141F" stroke-width="2" d="M418 194h12M424 188v12"/></g>
             <g class="hero-wheel"><circle cx="582" cy="194" r="14" fill="#06141F"/><circle cx="582" cy="194" r="6" fill="#DCE4EC"/><path stroke="#06141F" stroke-width="2" d="M576 194h12M582 188v12"/></g>

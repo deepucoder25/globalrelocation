@@ -2,22 +2,10 @@
 $rates = config('Rates');
 [$km] = $rates->cities['Delhi'];
 ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Mumbai to Delhi packers and movers</h1>
-                <p class="lead mb-0">About 1,420 km by road. On a trip this long, freight is the biggest part of the bill, so what you leave behind saves real money.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('relocation-and-logistics-truck', 'Red goods truck on an open highway under a blue sky', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Mumbai to Delhi packers and movers',
+    'lead' => 'About 1,420 km by road. On a trip this long, freight is the biggest part of the bill, so what you leave behind saves real money.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -122,7 +110,7 @@ $rates = config('Rates');
         <div class="panel prose">
             <p>Delhi and the NCR have age rules. Diesel vehicles older than 10 years and petrol vehicles older than 15 have faced bans and fuel restrictions there, and the rule has gone back and forth in court. Look up the present position before you pay for transport. Sending a 2014 diesel car to Dwarka can turn out to be a costly mistake.</p>
             <p>If the vehicle is fine, ask for the NOC at your RTO in Maharashtra before leaving. You need it to register in Delhi, Haryana or UP if the vehicle stays beyond 12 months. Choose the right state on the form. A Gurugram address is Haryana, not Delhi.</p>
-            <p>Carrier types, papers and inspection are explained under <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a>.</p>
+            <p>Carrier types, papers and inspection are explained under <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a>.</p>
         </div>
     </div>
 </section>
@@ -160,8 +148,8 @@ $rates = config('Rates');
     <div class="container">
         <h2 class="mb-4">Business goods to Delhi</h2>
         <div class="panel prose">
-            <p>This is one of the busiest cargo routes in the country, so trucks are easy to find most of the month. A <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> from Bhiwandi or Taloja takes three to five days. <a href="<?= site_url('services/part-load') ?>">Part load</a> takes longer, and the delivery point is often a transport area such as Sanjay Gandhi Transport Nagar unless you ask for door delivery.</p>
-            <p>If your dispatches to Delhi are regular, ask for a fixed rate for the route. The <a href="<?= site_url('services/business-logistics') ?>">business logistics</a> page shows how that works.</p>
+            <p>This is one of the busiest cargo routes in the country, so trucks are easy to find most of the month. A <a href="<?= site_url('full-truck-load') ?>">full truck</a> from Bhiwandi or Taloja takes three to five days. <a href="<?= site_url('part-load') ?>">Part load</a> takes longer, and the delivery point is often a transport area such as Sanjay Gandhi Transport Nagar unless you ask for door delivery.</p>
+            <p>If your dispatches to Delhi are regular, ask for a fixed rate for the route. The <a href="<?= site_url('business-logistics') ?>">business logistics</a> page shows how that works.</p>
         </div>
     </div>
 </section>

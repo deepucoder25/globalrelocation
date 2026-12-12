@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>How a move with us works</h1>
-                <p class="lead mb-0">Seven stages, what happens in each, and the small part you play. Read it once before you book and moving day will hold few surprises.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('packing-and-unpacking-services', 'Packer closing a carton at a work table', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'How a move with us works',
+    'lead' => 'Seven stages, what happens in each, and the small part you play. Read it once before you book and moving day will hold few surprises.',
+]) ?>
 
 <section class="section">
     <div class="container">

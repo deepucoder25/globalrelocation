@@ -116,7 +116,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
                     <div class="card-head"><?= icon('bicycle', 'icon-lg') ?><h3>Bikes and cars</h3></div>
-                    <p class="mb-0">We take photos before loading. Bikes are wrapped at the tank, mirrors and handle. <a href="<?= site_url('services/bike-transport') ?>">Bike transport</a> has the details.</p>
+                    <p class="mb-0">We take photos before loading. Bikes are wrapped at the tank, mirrors and handle. <a href="<?= site_url('bike-transport') ?>">Bike transport</a> has the details.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
@@ -146,7 +146,7 @@
             <li><?= icon('check2') ?><div><strong>Item list.</strong> For a house move. It has the item, its condition and an approximate value, and you sign it.</div></li>
             <li><?= icon('check2') ?><div><strong>GST invoice or delivery challan.</strong> Business goods travel with one of these. An invoice is for a sale. A challan is for stock going to your own branch or a machine going for repair.</div></li>
             <li><?= icon('check2') ?><div><strong>E-way bill.</strong> Generally needed when goods are worth more than ₹50,000. Used household goods are normally exempt, but carry the signed list. Limits inside a state can differ, so ask your accountant.</div></li>
-            <li><?= icon('check2') ?><div><strong>Shipping papers.</strong> Exports and imports also need an IEC, a packing list and customs filing. <a href="<?= site_url('services/import-export') ?>">Import and export</a> explains who prepares what.</div></li>
+            <li><?= icon('check2') ?><div><strong>Shipping papers.</strong> Exports and imports also need an IEC, a packing list and customs filing. <a href="<?= site_url('import-export') ?>">Import and export</a> explains who prepares what.</div></li>
             <li><?= icon('check2') ?><div><strong>RC, insurance and PUC.</strong> Copies are needed if a car or bike is going on the truck.</div></li>
         </ul>
     </div>
@@ -282,21 +282,21 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can I send only a few things?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. A student's bed, table and ten cartons can go in a small tempo, or by <a href="<?= site_url('services/part-load') ?>">part load</a> to another city.</p></div>
+                    <div class="prose"><p>Yes. A student's bed, table and ten cartons can go in a small tempo, or by <a href="<?= site_url('part-load') ?>">part load</a> to another city.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Full truck or part load: which is cheaper?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Part load, if your goods take less than about half a truck and the date can move a little. Above that, compare it with a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a>.</p></div>
+                    <div class="prose"><p>Part load, if your goods take less than about half a truck and the date can move a little. Above that, compare it with a <a href="<?= site_url('full-truck-load') ?>">full truck</a>.</p></div>
                 </details>
             </div>
             <div class="col-lg-6">
                 <details class="faq" name="faq">
                     <summary>Do you handle import and export goods?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes, by sea and air, with pickup, packing and help with the papers. Start at <a href="<?= site_url('services/import-export') ?>">import and export</a>.</p></div>
+                    <div class="prose"><p>Yes, by sea and air, with pickup, packing and help with the papers. Start at <a href="<?= site_url('import-export') ?>">import and export</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can you store my goods?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes, by the month. Household goods and business stock are kept with an item list. See <a href="<?= site_url('services/storage') ?>">storage</a>.</p></div>
+                    <div class="prose"><p>Yes, by the month. Household goods and business stock are kept with an item list. See <a href="<?= site_url('storage') ?>">storage</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Will I get a GST bill?<?= icon('chevron-down') ?></summary>

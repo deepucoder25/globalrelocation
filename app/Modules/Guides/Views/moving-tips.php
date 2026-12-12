@@ -1,15 +1,7 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Packing and moving tips</h1>
-                <p class="lead mb-0">Small habits that prevent broken plates, lost screws and unpleasant bills. Use them even if you move without us.</p>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('packing-tips-cardboard-box', 'Brown cardboard carton on a plain surface ready for packing', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Packing and moving tips',
+    'lead' => 'Small habits that prevent broken plates, lost screws and unpleasant bills. Use them even if you move without us.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -166,7 +158,7 @@
             <p>Beds first, bathroom second, kitchen third. With those three done, you can live normally and deal with the rest over a week.</p>
             <p>Set a date, perhaps two weeks away, after which no closed carton may remain in the living room. Whatever is still packed on that day goes to the loft or out of the house. If you did not need it for two weeks, you may not need it at all.</p>
             <p>Meet the neighbours on the first evening, when you have a natural reason to ask about water timings, garbage collection and the good vegetable shop. It is easier on day one than on day thirty.</p>
-            <p>For a dated list, use the <a href="<?= site_url('moving-checklist') ?>">moving checklist</a>. For the car or bike, the pages on <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a> cover preparation in detail.</p>
+            <p>For a dated list, use the <a href="<?= site_url('moving-checklist') ?>">moving checklist</a>. For the car or bike, the pages on <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a> cover preparation in detail.</p>
         </div>
     </div>
 </section>

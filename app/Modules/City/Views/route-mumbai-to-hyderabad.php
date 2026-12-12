@@ -2,22 +2,10 @@
 $rates = config('Rates');
 [$km] = $rates->cities['Hyderabad'];
 ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Mumbai to Hyderabad packers and movers</h1>
-                <p class="lead mb-0">About 690 km through Pune and Solapur. Here are the prices, the days it takes and the papers you need for Telangana.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('state/mumbai-to-hyderabad-shifting', 'Charminar in Hyderabad seen from below against a grey sky', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Mumbai to Hyderabad packers and movers',
+    'lead' => 'About 690 km through Pune and Solapur. Here are the prices, the days it takes and the papers you need for Telangana.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -131,7 +119,7 @@ $rates = config('Rates');
         <div class="panel prose">
             <p>You can drive a Maharashtra vehicle in Hyderabad with its present number. If it stays there for more than 12 months, the law asks you to register it in Telangana and pay road tax there. For that you need an NOC from your own RTO, for example Vashi if it is a Navi Mumbai number.</p>
             <p>Apply before you shift. If there is a loan on the vehicle, the bank's letter is needed as well. Road tax in Telangana for a newer car isn't small. For an old car, check the amount first and then decide if it is worth sending.</p>
-            <p>You can read about packing and carrier types on the <a href="<?= site_url('services/car-transport') ?>">car transport</a> and <a href="<?= site_url('services/bike-transport') ?>">bike transport</a> pages.</p>
+            <p>You can read about packing and carrier types on the <a href="<?= site_url('car-transport') ?>">car transport</a> and <a href="<?= site_url('bike-transport') ?>">bike transport</a> pages.</p>
         </div>
     </div>
 </section>
@@ -142,7 +130,7 @@ $rates = config('Rates');
         <div class="panel prose">
             <p>Homes in Mumbai are small, and furniture is often made to fit them: a wall bed, a folding table, a wardrobe cut to the exact height of the room. In a bigger flat in Hyderabad, some of it looks odd or can't be fixed to the wall.</p>
             <p>Before you pay to move a custom wardrobe, ask the carpenter if it can be opened and fitted again. If not, sell it with the flat or give it to the next tenant. On the other side, if you are going to a furnished flat, get a list from the owner. People have arrived with a second fridge and no place to keep it.</p>
-            <p>If you can't decide yet, leave a few pieces in <a href="<?= site_url('services/storage') ?>">storage</a> and send them later.</p>
+            <p>If you can't decide yet, leave a few pieces in <a href="<?= site_url('storage') ?>">storage</a> and send them later.</p>
         </div>
     </div>
 </section>
@@ -175,7 +163,7 @@ $rates = config('Rates');
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you move office goods on this route?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. See <a href="<?= site_url('services/office-relocation') ?>">office relocation</a> for desks and computers, or <a href="<?= site_url('services/full-truck-load') ?>">full truck load</a> for stock.</p></div>
+                    <div class="prose"><p>Yes. See <a href="<?= site_url('office-relocation') ?>">office relocation</a> for desks and computers, or <a href="<?= site_url('full-truck-load') ?>">full truck load</a> for stock.</p></div>
                 </details>
             </div>
         </div>

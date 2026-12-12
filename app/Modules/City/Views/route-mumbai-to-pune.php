@@ -2,22 +2,10 @@
 $rates = config('Rates');
 [$km] = $rates->cities['Pune'];
 ?>
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Mumbai to Pune packers and movers</h1>
-                <p class="lead mb-0">About 130 km from our Koparkhairane office. A small home can be packed, moved and unloaded the same day if both buildings allow it.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('intercity-shifting-services', 'Multi-lane highway at night lit by street lamps', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Mumbai to Pune packers and movers',
+    'lead' => 'About 130 km from our Koparkhairane office. A small home can be packed, moved and unloaded the same day if both buildings allow it.',
+]) ?>
 
 <section class="section">
     <div class="container">
@@ -139,7 +127,7 @@ $rates = config('Rates');
     <div class="container">
         <h2 class="mb-4">Business goods between Mumbai and Pune</h2>
         <div class="panel prose">
-            <p>Factories in Rabale, Mahape and Taloja send parts and packed goods to Chakan, Bhosari and Ranjangaon all week. For one or two pallets, take <a href="<?= site_url('services/part-load') ?>">part load</a>. For a full dispatch, book a <a href="<?= site_url('services/full-truck-load') ?>">full truck</a> and ask for an early morning placement.</p>
+            <p>Factories in Rabale, Mahape and Taloja send parts and packed goods to Chakan, Bhosari and Ranjangaon all week. For one or two pallets, take <a href="<?= site_url('part-load') ?>">part load</a>. For a full dispatch, book a <a href="<?= site_url('full-truck-load') ?>">full truck</a> and ask for an early morning placement.</p>
             <p>If goods come back the same day, such as rejected parts or empty crates, tell us first. A round trip can be priced better than two one-way trips. When goods worth more than ₹50,000 are moving, keep the e-way bill ready before loading ends.</p>
         </div>
     </div>

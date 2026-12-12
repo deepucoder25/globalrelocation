@@ -1,26 +1,14 @@
-<div class="pagehead text-white">
-    <div class="container">
-        <div class="row gy-4 gx-lg-5 align-items-center">
-            <div class="col-lg-7">
-                <?= breadcrumb($crumbs) ?>
-                <h1>Business logistics services in Navi Mumbai</h1>
-                <p class="lead mb-0">For companies that move goods every week and are tired of calling a different truck driver each time.</p>
-                <div class="d-flex flex-wrap gap-3 mt-4">
-                    <a href="<?= site_url('contact') ?>" class="btn btn-primary" data-quote>Get a quote</a>
-                    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" class="btn btn-outline-light"><?= icon('telephone-fill') . ' ' . esc(site('phone')) ?></a><?php endif ?>
-                </div>
-            </div>
-            <div class="col-lg-5"><div class="frame"><?= img('loading-and-unloading-services', 'Forklift driver moving strapped pallets of cartons in a warehouse', 'photo', false) ?></div></div>
-        </div>
-    </div>
-</div>
+<?= view('Modules\Template\Views\breadcrumbs', [
+    'h1'   => 'Business logistics services in Navi Mumbai',
+    'lead' => 'For companies that move goods every week and are tired of calling a different truck driver each time.',
+]) ?>
 
 <section class="section">
     <div class="container">
         <h2 class="mb-4">What business logistics means here</h2>
         <div class="panel prose">
             <p>Logistics is a large word. For most small and medium companies it comes down to four jobs: collect the goods, keep them somewhere dry, send them on the right day, and know where they are in between. We do these four jobs, one at a time or together.</p>
-            <p>The difference from a single <a href="<?= site_url('services/goods-transport') ?>">goods transport</a> booking is the arrangement. You agree on the vehicle, the rate, the timings and the papers once. After that, a trip needs only a message with the date and the load. Your staff do not have to ask for prices every Monday.</p>
+            <p>The difference from a single <a href="<?= site_url('goods-transport') ?>">goods transport</a> booking is the arrangement. You agree on the vehicle, the rate, the timings and the papers once. After that, a trip needs only a message with the date and the load. Your staff do not have to ask for prices every Monday.</p>
             <p>It is meant for companies with at least a few trips a month. If you send goods twice a year, book each trip separately. It will be simpler for you, and no more expensive.</p>
         </div>
     </div>
@@ -84,7 +72,7 @@
                     <tr><th scope="row">Fixed rate per route</th><td class="wrap">Agreed rate for each trip on a list of routes</td><td class="wrap">The same routes repeat, but the days change</td></tr>
                     <tr><th scope="row">Monthly contract</th><td class="wrap">By expected trips per month and vehicle size</td><td class="wrap">A vehicle is needed on most working days</td></tr>
                     <tr><th scope="row">Storage with dispatch</th><td class="wrap">Monthly storage plus a charge for each dispatch</td><td class="wrap">Stock must wait close to your customers</td></tr>
-                    <tr><th scope="row" class="wrap"><a href="<?= site_url('services/full-truck-load') ?>">Full truck</a> or <a href="<?= site_url('services/part-load') ?>">part load</a></th><td>By truck, weight or space</td><td>Goods go to other cities</td></tr>
+                    <tr><th scope="row" class="wrap"><a href="<?= site_url('full-truck-load') ?>">Full truck</a> or <a href="<?= site_url('part-load') ?>">part load</a></th><td>By truck, weight or space</td><td>Goods go to other cities</td></tr>
                 </tbody>
             </table>
         </div>
@@ -102,7 +90,7 @@
                 <h2>Keeping stock near your customers</h2>
                 <p>Renting a godown for forty cartons rarely makes sense. There is a deposit, a lease, electricity, a lock and somebody who has to be there when a truck comes. Shared storage lets you pay for the floor you use and give it back when the season ends.</p>
                 <p>Goods are counted when they come in and when they go out, and both counts are signed. Cartons stand on pallets. If your goods have batches or expiry dates, tell us before the first load, because it decides how the rows are built. The older batch has to be reachable without moving the new one.</p>
-                <p>We store closed cartons and packed goods. We do not offer picking of single pieces, returns checking or temperature control. If you need those, a specialised warehouse is the right place, and we can do the transport to and from it. General storage conditions are on the <a href="<?= site_url('services/storage') ?>">storage page</a>.</p>
+                <p>We store closed cartons and packed goods. We do not offer picking of single pieces, returns checking or temperature control. If you need those, a specialised warehouse is the right place, and we can do the transport to and from it. General storage conditions are on the <a href="<?= site_url('storage') ?>">storage page</a>.</p>
             </div>
         </div>
     </div>
@@ -139,7 +127,7 @@
         <div class="panel prose">
             <p>Our office in Koparkhairane is between Mahape and Pawane MIDC. Rabale and Turbhe are a short drive away, and Taloja is on the other side of Kharghar. For a company in this belt, the vehicle doesn't have to come across the creek before it starts your work.</p>
             <p>Typical trips from here are packed goods to dealers in Mumbai and Thane, parts to Pune and Chakan, and stock between Bhiwandi godowns and shops. Traders around the APMC market in Vashi usually want a small vehicle very early, before the market lanes fill up.</p>
-            <p>If your goods are going to the port at Nhava Sheva, that is a separate job with customs papers. See <a href="<?= site_url('services/import-export') ?>">import and export</a>.</p>
+            <p>If your goods are going to the port at Nhava Sheva, that is a separate job with customs papers. See <a href="<?= site_url('import-export') ?>">import and export</a>.</p>
         </div>
     </div>
 </section>
@@ -185,7 +173,7 @@
             <div class="col-lg-6">
                 <details class="faq" name="faq">
                     <summary>Do you supply loading labour?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. You can book the truck alone or with a crew. See <a href="<?= site_url('services/loading-unloading') ?>">loading and unloading</a>.</p></div>
+                    <div class="prose"><p>Yes. You can book the truck alone or with a crew. See <a href="<?= site_url('loading-unloading') ?>">loading and unloading</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you deliver outside Maharashtra?<?= icon('chevron-down') ?></summary>
@@ -193,7 +181,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Can you shift our office too?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Yes. That is a separate job with its own plan: <a href="<?= site_url('services/office-relocation') ?>">office relocation</a>.</p></div>
+                    <div class="prose"><p>Yes. That is a separate job with its own plan: <a href="<?= site_url('office-relocation') ?>">office relocation</a>.</p></div>
                 </details>
             </div>
         </div>
