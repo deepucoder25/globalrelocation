@@ -2,8 +2,10 @@
 /**
  * Website ka ek hi enquiry form (hero, popup, contact page). Data "bookings" table me save hota hai.
  * $source: kis page se aaya. $full: date, email aur message bhi dikhane ke liye.
+ * $moveFrom: "Moving from" me pehle se bhara shehar (city page par us shehar ka naam).
  */
 $full ??= false;
+$moveFrom ??= '';
 $id       = url_title($source, '-', true);
 $services = ['Home shifting', 'Intercity shifting', 'Office relocation', 'Car transport', 'Bike transport', 'Packing and unpacking', 'Loading and unloading', 'Goods transport', 'Full truck load', 'Part load transport', 'Business logistics', 'Storage and warehousing', 'Import and export', 'International shifting'];
 ?>
@@ -17,7 +19,7 @@ $services = ['Home shifting', 'Intercity shifting', 'Office relocation', 'Car tr
     </div>
     <div class="row g-3">
         <div class="col-12 route">
-            <div><label class="form-label" for="<?= $id ?>-from">Moving from</label><input class="form-control" id="<?= $id ?>-from" name="mfrom" maxlength="250" placeholder="Area or city" required></div>
+            <div><label class="form-label" for="<?= $id ?>-from">Moving from</label><input class="form-control" id="<?= $id ?>-from" name="mfrom" maxlength="250" placeholder="Area or city" value="<?= esc($moveFrom) ?>" required></div>
             <div><label class="form-label" for="<?= $id ?>-to">Moving to</label><input class="form-control" id="<?= $id ?>-to" name="mto" maxlength="250" placeholder="Area or city" required></div>
         </div>
         <div class="col-sm-6"><label class="form-label" for="<?= $id ?>-name">Your name</label><input class="form-control" id="<?= $id ?>-name" name="name" maxlength="150" placeholder="Full name" autocomplete="name" required></div>

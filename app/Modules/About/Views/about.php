@@ -121,7 +121,7 @@
                 <p>Koparkhairane is in the middle of Navi Mumbai, between Vashi and Ghansoli. The Thane-Belapur Road passes next to it. From here a truck can go to Thane and the Ahmedabad highway on one side, or to Panvel and the Pune Expressway on the other, without entering Mumbai.</p>
                 <p>It also sits between two kinds of customers. The sectors are full of flats and row houses where people rent, buy and move. The MIDC areas of Mahape, Pawane and Rabale are next door, and they send goods out every day. That is why we do both relocation and logistics from one office.</p>
                 <?php if (site('address')): ?>
-                <p>We pick up in <a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">Navi Mumbai</a>, <a href="<?= site_url('city/maharashtra/mumbai') ?>">Mumbai</a> and <a href="<?= site_url('city/maharashtra/thane') ?>">Thane</a>, and deliver <a href="<?= site_url('city') ?>">across India</a>. Our address is <?= esc(site('address')) ?>. Call before visiting, and someone will have time to sit down with you and your item list.</p>
+<!--  -->                <p>We pick up in <a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">Navi Mumbai</a>, <a href="<?= site_url('city/maharashtra/mumbai') ?>">Mumbai</a> and <a href="<?= site_url('city/maharashtra/thane') ?>">Thane</a>, and deliver <a href="<?= site_url('city') ?>">across India</a>. Our address is <?= esc(site('address')) ?>. Call before visiting, and someone will have time to sit down with you and your item list.</p>
                 <?php endif ?>
             </div>
         </div>
