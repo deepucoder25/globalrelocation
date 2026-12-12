@@ -33,6 +33,8 @@ $menu   = [
     'Locations' => $locations,
     'Guides'   => ['how-it-works' => 'How it works', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Packing and moving tips', 'blog' => 'Blog', 'faq' => 'FAQs'],
 ];
+// Mobile menu me har naam ke aage icon
+$menuIcons = ['Company' => 'people', 'Services' => 'truck', 'Prices' => 'currency-rupee', 'Locations' => 'geo-alt-fill', 'Guides' => 'file-earmark-text'];
 $path   = trim(uri_string(), '/');
 // Menu ka jo hissa khula page dikhata hai, uske neeche rang ki line aati hai
 $active = static fn (string $label, array $links) => $label === 'Services' ? ($path === 'services' || isset($groups['Relocation'][$path]) || isset($groups['Logistics'][$path])) : (isset($links[$path]) || ($label === 'Locations' && str_starts_with($path, 'city/')) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
@@ -56,10 +58,10 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
     <div class="container d-flex align-items-center justify-content-between">
         <a href="<?= base_url() ?>" class="py-2"><img src="<?= base_url('assets/img/logo/logo.png') ?>" alt="<?= esc(site('company3')) ?>" width="146" height="52"></a>
         <nav class="menu" id="menu" aria-label="Main menu">
-            <a href="<?= base_url() ?>" class="menu-link<?= $path === '' ? ' active' : '' ?>"<?= $path === '' ? ' aria-current="page"' : '' ?>>Home</a>
+            <a href="<?= base_url() ?>" class="menu-link<?= $path === '' ? ' active' : '' ?>"<?= $path === '' ? ' aria-current="page"' : '' ?>><?= icon('house-door', 'menu-ico') ?>Home</a>
             <?php foreach ($menu as $label => $links): ?>
             <div class="menu-item">
-                <button type="button" aria-expanded="false"<?= $active($label, $links) ? ' class="active"' : '' ?>><?= $label . icon('chevron-down') ?></button>
+                <button type="button" aria-expanded="false"<?= $active($label, $links) ? ' class="active"' : '' ?>><span><?= icon($menuIcons[$label], 'menu-ico') . $label ?></span><?= icon('chevron-down') ?></button>
                 <?php if ($label === 'Services'): ?>
                 <div class="menu-panel menu-services">
                     <?php foreach ($links as $group => $items): ?>
@@ -83,7 +85,12 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
                 <?php endif ?>
             </div>
             <?php endforeach ?>
-            <a href="<?= site_url('contact') ?>" class="menu-link<?= $path === 'contact' ? ' active' : '' ?>"<?= $path === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a>
+            <a href="<?= site_url('contact') ?>" class="menu-link<?= $path === 'contact' ? ' active' : '' ?>"<?= $path === 'contact' ? ' aria-current="page"' : '' ?>><?= icon('envelope-fill', 'menu-ico') ?>Contact</a>
+            <div class="menu-cta d-lg-none">
+                <p>Planning a move? Talk to us.</p>
+                <?php if (site('phone')): ?><a <?= site('phonehtml') ?> class="btn btn-primary"><?= icon('telephone-fill') ?> Call <?= esc(site('phone')) ?></a><?php endif ?>
+                <?php if (site('whatsapp')): ?><a href="<?= esc(site('whatsapphtml')) ?>" class="btn menu-cta-wa" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a><?php endif ?>
+            </div>
         </nav>
         <div class="d-flex align-items-center gap-3">
             <?php if (site('phone')): ?>
