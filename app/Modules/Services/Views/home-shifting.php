@@ -8,7 +8,7 @@
     <div class="container">
         <h2 class="mb-4">What a full home shift covers</h2>
         <div class="panel prose">
-            <p>For local prices and building rules, see our pages for <a href="<?= site_url('city/mumbai') ?>">Mumbai</a>, <a href="<?= site_url('city/navi-mumbai') ?>">Navi Mumbai</a> and <a href="<?= site_url('city/thane') ?>">Thane</a>. This page is about the work itself.</p>
+            <p>For local prices and building rules, see our pages for <a href="<?= site_url('city/maharashtra/mumbai') ?>">Mumbai</a>, <a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">Navi Mumbai</a> and <a href="<?= site_url('city/maharashtra/thane') ?>">Thane</a>. This page is about the work itself.</p>
             <p>A home shift starts with empty cartons and ends with your bed made. Between those two points there are about a dozen separate tasks, and most disputes come from one of them not being mentioned. So here is the list we work from.</p>
             <p>The crew brings cartons, bubble wrap, stretch film, corrugated sheet and tape. They pack every room, open beds and tables, carry everything to the truck, load it in the right order, drive, unload, place items in the rooms you point to, and reassemble the furniture they opened. They also take away the packing waste they create if you ask for unpacking.</p>
             <p>What sits outside the standard job: AC removal and refitting, geyser and chimney work, wall-mounted modular units, curtain rods, electrical wiring and cleaning. We can arrange an AC technician and list the cost in the same quote. For the rest, your building electrician is usually faster and cheaper.</p>

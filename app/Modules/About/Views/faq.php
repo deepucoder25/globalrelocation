@@ -112,7 +112,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Which cities do you work in?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p>Pickups in <a href="<?= site_url('city/navi-mumbai') ?>">Navi Mumbai</a>, <a href="<?= site_url('city/mumbai') ?>">Mumbai</a> and <a href="<?= site_url('city/thane') ?>">Thane</a>, and deliveries across India.</p></div>
+                    <div class="prose"><p>Pickups in <a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">Navi Mumbai</a>, <a href="<?= site_url('city/maharashtra/mumbai') ?>">Mumbai</a> and <a href="<?= site_url('city/maharashtra/thane') ?>">Thane</a>, and deliveries across India.</p></div>
                 </details>
                 <?php if (site('address')): ?>
                 <details class="faq" name="faq">

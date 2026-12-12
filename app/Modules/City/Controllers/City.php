@@ -3,144 +3,163 @@
 namespace Modules\City\Controllers;
 
 use App\Controllers\BaseController;
+use CodeIgniter\Exceptions\PageNotFoundException;
 use Modules\Template\Controllers\Template;
 
 /**
- * Nayi city ya route: yahan function likhiye, Views me page banaiye, Routes.php aur Home::sitemap me URL jodiye.
+ * Locations kaise chalu karein:
+ * 1. Neeche $allStates me state ki line se // hataiye.
+ * 2. Views/data/<state>.php me jo shehar chahiye, unki line se // hataiye.
+ * Wahi state /city, menu aur footer me dikhega, aur har shehar ka page city_view.php ke design me banega.
  */
 class City extends BaseController
 {
+    private static array $allStates = [
+       ['slug' => 'maharashtra',       'name' => 'Maharashtra',       'code' => 'MH'],
+        // ['slug' => 'gujarat',           'name' => 'Gujarat',           'code' => 'GJ'],
+        // ['slug' => 'goa',               'name' => 'Goa',               'code' => 'GA'],
+        // ['slug' => 'karnataka',         'name' => 'Karnataka',         'code' => 'KA'],
+        // ['slug' => 'telangana',         'name' => 'Telangana',         'code' => 'TG'],
+        // ['slug' => 'andhra-pradesh',    'name' => 'Andhra Pradesh',    'code' => 'AP'],
+        // ['slug' => 'tamil-nadu',        'name' => 'Tamil Nadu',        'code' => 'TN'],
+        // ['slug' => 'kerala',            'name' => 'Kerala',            'code' => 'KL'],
+        // ['slug' => 'madhya-pradesh',    'name' => 'Madhya Pradesh',    'code' => 'MP'],
+        // ['slug' => 'chhattisgarh',      'name' => 'Chhattisgarh',      'code' => 'CT'],
+        // ['slug' => 'rajasthan',         'name' => 'Rajasthan',         'code' => 'RJ'],
+        // ['slug' => 'delhi',             'name' => 'Delhi',             'code' => 'DL'],
+        // ['slug' => 'haryana',           'name' => 'Haryana',           'code' => 'HR'],
+        // ['slug' => 'punjab',            'name' => 'Punjab',            'code' => 'PB'],
+        // ['slug' => 'uttar-pradesh',     'name' => 'Uttar Pradesh',     'code' => 'UP'],
+        // ['slug' => 'uttarakhand',       'name' => 'Uttarakhand',       'code' => 'UT'],
+        // ['slug' => 'jammu-and-kashmir', 'name' => 'Jammu and Kashmir', 'code' => 'JK'],
+        // ['slug' => 'bihar',             'name' => 'Bihar',             'code' => 'BR'],
+        // ['slug' => 'jharkhand',         'name' => 'Jharkhand',         'code' => 'JH'],
+        // ['slug' => 'odisha',            'name' => 'Odisha',            'code' => 'OR'],
+        // ['slug' => 'west-bengal',       'name' => 'West Bengal',       'code' => 'WB'],
+        // ['slug' => 'sikkim',            'name' => 'Sikkim',            'code' => 'SK'],
+        // ['slug' => 'assam',             'name' => 'Assam',             'code' => 'AS'],
+        // ['slug' => 'arunachal-pradesh', 'name' => 'Arunachal Pradesh', 'code' => 'AR'],
+    ];
+
+    /**
+     * All States Listing Page (/city)
+     */
     public function index(): string
     {
-        $data['title']       = "Where We Work: Navi Mumbai, Mumbai, Thane | " . $this->comp['company3'];
-        $data['description'] = "Our office is in Koparkhairane, Navi Mumbai. See which areas we pick up from, the cities we deliver to, road distances, prices and who unloads at the other end.";
-        $data['type']        = 'CollectionPage';
-        $data['crumbs']      = ['Where we work'];
-        $data['image']       = 'state/csmt-building-mumbai';
+        $data['title']       = "Packers and Movers by State | " . $this->comp['company3'];
+        $data['description'] = "Choose your state to see the cities we move to and from. House shifting and goods transport from our office in Koparkhairane, Navi Mumbai.";
+        $data['crumbs']      = ['Locations'];
+        $data['states']      = self::stateList();
         $data['page']        = 'city';
         $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\branches';
+        $data['view_file']   = 'Modules\City\Views\states';
 
         return Template::layout2($data);
     }
 
-    public function naviMumbai(): string
+    /**
+     * State Cities Listing Page (/city/maharashtra, etc.)
+     */
+    public function state(string $stateSlug): string
     {
-        $data['title']       = "Packers and Movers in Navi Mumbai | " . $this->comp['company3'];
-        $data['description'] = "Packers and movers in Navi Mumbai with an office in Koparkhairane. Check the price for your home size, truck sizes, gate pass and lift rules, and what is extra.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Navi Mumbai'];
-        $data['image']       = 'home-shifting-services';
-        $data['service']     = 'Packers and movers in Navi Mumbai';
-        $data['area']        = 'Navi Mumbai';
-        $data['page']        = 'navi-mumbai';
+        $stateName = self::stateName($stateSlug);
+        $cities    = self::cityList($stateSlug);
+        if ($stateName === null) {
+            throw PageNotFoundException::forPageNotFound();
+        }
+
+        $data['title']       = "Packers and Movers in " . $stateName . " | " . $this->comp['company3'];
+        $data['description'] = "Cities in " . $stateName . " we shift homes and goods to and from, starting at our office in Koparkhairane, Navi Mumbai. Pick your city for details.";
+        $data['crumbs']      = ['city' => 'Locations', $stateName];
+        $data['stateSlug']   = $stateSlug;
+        $data['stateName']   = $stateName;
+        $data['cities']      = $cities;
+        $data['page']        = 'city';
         $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\city-navi-mumbai';
+        $data['view_file']   = 'Modules\City\Views\city_list';
 
         return Template::layout2($data);
     }
 
-    public function mumbai(): string
+    /**
+     * Dedicated City Shifting Page (/city/maharashtra/pune, etc.)
+     */
+    public function cityDetail(string $stateSlug, string $citySlug): string
     {
-        $data['title']       = "Packers and Movers in Mumbai | " . $this->comp['company3'];
-        $data['description'] = "Packers and movers in Mumbai for flats, chawls and towers. Prices by home size, truck entry timings, areas from Colaba to Borivali, old buildings and no-lift moves.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai'];
-        $data['image']       = 'state/mumbai-city-skyline';
-        $data['service']     = 'Packers and movers in Mumbai';
-        $data['area']        = 'Mumbai';
-        $data['page']        = 'mumbai';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\city-mumbai';
+        $stateName = self::stateName($stateSlug);
+        $cities    = self::cityList($stateSlug);
+        if ($stateName === null || ! isset($cities[$citySlug])) { // sirf uncomment kiye shehar ka page bane
+            throw PageNotFoundException::forPageNotFound();
+        }
+        $cityName = $cities[$citySlug];
+
+        $data['title']        = "Packers and Movers in " . $cityName . ", " . $stateName . " | " . $this->comp['company3'];
+        $data['description']  = "House shifting and goods transport for " . $cityName . ", " . $stateName . ", planned from our office in Koparkhairane, Navi Mumbai. Ask for a written quote.";
+        $data['crumbs']       = ['city' => 'Locations', "city/{$stateSlug}" => $stateName, $cityName];
+        $data['service']      = "Packers and movers in " . $cityName;
+        $data['area']         = ['Navi Mumbai', 'Mumbai', $cityName];
+        $data['stateSlug']    = $stateSlug;
+        $data['stateName']    = $stateName;
+        $data['citySlug']     = $citySlug;
+        $data['cityName']     = $cityName;
+        $data['nearbyCities'] = array_slice(array_diff_key($cities, [$citySlug => '']), 0, 8, true);
+        $data['page']         = 'city';
+        $data['module']       = 'city';
+        $data['view_file']    = 'Modules\City\Views\city_view';
 
         return Template::layout2($data);
     }
 
-    public function thane(): string
+    /** $allStates ke uncomment kiye states: slug => [naam, shehar ginti, photo URL ya ''] */
+    public static function stateList(): array
     {
-        $data['title']       = "Packers and Movers in Thane | " . $this->comp['company3'];
-        $data['description'] = "Packers and movers in Thane for Ghodbunder Road towers, Naupada flats and nearby towns. Rates, traffic timing, service lift rules, areas covered and packing help.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Thane'];
-        $data['image']       = 'living-room-after-shifting';
-        $data['service']     = 'Packers and movers in Thane';
-        $data['area']        = 'Thane';
-        $data['page']        = 'thane';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\city-thane';
+        $states = [];
+        foreach (self::$allStates as $state) {
+            $states[$state['slug']] = [$state['name'], count(self::cityList($state['slug'])), self::stateImage($state['slug'])];
+        }
 
-        return Template::layout2($data);
+        return $states;
     }
 
-    public function mumbaiToNashik(): string
+    /** Views/data/<state>.php ke uncomment kiye shehar: slug => naam */
+    public static function cityList(string $stateSlug): array
     {
-        $data['title']       = "Mumbai to Nashik Packers and Movers: Charges | " . $this->comp['company3'];
-        $data['description'] = "Mumbai to Nashik house shifting, often the same day. Charges for 1 to 3BHK homes, bike transport, Kasara ghat timing, Nashik areas and tips for a low-cost move.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai to Nashik'];
-        $data['image']       = 'trucks-on-highway';
-        $data['service']     = 'Mumbai to Nashik house shifting';
-        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Nashik'];
-        $data['page']        = 'mumbai-to-nashik';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\route-mumbai-to-nashik';
+        $dataFile = APPPATH . "Modules/City/Views/data/{$stateSlug}.php";
+        if (self::stateName($stateSlug) === null || ! is_file($dataFile)) {
+            return [];
+        }
+        $cities = [];
+        include $dataFile; // sets $cities array
 
-        return Template::layout2($data);
+        $list = [];
+        foreach ($cities as $city) {
+            $list[url_title(strtolower($city['nm']), '-', true)] = $city['nm'];
+        }
+
+        return $list;
     }
 
-    public function mumbaiToDelhi(): string
+    /** public/assets/img/state/<slug>.jpg (ya jpeg, png, webp) ho to uska URL */
+    private static function stateImage(string $stateSlug): string
     {
-        $data['title']       = "Mumbai to Delhi Packers and Movers: Charges | " . $this->comp['company3'];
-        $data['description'] = "Mumbai to Delhi house shifting: prices by home size, car and bike transport, 4 to 6 days transit, Delhi truck entry hours, NCR areas and old vehicle rules.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai to Delhi'];
-        $data['image']       = 'relocation-and-logistics-truck';
-        $data['service']     = 'Mumbai to Delhi house shifting';
-        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Delhi'];
-        $data['page']        = 'mumbai-to-delhi';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\route-mumbai-to-delhi';
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            if (is_file(FCPATH . "assets/img/state/{$stateSlug}.{$ext}")) {
+                return base_url("assets/img/state/{$stateSlug}.{$ext}");
+            }
+        }
 
-        return Template::layout2($data);
+        return '';
     }
 
-    public function mumbaiToAhmedabad(): string
+    /** $allStates me uncomment kiya state ho to uska naam, warna null */
+    private static function stateName(string $stateSlug): ?string
     {
-        $data['title']       = "Mumbai to Ahmedabad Packers and Movers: Charges | " . $this->comp['company3'];
-        $data['description'] = "Mumbai to Ahmedabad shifting on NH 48. Prices for 1 to 3BHK homes, bike and car transport, transit days, delivery areas, vehicle NOC and summer packing tips.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai to Ahmedabad'];
-        $data['image']       = 'state/sabarmati-river-ahmedabad';
-        $data['service']     = 'Mumbai to Ahmedabad house shifting';
-        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Ahmedabad'];
-        $data['page']        = 'mumbai-to-ahmedabad';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\route-mumbai-to-ahmedabad';
+        foreach (self::$allStates as $state) {
+            if ($state['slug'] === $stateSlug) {
+                return $state['name'];
+            }
+        }
 
-        return Template::layout2($data);
-    }
-
-    public function mumbaiToHyderabad(): string
-    {
-        $data['title']       = "Mumbai to Hyderabad Packers and Movers: Charges | " . $this->comp['company3'];
-        $data['description'] = "Mumbai to Hyderabad house shifting through Pune and Solapur. Charges by home size, car and bike rates, transit time, Hyderabad areas and what to pack yourself.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai to Hyderabad'];
-        $data['image']       = 'state/mumbai-to-hyderabad-shifting';
-        $data['service']     = 'Mumbai to Hyderabad house shifting';
-        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Hyderabad'];
-        $data['page']        = 'mumbai-to-hyderabad';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\route-mumbai-to-hyderabad';
-
-        return Template::layout2($data);
-    }
-
-    public function mumbaiToPune(): string
-    {
-        $data['title']       = "Mumbai to Pune Packers and Movers: Charges and Time | " . $this->comp['company3'];
-        $data['description'] = "Mumbai to Pune house shifting in a day for most small homes. Charges for 1, 2 and 3BHK, bike and car rates, Pune delivery areas, ghat timing and packing tips.";
-        $data['crumbs']      = ['city' => 'Where we work', 'Mumbai to Pune'];
-        $data['image']       = 'intercity-shifting-services';
-        $data['service']     = 'Mumbai to Pune house shifting';
-        $data['area']        = ['Navi Mumbai', 'Mumbai', 'Pune'];
-        $data['page']        = 'mumbai-to-pune';
-        $data['module']      = 'city';
-        $data['view_file']   = 'Modules\City\Views\route-mumbai-to-pune';
-
-        return Template::layout2($data);
+        return null;
     }
 }

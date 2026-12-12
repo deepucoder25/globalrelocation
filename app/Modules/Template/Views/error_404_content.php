@@ -4,7 +4,7 @@ $links = [
     'services'                   => ['All services', 'Home, office, car, bike, storage and more.'],
     'packers-and-movers-charges' => ['Charges', 'Price ranges by home size and distance.'],
     'cost-calculator'            => ['Cost calculator', 'Get a price range in under a minute.'],
-    'city'                       => ['Where we work', 'Our office, pickup areas and the cities we deliver to.'],
+    'city'                       => ['Locations', 'States and cities we move to and from.'],
     'contact'                    => ['Contact us', 'Ask for a quote or call the office.'],
 ];
 ?>

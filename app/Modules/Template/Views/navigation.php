@@ -20,16 +20,22 @@ $groups = [
         'international' => ['globe-asia-australia', 'International shifting'],
     ],
 ];
+// Locations: City/Views/data me jin states ke shehar uncomment hain
+$locations = [];
+$mh = \Modules\City\Controllers\City::cityList('maharashtra');
+foreach (['navi-mumbai', 'mumbai', 'thane', 'pune', 'nashik'] as $slug) if (isset($mh[$slug])) $locations["city/maharashtra/{$slug}"] = $mh[$slug];
+foreach (\Modules\City\Controllers\City::stateList() as $slug => [$name]) $locations["city/{$slug}"] = $name;
+$locations['city'] = 'All states';
 $menu   = [
     'Company'  => ['about' => 'About us', 'reviews' => 'Customer reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'contact' => 'Contact us'],
     'Services' => $groups,
     'Prices'   => ['packers-and-movers-charges' => 'Packers and movers charges', 'cost-calculator' => 'Moving cost calculator', 'transit-insurance' => 'Transit insurance'],
-    'Locations' => ['city/navi-mumbai' => 'Navi Mumbai', 'city/mumbai' => 'Mumbai', 'city/thane' => 'Thane', 'route/mumbai-to-pune' => 'Mumbai to Pune', 'route/mumbai-to-nashik' => 'Mumbai to Nashik', 'route/mumbai-to-ahmedabad' => 'Mumbai to Ahmedabad', 'route/mumbai-to-hyderabad' => 'Mumbai to Hyderabad', 'route/mumbai-to-delhi' => 'Mumbai to Delhi', 'city' => 'Where we work'],
+    'Locations' => $locations,
     'Guides'   => ['how-it-works' => 'How it works', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Packing and moving tips', 'blog' => 'Blog', 'faq' => 'FAQs'],
 ];
 $path   = trim(uri_string(), '/');
 // Menu ka jo hissa khula page dikhata hai, uske neeche rang ki line aati hai
-$active = static fn (string $label, array $links) => $label === 'Services' ? ($path === 'services' || isset($groups['Relocation'][$path]) || isset($groups['Logistics'][$path])) : (isset($links[$path]) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
+$active = static fn (string $label, array $links) => $label === 'Services' ? ($path === 'services' || isset($groups['Relocation'][$path]) || isset($groups['Logistics'][$path])) : (isset($links[$path]) || ($label === 'Locations' && str_starts_with($path, 'city/')) || ($label === 'Guides' && str_starts_with($path, 'blog/')));
 $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('instagram'), 'youtube' => site('youtube'), 'linkedin' => site('linkedin'), 'twitter-x' => site('twitter')]);
 ?>
 <div class="topbar">

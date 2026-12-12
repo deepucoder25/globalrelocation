@@ -41,14 +41,14 @@
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
-                    <div class="card-head"><?= icon('building', 'icon-lg') ?><h3><a href="<?= site_url('city/navi-mumbai') ?>" class="stretched-link">Navi Mumbai</a></h3></div>
+                    <div class="card-head"><?= icon('building', 'icon-lg') ?><h3><a href="<?= site_url('city/maharashtra/navi-mumbai') ?>" class="stretched-link">Navi Mumbai</a></h3></div>
                     <p class="mb-0">Society rules, lifts and what is different from node to node.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">
                 <div class="box h-100">
-                    <div class="card-head"><?= icon('signpost-split', 'icon-lg') ?><h3><a href="<?= site_url('city') ?>" class="stretched-link">Other cities</a></h3></div>
-                    <p class="mb-0">What to expect in Pune, Ahmedabad and Hyderabad.</p>
+                    <div class="card-head"><?= icon('signpost-split', 'icon-lg') ?><h3><a href="<?= site_url('city') ?>" class="stretched-link">Locations</a></h3></div>
+                    <p class="mb-0">States and cities we move to and from.</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-4">

@@ -21,7 +21,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>For distances not shown here, enter the kilometres in the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a>. We have separate pages for <a href="<?= site_url('route/mumbai-to-pune') ?>">Pune</a>, <a href="<?= site_url('route/mumbai-to-nashik') ?>">Nashik</a>, <a href="<?= site_url('route/mumbai-to-delhi') ?>">Delhi</a>, <a href="<?= site_url('route/mumbai-to-ahmedabad') ?>">Ahmedabad</a> and <a href="<?= site_url('route/mumbai-to-hyderabad') ?>">Hyderabad</a>.</p>
+            <p>For distances not shown here, enter the kilometres in the <a href="<?= site_url('cost-calculator') ?>">cost calculator</a>. We have separate pages for <a href="<?= site_url('city/maharashtra/pune') ?>">Pune</a> and <a href="<?= site_url('city/maharashtra/nashik') ?>">Nashik</a>.</p>
         </div>
     </div>
 </section>

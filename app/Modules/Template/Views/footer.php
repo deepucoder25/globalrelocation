@@ -19,9 +19,14 @@ $services = [
         'international' => 'International shifting',
     ],
 ];
+$locations = [];
+$mh = \Modules\City\Controllers\City::cityList('maharashtra');
+foreach (['navi-mumbai', 'mumbai', 'thane', 'pune', 'nashik'] as $slug) if (isset($mh[$slug])) $locations["city/maharashtra/{$slug}"] = $mh[$slug];
+foreach (\Modules\City\Controllers\City::stateList() as $slug => [$name]) $locations["city/{$slug}"] = $name;
+$locations['city'] = 'All states';
 $columns = $services + [
     'Plan your move' => ['packers-and-movers-charges' => 'Charges', 'cost-calculator' => 'Cost calculator', 'moving-checklist' => 'Moving checklist', 'moving-tips' => 'Moving tips', 'transit-insurance' => 'Transit insurance', 'how-it-works' => 'How it works', 'blog' => 'Blog'],
-    'Where we work' => ['city/navi-mumbai' => 'Navi Mumbai', 'city/mumbai' => 'Mumbai', 'city/thane' => 'Thane', 'route/mumbai-to-pune' => 'Mumbai to Pune', 'route/mumbai-to-nashik' => 'Mumbai to Nashik', 'route/mumbai-to-delhi' => 'Mumbai to Delhi', 'city' => 'All locations'],
+    'Locations' => $locations,
     'Company' => ['about' => 'About us', 'reviews' => 'Reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'faq' => 'FAQs', 'contact' => 'Contact'],
 ];
 $social = [];

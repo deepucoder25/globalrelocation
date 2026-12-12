@@ -25,4 +25,3 @@
 <script type="application/ld+json"><?= $page['schema'] ?></script>
 </head>
 <body>
-<a class="visually-hidden-focusable" href="#main">Skip to content</a>

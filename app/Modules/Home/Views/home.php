@@ -176,21 +176,21 @@
             <div class="col-md-6">
                 <div class="box h-100">
                     <h3><?= icon('geo-alt-fill') ?> Navi Mumbai</h3>
-                    <p>Our own side of the creek. Small jobs and short-notice moves are easiest here. <a href="<?= site_url('city/navi-mumbai') ?>">More about Navi Mumbai</a>.</p>
+                    <p>Our own side of the creek. Small jobs and short-notice moves are easiest here. <a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">More about Navi Mumbai</a>.</p>
                     <ul class="places list-unstyled mb-0"><li>Koparkhairane</li><li>Ghansoli</li><li>Vashi</li><li>Airoli</li><li>Sanpada</li><li>Nerul</li><li>Seawoods</li><li>Belapur</li><li>Kharghar</li><li>Panvel</li></ul>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="box h-100">
                     <h3><?= icon('geo-alt-fill') ?> Mumbai</h3>
-                    <p>Narrow lanes and little parking in many parts. We often use a smaller tempo and make the timing fit the traffic rules. <a href="<?= site_url('city/mumbai') ?>">More about Mumbai</a>.</p>
+                    <p>Narrow lanes and little parking in many parts. We often use a smaller tempo and make the timing fit the traffic rules. <a href="<?= site_url('city/maharashtra/mumbai') ?>">More about Mumbai</a>.</p>
                     <ul class="places list-unstyled mb-0"><li>Chembur</li><li>Ghatkopar</li><li>Powai</li><li>Mulund</li><li>Andheri</li><li>Goregaon</li><li>Borivali</li><li>Bandra</li><li>Dadar</li><li>Worli</li></ul>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="box h-100">
                     <h3><?= icon('geo-alt-fill') ?> Thane and nearby</h3>
-                    <p>Large complexes with service lifts and gate passes. Ghodbunder Road needs an early start. <a href="<?= site_url('city/thane') ?>">More about Thane</a>.</p>
+                    <p>Large complexes with service lifts and gate passes. Ghodbunder Road needs an early start. <a href="<?= site_url('city/maharashtra/thane') ?>">More about Thane</a>.</p>
                     <ul class="places list-unstyled mb-0"><li>Thane West</li><li>Ghodbunder Road</li><li>Kalwa</li><li>Dombivli</li><li>Kalyan</li><li>Bhiwandi</li></ul>
                 </div>
             </div>
@@ -222,7 +222,7 @@
             </table>
         </div>
         <div class="prose note mt-4">
-            <p>The days are counted after the truck leaves. Shared trucks take longer. Route pages: <a href="<?= site_url('route/mumbai-to-pune') ?>">Mumbai to Pune</a>, <a href="<?= site_url('route/mumbai-to-nashik') ?>">Mumbai to Nashik</a>, <a href="<?= site_url('route/mumbai-to-delhi') ?>">Mumbai to Delhi</a>, <a href="<?= site_url('route/mumbai-to-ahmedabad') ?>">Mumbai to Ahmedabad</a>, <a href="<?= site_url('route/mumbai-to-hyderabad') ?>">Mumbai to Hyderabad</a>.</p>
+            <p>The days are counted after the truck leaves. Shared trucks take longer. City pages: <a href="<?= site_url('city/maharashtra/pune') ?>">Pune</a>, <a href="<?= site_url('city/maharashtra/nashik') ?>">Nashik</a>.</p>
         </div>
     </div>
 </section>

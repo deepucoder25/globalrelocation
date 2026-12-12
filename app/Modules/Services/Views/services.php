@@ -167,7 +167,7 @@
                 </details>
                 <details class="faq" name="faq">
                     <summary>Which areas do you cover?<?= icon('chevron-down') ?></summary>
-                    <div class="prose"><p><a href="<?= site_url('city/navi-mumbai') ?>">Navi Mumbai</a>, Mumbai and Thane for pickup, and the rest of India for delivery. See <a href="<?= site_url('city') ?>">where we work</a>.</p></div>
+                    <div class="prose"><p><a href="<?= site_url('city/maharashtra/navi-mumbai') ?>">Navi Mumbai</a>, <a href="<?= site_url('city/maharashtra/mumbai') ?>">Mumbai</a> and <a href="<?= site_url('city/maharashtra/thane') ?>">Thane</a> for pickup, and the rest of India for delivery. See <a href="<?= site_url('city') ?>">where we work</a>.</p></div>
                 </details>
                 <details class="faq" name="faq">
                     <summary>Do you give a GST invoice?<?= icon('chevron-down') ?></summary>

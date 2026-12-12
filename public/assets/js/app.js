@@ -7,6 +7,7 @@ $('.menu-toggle').onclick = (e) => {
   e.currentTarget.setAttribute('aria-expanded', open);
 };
 menu.addEventListener('click', (e) => {
+  if (!matchMedia('(max-width: 991.98px)').matches) return; // desktop par menu hover se khulta hai
   const button = e.target.closest('button');
   if (button) button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
 });

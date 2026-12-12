@@ -25,16 +25,25 @@ $routes->match(['GET', 'HEAD'], 'storage', '\Modules\Services\Controllers\Servic
 $routes->match(['GET', 'HEAD'], 'import-export', '\Modules\Services\Controllers\Services::importExport');
 $routes->match(['GET', 'HEAD'], 'international', '\Modules\Services\Controllers\Services::international');
 
-// Branches aur routes
+// Locations
 $routes->match(['GET', 'HEAD'], 'city', '\Modules\City\Controllers\City::index');
-$routes->match(['GET', 'HEAD'], 'city/navi-mumbai', '\Modules\City\Controllers\City::naviMumbai');
-$routes->match(['GET', 'HEAD'], 'city/mumbai', '\Modules\City\Controllers\City::mumbai');
-$routes->match(['GET', 'HEAD'], 'city/thane', '\Modules\City\Controllers\City::thane');
-$routes->match(['GET', 'HEAD'], 'route/mumbai-to-nashik', '\Modules\City\Controllers\City::mumbaiToNashik');
-$routes->match(['GET', 'HEAD'], 'route/mumbai-to-delhi', '\Modules\City\Controllers\City::mumbaiToDelhi');
-$routes->match(['GET', 'HEAD'], 'route/mumbai-to-ahmedabad', '\Modules\City\Controllers\City::mumbaiToAhmedabad');
-$routes->match(['GET', 'HEAD'], 'route/mumbai-to-hyderabad', '\Modules\City\Controllers\City::mumbaiToHyderabad');
-$routes->match(['GET', 'HEAD'], 'route/mumbai-to-pune', '\Modules\City\Controllers\City::mumbaiToPune');
+// State aur uske shehar: City/Views/data/<state>.php me jo shehar uncomment hain
+// Purane city aur route pages ab nahi hain: naye page par, ya /city par
+foreach ([
+    'states'                    => 'city',
+    'city/navi-mumbai'          => 'city/maharashtra/navi-mumbai',
+    'city/mumbai'               => 'city/maharashtra/mumbai',
+    'city/thane'                => 'city/maharashtra/thane',
+    'route/mumbai-to-pune'      => 'city/maharashtra/pune',
+    'route/mumbai-to-nashik'    => 'city/maharashtra/nashik',
+    'route/mumbai-to-delhi'     => 'city',
+    'route/mumbai-to-ahmedabad' => 'city',
+    'route/mumbai-to-hyderabad' => 'city',
+] as $old => $new) {
+    $routes->match(['GET', 'HEAD'], $old, static fn () => redirect()->to(site_url($new), 301)); // GET me, warna city/(:segment) pehle pakad leta hai
+}
+$routes->match(['GET', 'HEAD'], 'city/(:segment)/(:segment)', '\Modules\City\Controllers\City::cityDetail/$1/$2');
+$routes->match(['GET', 'HEAD'], 'city/(:segment)', '\Modules\City\Controllers\City::state/$1');
 
 // Price, calculator aur guides
 $routes->match(['GET', 'HEAD'], 'packers-and-movers-charges', '\Modules\Guides\Controllers\Guides::charges');
