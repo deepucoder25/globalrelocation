@@ -95,9 +95,9 @@ class Schema
             'priceRange'   => '₹₹',
             'address'      => site('address') === '' ? null : [
                 '@type'           => 'PostalAddress',
-                'streetAddress'   => site('street'),
-                'addressLocality' => site('addressCity'),
-                'addressRegion'   => site('addressState'),
+                'streetAddress'   => site('address1'),
+                'addressLocality' => site('addressRegion'),
+                'addressRegion'   => site('companystate'),
                 'postalCode'      => site('postalCode'),
                 'addressCountry'  => 'IN',
             ],

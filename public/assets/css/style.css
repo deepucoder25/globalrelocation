@@ -190,16 +190,16 @@ article h2{font-size:1.6rem}
 .route>div::before{content:"";position:absolute;left:.65rem;margin-top:2.55rem;width:14px;height:14px;border:3px solid var(--link);border-radius:50%;background:#fff;z-index:1}
 .route>div:last-child::before{border-color:var(--secondary);background:var(--secondary)}
 
-/* hero form desktop par chhota: from aur to ek row me */
+/* quote form desktop par: from aur to ek row me (hero, contact page aur popup sab me) */
 @media (min-width:992px){
   .hero h1{font-size:clamp(2rem,2.9vw,2.8rem)}
   .hero .form-top{padding-block:1.1rem .9rem}
   .hero .form-top .small{font-size:.8rem}
-  .hero .route{grid-template-columns:1fr 1fr;padding-left:calc(var(--bs-gutter-x)*.5)}
-  .hero .route>div{position:relative}
-  .hero .route .form-label{padding-left:1.35rem}
-  .hero .route>div::before{left:0;margin-top:.3rem}
-  .hero .route::before{left:8.25rem;right:calc(50% + .25rem);top:.65rem;bottom:auto;border-left:0;border-top:2px dashed var(--primary)}
+  .route{grid-template-columns:1fr 1fr;padding-left:calc(var(--bs-gutter-x)*.5)}
+  .route>div{position:relative}
+  .route .form-label{padding-left:1.35rem}
+  .route>div::before{left:0;margin-top:.3rem}
+  .route::before{left:8.25rem;right:calc(50% + .25rem);top:.65rem;bottom:auto;border-left:0;border-top:2px dashed var(--primary)}
 }
 
 /* steps: cards joined by arrow tabs. Tabs point down on phones and tablets, right on desktop */
@@ -324,6 +324,12 @@ h3 .icon{color:var(--secondary)}
   .service h3{font-size:1.05rem}
   .aside{position:sticky;top:6.5rem}
 }
+/* Contact link judne ke baad laptop screen par menu ek line me rahe */
+@media (min-width:992px) and (max-width:1399.98px){
+  .menu :is(button,.menu-link){padding-inline:.6rem}
+  .menu :is(button,.menu-link)::after{left:.6rem;right:.6rem}
+}
+.menu :is(button,.menu-link),.site-header .btn{white-space:nowrap}
 /* narrow service cards: 2 in a row on phones, 5 on small laptops */
 @media (max-width:575.98px),(min-width:992px) and (max-width:1199.98px){
   .side-quote{padding:1.25rem calc(.3rem + 6px) 1.25rem .3rem}
@@ -383,3 +389,22 @@ h3 .icon{color:var(--secondary)}
   .float-buttons a::before{inset:-.5rem;border-radius:3rem;animation:glow 2.4s ease-in-out infinite!important}
 }
 @keyframes glow{0%,100%{opacity:0}50%{opacity:.4}}
+/* contact page: call, WhatsApp, address ke cards */
+.contact-cards{display:grid;gap:.85rem}
+.contact-card{position:relative;display:flex;align-items:center;gap:1rem;padding:1.1rem 1.25rem;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.contact-card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--primary),var(--link))}
+a.contact-card:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 16px 30px -16px rgba(15,43,70,.35);color:var(--text)}
+.contact-card-icon{flex:none;display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:14px;background:linear-gradient(135deg,#0284C7,var(--primary));color:#fff;font-size:1.2rem;box-shadow:0 8px 18px -8px rgba(2,132,199,.7)}
+.contact-card-wa::before{background:linear-gradient(#25D366,#128C7E)}
+.contact-card-wa .contact-card-icon{background:linear-gradient(135deg,#128C7E,#25D366);box-shadow:0 8px 18px -8px rgba(18,140,126,.7)}
+.contact-card-map::before{background:linear-gradient(var(--secondary),#FB8B3C)}
+.contact-card-map .contact-card-icon{background:linear-gradient(135deg,#EA580C,#FB923C);box-shadow:0 8px 18px -8px rgba(234,88,12,.6)}
+.contact-card-text{min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.contact-card-text small{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link)}
+.contact-card-text strong{font-size:1.05rem;line-height:1.4;color:var(--primary-dark)}
+.contact-card-text span{font-size:.85rem;line-height:1.45}
+.contact-card-go{flex:none;margin-left:auto;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--sky);color:var(--link);transition:background .25s,color .25s,transform .25s}
+a.contact-card:hover .contact-card-go{background:var(--primary);color:var(--primary-dark);transform:translateX(2px)}
+.contact-card-map .contact-card-text strong{font-size:.95rem;font-weight:700}
+.contact-card-mail::before{background:linear-gradient(#8B5CF6,#6366F1)}
+.contact-card-mail .contact-card-icon{background:linear-gradient(135deg,#6366F1,#8B5CF6);box-shadow:0 8px 18px -8px rgba(99,102,241,.7)}

@@ -6,51 +6,90 @@ use CodeIgniter\Model;
 
 class Contacts_mdl extends Model
 {
-    public function saveBooking(array $form): bool
+    public function bookings(): bool
     {
+        $msg = $this->post('message');
+        if ($this->post('mtype') !== '') {
+            $msg = trim('Service: ' . $this->post('mtype') . '. ' . $msg);
+        }
+
         $row = [
-            'name'     => $form['name'],
-            'phone'    => $form['phone'],
-            'email'    => $form['email'] ?? '',
-            'mfrom'    => $form['mfrom'],
-            'mto'      => $form['mto'],
-            'mtype'    => $form['mtype'] ?? '',
-            'date'     => ($form['date'] ?? '') ?: null,
-            'msg'      => $form['message'] ?? '',
-            'category' => $form['source'] ?? '', // kis form se aaya
-            'timestamp' => date('Y-m-d H:i:s'),
+            'name'  => $this->post('name'),
+            'email' => $this->post('email'),
+            'phone' => $this->post('phone'),
+            'mfrom' => $this->post('mfrom'),
+            'mto'   => $this->post('mto'),
+            'msg'   => $msg,
         ];
 
-        if (! $this->db->table('bookings')->insert($row)) {
+        // Insert booking data into the database (Config/Database.php se auto-connect)
+        if (!$this->db->table('bookings')->insert($row)) {
             return false;
         }
-        $this->notifyAdmin($row);
+
+        $this->notifyAdmin('New Booking Enquiry Received', $row);
 
         return true;
     }
 
-    /** app/Config/Email.php me fromEmail, recipients aur SMTP bharne par chalu hota hai */
-    private function notifyAdmin(array $row): void
+    public function contact(): bool
+    {
+        $msg = $this->post('message');
+        if ($this->post('service') !== '') {
+            $msg = trim('Service: ' . $this->post('service') . '. ' . $msg);
+        }
+
+        $row = [
+            'name'    => $this->post('name'),
+            'phone'   => $this->post('phone'),
+            'message' => $msg,
+            'email'   => $this->post('email'),
+        ];
+
+        // Insert contact data into the database
+        if (!$this->db->table('contacts')->insert($row)) {
+            return false;
+        }
+
+        $this->notifyAdmin('New Contact Enquiry Received', $row);
+
+        return true;
+    }
+
+    private function post(string $key): string
+    {
+        $value = service('request')->getPost($key);
+
+        return is_string($value) ? trim($value) : '';
+    }
+
+    /**
+     * Admin notification email.
+     * app/Config/Email.php me fromEmail, recipients aur SMTP details bharne par chalu hoga.
+     */
+    private function notifyAdmin(string $subject, array $row): void
     {
         $config = config('Email');
         if ($config->fromEmail === '' || $config->recipients === '') {
             return;
         }
 
-        $body = '';
-        foreach (array_filter($row) as $label => $value) {
-            $body .= esc(ucfirst($label)) . ': <b>' . esc($value) . '</b><br>';
+        $body = "<div style='padding:30px;background:#e6e6e6;font-size:18px'>";
+        foreach ($row as $label => $value) {
+            $body .= esc(ucfirst($label)) . ': <b>' . esc($value) . '</b><br><br>';
         }
+        $body .= '</div>';
 
         $email = service('email');
         $email->setFrom($config->fromEmail, $config->fromName);
         $email->setTo($config->recipients);
-        $email->setSubject('New booking enquiry');
+        $email->setSubject($subject);
         $email->setMailType('html');
         $email->setMessage($body);
 
-        if (! $email->send()) {
-            log_message('error', 'Booking notification email could not be sent.');
+        // Email fail ho to bhi enquiry save rehti hai
+        if (!$email->send()) {
+            log_message('error', 'Enquiry notification email could not be sent.');
         }
     }
 }

@@ -44,12 +44,18 @@ document.querySelectorAll('[data-ajax]').forEach((form) => form.addEventListener
   let reply;
   try {
     const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-    reply = await response.json();
+    // Booking form "1" ya error ka HTML bhejta hai (Contacts controller), review form JSON
+    const text = (await response.text()).trim();
+    if (text === '1') {
+      reply = { ok: true, message: 'Thank you. We have your request and will call you back on the number you gave.' };
+    } else {
+      try { reply = JSON.parse(text); } catch { reply = { ok: false, html: text }; }
+    }
   } catch {
     reply = { ok: false, message: 'The form could not be sent. Please refresh the page and try again, or call us.' };
   }
   button.disabled = false;
-  result.textContent = reply.message;
+  if (reply.html) result.innerHTML = reply.html; else result.textContent = reply.message;
   result.classList.toggle('error', !reply.ok);
   if (reply.ok) form.reset();
 }));

@@ -27,7 +27,7 @@ foreach (['navi-mumbai', 'mumbai', 'thane', 'pune', 'nashik'] as $slug) if (isse
 foreach (\Modules\City\Controllers\City::stateList() as $slug => [$name]) $locations["city/{$slug}"] = $name;
 $locations['city'] = 'All states';
 $menu   = [
-    'Company'  => ['about' => 'About us', 'reviews' => 'Customer reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery', 'contact' => 'Contact us'],
+    'Company'  => ['about' => 'About us', 'reviews' => 'Customer reviews', 'photo-gallery' => 'Photo gallery', 'video-gallery' => 'Video gallery'],
     'Services' => $groups,
     'Prices'   => ['packers-and-movers-charges' => 'Packers and movers charges', 'cost-calculator' => 'Moving cost calculator', 'transit-insurance' => 'Transit insurance'],
     'Locations' => $locations,
@@ -43,12 +43,12 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
         <div class="topbar-info d-flex align-items-center">
             <?php if (site('address')): ?><a href="<?= site_url('contact') ?>" class="ticker"><?= icon('geo-alt-fill') ?><span><span><?= esc(site('address')) ?></span></span></a><?php endif ?>
             <?php if (site('workingHours')): ?><span class="d-none d-xl-flex"><?= icon('clock') ?><?= esc(site('workingHours')) ?></span><?php endif ?>
-            <?php if (site('mail')): ?><a href="mailto:<?= esc(site('mail')) ?>" class="d-none d-xl-flex"><?= icon('envelope-fill') ?><?= esc(site('mail')) ?></a><?php endif ?>
+            <?php if (site('mail')): ?><a href="<?= esc(site('mailhtml')) ?>" class="d-none d-xl-flex"><?= icon('envelope-fill') ?><?= esc(site('mail')) ?></a><?php endif ?>
         </div>
         <div class="topbar-side d-none d-md-flex align-items-center">
             <?php if (site('googleRating')): ?><a href="<?= site_url('reviews') ?>"><?= icon('star-fill') ?><?= esc(site('googleRating')) ?> on Google</a><?php endif ?>
             <?php foreach ($social as $name => $url): ?><a href="<?= esc($url) ?>" target="_blank" rel="noopener" aria-label="<?= ucfirst($name) ?>" class="d-none d-xl-flex"><?= icon($name) ?></a><?php endforeach ?>
-            <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?>Chat on WhatsApp</a><?php endif ?>
+            <?php if (site('whatsapp')): ?><a href="<?= esc(site('whatsapphtml')) ?>" target="_blank" rel="noopener"><?= icon('whatsapp') ?>Chat on WhatsApp</a><?php endif ?>
         </div>
     </div>
 </div>
@@ -76,17 +76,18 @@ $social = array_filter(['facebook' => site('facebook'), 'instagram' => site('ins
                 </div>
                 <?php else: ?>
                 <ul class="menu-panel list-unstyled mb-0">
-                    <?php foreach ($links as $path => $text): ?>
-                    <li><a href="<?= site_url($path) ?>"><?= esc($text) ?></a></li>
+                    <?php foreach ($links as $link => $text): ?>
+                    <li><a href="<?= site_url($link) ?>"><?= esc($text) ?></a></li>
                     <?php endforeach ?>
                 </ul>
                 <?php endif ?>
             </div>
             <?php endforeach ?>
+            <a href="<?= site_url('contact') ?>" class="menu-link<?= $path === 'contact' ? ' active' : '' ?>"<?= $path === 'contact' ? ' aria-current="page"' : '' ?>>Contact</a>
         </nav>
         <div class="d-flex align-items-center gap-3">
             <?php if (site('phone')): ?>
-            <a href="<?= tel_link() ?>" class="header-phone d-none d-xl-flex"><?= icon('telephone-fill') ?><span><small>Call us</small><?= esc(site('phone')) ?></span></a>
+            <a <?= site('phonehtml') ?> class="header-phone d-none d-xl-flex"><?= icon('telephone-fill') ?><span><small>Call us</small><?= esc(site('phone')) ?></span></a>
             <?php endif ?>
             <a href="<?= site_url('contact') ?>" class="btn btn-primary d-none d-sm-inline-block" data-quote>Get a quote</a>
             <button type="button" class="menu-toggle d-lg-none" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><?= icon('list') . icon('x-lg') ?></button>

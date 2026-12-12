@@ -35,8 +35,8 @@ foreach (['facebook' => 'facebook', 'instagram' => 'instagram', 'youtube' => 'yo
 }
 $contact = array_filter([
     'geo-alt-fill'   => [null, site('address')],
-    'telephone-fill' => [tel_link(), site('phone')],
-    'envelope-fill'  => ['mailto:' . site('mail'), site('mail')],
+    'telephone-fill' => [site('phonehtml'), site('phone')],
+    'envelope-fill'  => ['href="' . esc(site('mailhtml')) . '"', site('mail')],
     'clock'          => [null, site('workingHours')],
 ], static fn ($row) => $row[1] !== '');
 ?>
@@ -47,7 +47,7 @@ $contact = array_filter([
                 <address>
                     <ul class="footer-contact list-unstyled mb-0">
                         <?php foreach ($contact as $name => [$href, $value]): ?>
-                        <li><?= icon($name) ?><?= $href ? '<a href="' . esc($href) . '">' . esc($value) . '</a>' : '<span>' . esc($value) . '</span>' ?></li>
+                        <li><?= icon($name) ?><?= $href ? '<a ' . $href . '>' . esc($value) . '</a>' : '<span>' . esc($value) . '</span>' ?></li>
                         <?php endforeach ?>
                     </ul>
                     <?php if (site('gstNumber')): ?><p class="mb-0">GSTIN: <?= esc(site('gstNumber')) ?></p><?php endif ?>
@@ -82,14 +82,14 @@ $contact = array_filter([
 </footer>
 <?php // Mobile: teeno button neeche ki patti me. Desktop: floating buttons ?>
 <div class="mobile-bar d-lg-none">
-    <?php if (site('phone')): ?><a href="<?= tel_link() ?>"><?= icon('telephone-fill') ?> Call</a><?php endif ?>
-    <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" class="float-whatsapp" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a><?php endif ?>
+    <?php if (site('phone')): ?><a <?= site('phonehtml') ?>><?= icon('telephone-fill') ?> Call</a><?php endif ?>
+    <?php if (site('whatsapp')): ?><a href="<?= esc(site('whatsapphtml')) ?>" class="float-whatsapp" target="_blank" rel="noopener"><?= icon('whatsapp') ?> WhatsApp</a><?php endif ?>
     <a href="<?= site_url('contact') ?>" class="accent" data-quote><?= icon('file-earmark-text') ?> Get a quote</a>
 </div>
 <a href="<?= site_url('contact') ?>" class="side-quote d-none d-lg-flex" data-quote><?= icon('file-earmark-text') ?> Get a quote</a>
 <div class="float-buttons d-none d-lg-grid">
-    <?php if (site('whatsapp')): ?><a href="<?= wa_link() ?>" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span>WhatsApp</span><?= icon('whatsapp') ?></a><?php endif ?>
-    <?php if (site('phone')): ?><a href="<?= tel_link() ?>" aria-label="Call <?= esc(site('phone')) ?>"><span><?= esc(site('phone')) ?></span><?= icon('telephone-fill') ?></a><?php endif ?>
+    <?php if (site('whatsapp')): ?><a href="<?= esc(site('whatsapphtml')) ?>" class="float-whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span>WhatsApp</span><?= icon('whatsapp') ?></a><?php endif ?>
+    <?php if (site('phone')): ?><a <?= site('phonehtml') ?> aria-label="Call <?= esc(site('phone')) ?>"><span><?= esc(site('phone')) ?></span><?= icon('telephone-fill') ?></a><?php endif ?>
 </div>
 <?= view('Modules\Contacts\Views\quotemodal') ?>
 <script src="<?= base_url('assets/js/app.js') ?>?v=<?= filemtime(FCPATH . 'assets/js/app.js') ?>" defer></script>

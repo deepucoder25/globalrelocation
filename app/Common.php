@@ -35,18 +35,6 @@ function breadcrumb(array $crumbs): string
     return $html ? '<nav aria-label="Breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a href="' . base_url() . '">' . icon('house-door') . 'Home</a></li>' . $html . '</ol></nav>' : '';
 }
 
-function tel_link(): string
-{
-    $digits = preg_replace('/\D/', '', site('phone'));
-
-    return 'tel:' . (strlen($digits) === 10 ? '+91' : '') . $digits;
-}
-
-function wa_link(string $text = 'Hi, I need a quote for shifting.'): string
-{
-    return 'https://wa.me/' . preg_replace('/\D/', '', site('whatsapp')) . '?text=' . rawurlencode($text);
-}
-
 /** SVG sprite se icon */
 function icon(string $name, string $class = ''): string
 {

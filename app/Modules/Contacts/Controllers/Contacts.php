@@ -3,59 +3,129 @@
 namespace Modules\Contacts\Controllers;
 
 use App\Controllers\BaseController;
-use Modules\Contacts\Models\Contacts_mdl;
 use Modules\Template\Controllers\Template;
+use Modules\Contacts\Models\Contacts_mdl;
 
 class Contacts extends BaseController
 {
+    protected $contacts_mdl;
+
+    public function __construct()
+    {
+        $this->contacts_mdl = new Contacts_mdl();
+    }
+
+    /**
+     * Contact Us Page (Layout 2)
+     */
     public function index(): string
     {
         $data['title']       = "Contact Us in Koparkhairane, Navi Mumbai | " . $this->comp['company3'];
-        $data['description'] = "Contact " . $this->comp['company3'] . " in Koparkhairane, Navi Mumbai for a shifting or transport quote. Call or use the form, and see what happens next.";
+        $data['description'] = "Contact " . $this->comp['company3'] . " in Koparkhairane, Navi Mumbai for a shifting or transport quote. Call, WhatsApp, email or use the form.";
         $data['type']        = 'ContactPage';
         $data['crumbs']      = ['Contact us'];
         $data['image']       = 'keys-to-new-home';
         $data['page']        = 'contact';
         $data['module']      = 'contacts';
         $data['view_file']   = 'Modules\Contacts\Views\contact';
+        $data['success']     = session()->getFlashdata('success');
+        $data['error']       = session()->getFlashdata('error');
 
         return Template::layout2($data);
     }
 
-    /** Website ke saare enquiry forms yahin aate hain aur "bookings" table me save hote hain */
+    /**
+     * Booking AJAX Endpoint - Exact CI3 behavior
+     * Accepts POST from quoteform & quotemodal
+     * Returns "1" on success or HTML alert on error
+     */
     public function booking()
     {
-        $valid = $this->validate([
-            'name'    => ['label' => 'Name', 'rules' => 'required|max_length[150]'],
-            'phone'   => ['label' => 'Mobile number', 'rules' => 'required|numeric|exact_length[10]'],
-            'mfrom'   => ['label' => 'Moving from', 'rules' => 'required|max_length[250]'],
-            'mto'     => ['label' => 'Moving to', 'rules' => 'required|max_length[250]'],
-            'email'   => ['label' => 'Email', 'rules' => 'permit_empty|valid_email|max_length[150]'],
-            'mtype'   => ['label' => 'Service', 'rules' => 'permit_empty|max_length[50]'],
-            'date'    => ['label' => 'Moving date', 'rules' => 'permit_empty|valid_date[Y-m-d]'],
-            'message' => ['label' => 'Message', 'rules' => 'permit_empty|max_length[300]'],
-            'source'  => ['label' => 'Source', 'rules' => 'permit_empty|max_length[50]'],
-        ]);
+        $rules = $this->enquiryRules();
 
-        if (! $valid) {
-            return $this->reply(false, implode(' ', $this->validator->getErrors()));
+        if (!$this->validate($rules)) {
+            $errors = $this->validator->getErrors();
+            $errorHtml = "<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'><ul style='margin-bottom:0; padding-left:18px;'>";
+            foreach ($errors as $err) {
+                $errorHtml .= "<li>" . esc($err) . "</li>";
+            }
+            $errorHtml .= "</ul></div>";
+            return $this->response->setBody($errorHtml);
         }
 
-        // Bot ne hidden field bhara ho to save nahi karte
-        $saved = $this->request->getPost('website') ? true : (new Contacts_mdl())->saveBooking($this->validator->getValidated());
+        $check = $this->contacts_mdl->bookings();
+        if ($check) {
+            return $this->response->setBody("1");
+        }
 
-        return $saved
-            ? $this->reply(true, 'Thank you. We have your request and will call you back on the number you gave.')
-            : $this->reply(false, 'Your request could not be saved. Please try again or call us.');
+        return $this->response->setBody("<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'>Failed to submit booking enquiry. Please try again.</div>");
     }
 
-    private function reply(bool $ok, string $message)
+    /**
+     * Contact AJAX & Standard POST Endpoint - Exact CI3 behavior
+     * Returns "1" on success for AJAX, or redirect for normal POST
+     */
+    public function contact()
     {
-        if ($this->request->isAJAX()) {
-            return $this->response->setJSON(['ok' => $ok, 'message' => $message]);
-        }
-        session()->setFlashdata('message', $message);
+        $rules = $this->enquiryRules();
 
-        return redirect()->to(site_url('contact'));
+        if (!$this->validate($rules)) {
+            $errors = $this->validator->getErrors();
+            $errorHtml = "<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'><ul style='margin-bottom:0; padding-left:18px;'>";
+            foreach ($errors as $err) {
+                $errorHtml .= "<li>" . esc($err) . "</li>";
+            }
+            $errorHtml .= "</ul></div>";
+            return $this->response->setBody($errorHtml);
+        }
+
+        $check = $this->contacts_mdl->contact();
+        if ($check) {
+            return $this->response->setBody("1");
+        }
+
+        return $this->response->setBody("<div class='alert alert-danger' style='color:#dc2626; background:#fee2e2; border:1px solid #fca5a5; padding:10px 15px; border-radius:6px; margin-top:10px;'>Failed to submit inquiry. Please try again.</div>");
     }
+
+    private function enquiryRules(): array
+    {
+        return [
+            'name'    => 'required|max_length[150]',
+            'phone'   => 'required|numeric|min_length[10]|max_length[11]',
+            'email'   => 'permit_empty|valid_email|max_length[150]',
+            'mfrom'   => 'permit_empty|max_length[250]',
+            'mto'     => 'permit_empty|max_length[250]',
+            'mtype'   => 'permit_empty|max_length[50]',
+            'service' => 'permit_empty|max_length[50]',
+            'message' => 'permit_empty|max_length[180]',
+        ];
+    }
+
+    /**
+     * Legacy send method mapping to contact()
+     */
+    public function send()
+    {
+        return $this->contact();
+    }
+
+    /**
+     * Quote Form Component View
+     */
+    public function quoteform(array $data = []): string
+    {
+        $data['comp'] = $this->comp;
+        return view('Modules\Contacts\Views\quoteform', $data);
+    }
+
+    /**
+     * Quote Modal Component View
+     */
+    public function quotemodal(array $data = []): string
+    {
+        $data['comp'] = $this->comp;
+        return view('Modules\Contacts\Views\quotemodal', $data);
+    }
+
+
 }

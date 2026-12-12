@@ -52,7 +52,7 @@ $facts = array_filter([
                 <p class="lead"><?= $heroLead ?></p>
                 <div class="d-flex flex-wrap gap-3 my-4">
                     <?php if (site('phone')): ?>
-                    <a href="<?= tel_link() ?>" class="btn btn-light"><?= icon('telephone-fill') . ' Call ' . esc(site('phone')) ?></a>
+                    <a <?= site('phonehtml') ?> class="btn btn-light"><?= icon('telephone-fill') . ' Call ' . esc(site('phone')) ?></a>
                     <?php endif ?>
                     <a href="<?= site_url('cost-calculator') ?>" class="btn btn-outline-light"><?= icon('calculator') ?> Estimate my cost</a>
                 </div>
